@@ -1,223 +1,73 @@
 import { DEFAULT_STREAK_SETTINGS, reconcileStreakWithFreezes } from './streak'
 import type { BookProgress, LessonProgress, ReviewCardState, YunoPersistedState } from '../types/yuno'
 
-const CLOUD_CONFIG_KEY = 'yuno2_cloud_sync_v1'
-const SYNC_FILENAME = 'yuno-2-sync.json'
-const LIVE_WEB_BASE_URL = 'https://johankapteina.github.io/yuno-2/'
+export const VERCEL_APP_URL = 'https://yuno-2.vercel.app'
 
-export interface CloudSyncConfig {
-  token: string
-  gistId: string
-  lastSyncedAt?: string
-}
+export type CloudSyncStatus = 'syncing' | 'synced' | 'offline' | 'error'
 
-export type CloudSyncStatus = 'disconnected' | 'syncing' | 'synced' | 'offline' | 'error'
-
-export function loadCloudSyncConfig(): CloudSyncConfig | null {
-  try {
-    const raw = localStorage.getItem(CLOUD_CONFIG_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as Partial<CloudSyncConfig>
-    if (typeof parsed.token === 'string' && parsed.token.trim() && typeof parsed.gistId === 'string' && parsed.gistId.trim()) {
-      return {
-        token: parsed.token.trim(),
-        gistId: parsed.gistId.trim(),
-        lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : undefined,
-      }
-    }
-    return null
-  } catch {
-    return null
+function getSyncApiUrl(): string {
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname === 'yuno-2.vercel.app'
+  ) {
+    return '/api/sync'
   }
+  return `${VERCEL_APP_URL}/api/sync`
 }
 
-export function saveCloudSyncConfig(config: CloudSyncConfig | null): void {
-  try {
-    if (!config) {
-      localStorage.removeItem(CLOUD_CONFIG_KEY)
-    } else {
-      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(config))
-    }
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-function toBase64Url(input: string): string {
-  const bytes = new TextEncoder().encode(input)
-  let binary = ''
-  for (const b of bytes) binary += String.fromCharCode(b)
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
-
-function fromBase64Url(input: string): string {
-  const padded = input.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((input.length + 3) % 4)
-  const binary = atob(padded)
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
-  return new TextDecoder().decode(bytes)
-}
-
-export function buildPairingUrl(config: CloudSyncConfig): string {
-  const payload = toBase64Url(JSON.stringify({ t: config.token, g: config.gistId }))
-  return `${LIVE_WEB_BASE_URL}#yuno-sync=${payload}`
-}
-
-/**
- * If the user opened Yuno 2.0 on iPhone/iPad by scanning the QR pairing link,
- * extract { token, gistId }, save locally, and immediately strip the hash from the URL bar.
- */
-export function consumePairingHashFromUrl(): CloudSyncConfig | null {
-  if (typeof window === 'undefined') return null
-  const hash = window.location.hash || ''
-  if (!hash.startsWith('#yuno-sync=')) return null
-
-  try {
-    const encoded = hash.slice('#yuno-sync='.length)
-    const decoded = JSON.parse(fromBase64Url(encoded)) as { t?: string; g?: string }
-    // Always wipe the sensitive hash from the URL immediately
-    window.history.replaceState(null, '', window.location.pathname + window.location.search)
-    if (typeof decoded.t === 'string' && typeof decoded.g === 'string' && decoded.t && decoded.g) {
-      const cfg: CloudSyncConfig = { token: decoded.t.trim(), gistId: decoded.g.trim() }
-      saveCloudSyncConfig(cfg)
-      return cfg
-    }
-  } catch {
-    window.history.replaceState(null, '', window.location.pathname + window.location.search)
-  }
-  return null
-}
-
-function githubHeaders(token: string): HeadersInit {
-  return {
-    Accept: 'application/vnd.github+json',
-    Authorization: `Bearer ${token}`,
-    'X-GitHub-Api-Version': '2022-11-28',
-    'Content-Type': 'application/json',
-  }
-}
-
-interface GistApiResponse {
-  id: string
-  files?: Record<string, { filename?: string; content?: string }>
-}
-
-/**
- * Connects using a personal GitHub token (only `gist` scope needed).
- * Automatically locates existing private `yuno-2-sync.json` gist or creates one.
- */
-export async function connectWithGitHubToken(
-  rawToken: string,
-  initialState: YunoPersistedState,
-): Promise<{
+export async function pullVercelCloudState(): Promise<{
   ok: boolean
-  config?: CloudSyncConfig
   remoteState?: Partial<YunoPersistedState> | null
+  syncedAt?: string
   error?: string
 }> {
-  const token = rawToken.trim()
-  if (!token) return { ok: false, error: 'Bitte gib deinen GitHub Sync-Token ein.' }
-
   try {
-    // 1. Search existing gists for yuno-2-sync.json
-    const listRes = await fetch('https://api.github.com/gists?per_page=100', {
-      headers: githubHeaders(token),
-      cache: 'no-store',
-    })
-    if (!listRes.ok) {
-      if (listRes.status === 401 || listRes.status === 403) {
-        return {
-          ok: false,
-          error: 'Token ungültig oder ohne „gist“-Berechtigung. Bitte prüfe den Token.',
-        }
-      }
-      return { ok: false, error: `GitHub API Fehler (${listRes.status}).` }
-    }
-
-    const gists = (await listRes.json()) as GistApiResponse[]
-    const existing = gists.find((g) => Boolean(g.files && g.files[SYNC_FILENAME]))
-
-    if (existing) {
-      const config: CloudSyncConfig = {
-        token,
-        gistId: existing.id,
-        lastSyncedAt: new Date().toISOString(),
-      }
-      const pulled = await pullRemoteState(config)
-      saveCloudSyncConfig(config)
-      return { ok: true, config, remoteState: pulled.ok ? pulled.remoteState : null }
-    }
-
-    // 2. Otherwise create a new PRIVATE (secret) gist
-    const createRes = await fetch('https://api.github.com/gists', {
-      method: 'POST',
-      headers: githubHeaders(token),
-      body: JSON.stringify({
-        description: 'Yuno 2.0 Cloud Sync (Privat · Mac, iPhone & iPad)',
-        public: false,
-        files: {
-          [SYNC_FILENAME]: {
-            content: JSON.stringify(initialState, null, 2),
-          },
-        },
-      }),
-    })
-
-    if (!createRes.ok) {
-      return { ok: false, error: `Konnte privaten Sync-Speicher nicht anlegen (${createRes.status}).` }
-    }
-
-    const created = (await createRes.json()) as GistApiResponse
-    const config: CloudSyncConfig = {
-      token,
-      gistId: created.id,
-      lastSyncedAt: new Date().toISOString(),
-    }
-    saveCloudSyncConfig(config)
-    return { ok: true, config, remoteState: null }
-  } catch {
-    return { ok: false, error: 'Keine Internetverbindung für Cloud-Sync.' }
-  }
-}
-
-export async function pullRemoteState(
-  config: CloudSyncConfig,
-): Promise<{ ok: boolean; remoteState?: Partial<YunoPersistedState> | null; error?: string }> {
-  try {
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(config.gistId)}`, {
-      headers: githubHeaders(config.token),
+    const res = await fetch(getSyncApiUrl(), {
+      method: 'GET',
       cache: 'no-store',
     })
     if (!res.ok) {
-      return { ok: false, error: `Sync-Abruf fehlgeschlagen (${res.status}).` }
+      return { ok: false, error: `Sync-Abruf fehlgeschlagen (${res.status})` }
     }
-    const data = (await res.json()) as GistApiResponse
-    const fileContent = data.files?.[SYNC_FILENAME]?.content
-    if (!fileContent) return { ok: true, remoteState: null }
-    return { ok: true, remoteState: JSON.parse(fileContent) as Partial<YunoPersistedState> }
+    const data = (await res.json()) as {
+      ok?: boolean
+      state?: Partial<YunoPersistedState> | null
+      syncedAt?: string
+      error?: string
+    }
+    if (!data.ok) {
+      return { ok: false, error: data.error ?? 'Sync fehlgeschlagen' }
+    }
+    // Empty initial gist `{}` has no `xp` field -> treat as empty remote
+    const validRemote =
+      data.state && typeof data.state === 'object' && typeof data.state.xp === 'number'
+        ? data.state
+        : null
+    return { ok: true, remoteState: validRemote, syncedAt: data.syncedAt }
   } catch {
     return { ok: false, error: 'Offline' }
   }
 }
 
-export async function pushRemoteState(
-  config: CloudSyncConfig,
-  state: YunoPersistedState,
-): Promise<{ ok: boolean; error?: string }> {
+export async function pushVercelCloudState(state: YunoPersistedState): Promise<{
+  ok: boolean
+  syncedAt?: string
+  error?: string
+}> {
   try {
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(config.gistId)}`, {
-      method: 'PATCH',
-      headers: githubHeaders(config.token),
-      body: JSON.stringify({
-        files: {
-          [SYNC_FILENAME]: {
-            content: JSON.stringify(state, null, 2),
-          },
-        },
-      }),
+    const res = await fetch(getSyncApiUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ state }),
     })
-    if (!res.ok) return { ok: false, error: `Sync-Upload fehlgeschlagen (${res.status}).` }
-    saveCloudSyncConfig({ ...config, lastSyncedAt: new Date().toISOString() })
-    return { ok: true }
+    if (!res.ok) {
+      return { ok: false, error: `Sync-Upload fehlgeschlagen (${res.status})` }
+    }
+    const data = (await res.json()) as { ok?: boolean; syncedAt?: string; error?: string }
+    if (!data.ok) {
+      return { ok: false, error: data.error ?? 'Upload fehlgeschlagen' }
+    }
+    return { ok: true, syncedAt: data.syncedAt ?? new Date().toISOString() }
   } catch {
     return { ok: false, error: 'Offline' }
   }

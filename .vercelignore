@@ -1,0 +1,10 @@
+release/
+electron/
+desktop/
+build/
+dist/
+node_modules/
+.git/
+.env.local
+*.dmg
+*.icns

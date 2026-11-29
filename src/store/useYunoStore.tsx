@@ -3,15 +3,11 @@ import type { ReactNode } from 'react'
 import { BOOKS } from '../books/registry'
 import { LESSONS } from '../lessons/registry'
 import {
-  connectWithGitHubToken,
-  consumePairingHashFromUrl,
-  loadCloudSyncConfig,
   mergeYunoStates,
-  pullRemoteState,
-  pushRemoteState,
-  saveCloudSyncConfig,
+  pullVercelCloudState,
+  pushVercelCloudState,
 } from '../lib/cloudSync'
-import type { CloudSyncConfig, CloudSyncStatus } from '../lib/cloudSync'
+import type { CloudSyncStatus } from '../lib/cloudSync'
 import { resolveQuizCardById } from '../lib/quizLookup'
 import { calculateNextReview, createInitialReviewCard, isCardDue } from '../lib/sm2'
 import type { ReviewQuality } from '../lib/sm2'
@@ -216,12 +212,10 @@ interface YunoStoreContextValue {
   freezesRemaining: number
   isDesktopApp: boolean
   desktopDataPath: string | null
-  cloudConfig: CloudSyncConfig | null
   cloudStatus: CloudSyncStatus
+  cloudLastSyncedAt: string | null
   cloudError: string | null
-  connectCloudSync: (token: string) => Promise<{ ok: boolean; error?: string }>
   syncNow: () => Promise<void>
-  disconnectCloudSync: () => void
   celebration: StreakCelebrationEvent | null
   dismissCelebration: () => void
   triggerStreakPreview: () => void
@@ -246,17 +240,13 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<YunoPersistedState>(loadLocalStorageState)
   const [celebration, setCelebration] = useState<StreakCelebrationEvent | null>(null)
   const [desktopDataPath, setDesktopDataPath] = useState<string | null>(null)
-  const [cloudConfig, setCloudConfig] = useState<CloudSyncConfig | null>(() => {
-    const fromHash = consumePairingHashFromUrl()
-    return fromHash ?? loadCloudSyncConfig()
-  })
-  const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>(() =>
-    cloudConfig ? 'syncing' : 'disconnected',
-  )
+  const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>('syncing')
+  const [cloudLastSyncedAt, setCloudLastSyncedAt] = useState<string | null>(null)
   const [cloudError, setCloudError] = useState<string | null>(null)
 
   const isDesktopApp = Boolean(typeof window !== 'undefined' && window.yunoDesktop?.isElectron)
   const hydratedRef = useRef(!isDesktopApp)
+  const initialCloudDoneRef = useRef(false)
   const stateRef = useRef(state)
   stateRef.current = state
   const skipNextPushRef = useRef(false)
@@ -293,62 +283,56 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // Perform a full Pull -> Merge -> Push cycle against the user's private GitHub Gist
-  const runCloudSync = useCallback(
-    async (cfg: CloudSyncConfig) => {
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
-        setCloudStatus('offline')
-        return
-      }
-      setCloudStatus('syncing')
-      setCloudError(null)
+  // Automatic Pull -> Merge -> Push cycle against Vercel /api/sync
+  const runCloudSync = useCallback(async () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setCloudStatus('offline')
+      return
+    }
+    setCloudStatus('syncing')
+    setCloudError(null)
 
-      const pulled = await pullRemoteState(cfg)
-      if (!pulled.ok) {
-        setCloudStatus(pulled.error === 'Offline' ? 'offline' : 'error')
-        setCloudError(pulled.error ?? 'Synchronisation fehlgeschlagen.')
-        return
-      }
-
-      let nextState = stateRef.current
-      if (pulled.remoteState) {
-        const sanitizedRemote = sanitizePersistedState(pulled.remoteState)
-        nextState = mergeYunoStates(stateRef.current, sanitizedRemote)
-        skipNextPushRef.current = true
-        setState(nextState)
-      }
-
-      const pushed = await pushRemoteState(cfg, nextState)
-      if (pushed.ok) {
-        const updatedCfg: CloudSyncConfig = { ...cfg, lastSyncedAt: new Date().toISOString() }
-        setCloudConfig(updatedCfg)
-        setCloudStatus('synced')
-      } else {
-        setCloudStatus(pushed.error === 'Offline' ? 'offline' : 'error')
-        setCloudError(pushed.error ?? 'Upload fehlgeschlagen.')
-      }
-    },
-    [],
-  )
-
-  // Initial pull & automatic sync when returning to the app on iPhone/iPad/Mac or coming online
-  useEffect(() => {
-    if (!cloudConfig) {
-      setCloudStatus('disconnected')
+    const pulled = await pullVercelCloudState()
+    if (!pulled.ok) {
+      setCloudStatus(pulled.error === 'Offline' ? 'offline' : 'error')
+      setCloudError(pulled.error ?? 'Synchronisation fehlgeschlagen.')
+      initialCloudDoneRef.current = true
       return
     }
 
+    let nextState = stateRef.current
+    if (pulled.remoteState) {
+      const sanitizedRemote = sanitizePersistedState(pulled.remoteState)
+      nextState = mergeYunoStates(stateRef.current, sanitizedRemote)
+      skipNextPushRef.current = true
+      setState(nextState)
+    }
+
+    const pushed = await pushVercelCloudState(nextState)
+    initialCloudDoneRef.current = true
+    if (pushed.ok) {
+      setCloudLastSyncedAt(pushed.syncedAt ?? new Date().toISOString())
+      setCloudStatus('synced')
+      setCloudError(null)
+    } else {
+      setCloudStatus(pushed.error === 'Offline' ? 'offline' : 'error')
+      setCloudError(pushed.error ?? 'Upload fehlgeschlagen.')
+    }
+  }, [])
+
+  // Auto-sync on launch, when returning to tab/app on iPhone/iPad/Mac, and when coming back online
+  useEffect(() => {
     const timer = setTimeout(() => {
-      void runCloudSync(cloudConfig)
+      void runCloudSync()
     }, 350)
 
     const handleResume = () => {
       if (document.visibilityState === 'visible') {
-        void runCloudSync(cloudConfig)
+        void runCloudSync()
       }
     }
     const handleOnline = () => {
-      void runCloudSync(cloudConfig)
+      void runCloudSync()
     }
 
     window.addEventListener('online', handleOnline)
@@ -359,9 +343,9 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('online', handleOnline)
       document.removeEventListener('visibilitychange', handleResume)
     }
-  }, [cloudConfig?.gistId, cloudConfig?.token, runCloudSync])
+  }, [runCloudSync])
 
-  // Persist to localStorage, Electron IPC, and debounced Cloud Sync push
+  // Persist to localStorage, Electron IPC, and automatic debounced Vercel Cloud Sync push
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
@@ -373,7 +357,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       void window.yunoDesktop.saveData(state)
     }
 
-    if (!cloudConfig) return
+    if (!initialCloudDoneRef.current) return
     if (skipNextPushRef.current) {
       skipNextPushRef.current = false
       return
@@ -386,11 +370,9 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         return
       }
       setCloudStatus('syncing')
-      void pushRemoteState(cloudConfig, stateRef.current).then((res) => {
+      void pushVercelCloudState(stateRef.current).then((res) => {
         if (res.ok) {
-          setCloudConfig((prev) =>
-            prev ? { ...prev, lastSyncedAt: new Date().toISOString() } : prev,
-          )
+          setCloudLastSyncedAt(res.syncedAt ?? new Date().toISOString())
           setCloudStatus('synced')
           setCloudError(null)
         } else {
@@ -398,50 +380,16 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
           setCloudError(res.error ?? 'Sync fehlgeschlagen.')
         }
       })
-    }, 1400)
+    }, 1200)
 
     return () => {
       if (pushTimerRef.current) clearTimeout(pushTimerRef.current)
     }
-  }, [state, cloudConfig?.gistId, cloudConfig?.token])
-
-  const connectCloudSync = useCallback(async (token: string) => {
-    setCloudStatus('syncing')
-    setCloudError(null)
-    const result = await connectWithGitHubToken(token, stateRef.current)
-    if (!result.ok || !result.config) {
-      setCloudStatus('error')
-      setCloudError(result.error ?? 'Verbindung fehlgeschlagen.')
-      return { ok: false, error: result.error }
-    }
-
-    if (result.remoteState) {
-      const merged = mergeYunoStates(
-        stateRef.current,
-        sanitizePersistedState(result.remoteState),
-      )
-      skipNextPushRef.current = true
-      setState(merged)
-      await pushRemoteState(result.config, merged)
-    }
-
-    setCloudConfig(result.config)
-    setCloudStatus('synced')
-    setCloudError(null)
-    return { ok: true }
-  }, [])
+  }, [state])
 
   const syncNow = useCallback(async () => {
-    if (!cloudConfig) return
-    await runCloudSync(cloudConfig)
-  }, [cloudConfig, runCloudSync])
-
-  const disconnectCloudSync = useCallback(() => {
-    saveCloudSyncConfig(null)
-    setCloudConfig(null)
-    setCloudStatus('disconnected')
-    setCloudError(null)
-  }, [])
+    await runCloudSync()
+  }, [runCloudSync])
 
   const streakSettings = state.streakSettings ?? DEFAULT_STREAK_SETTINGS
   const freezesRemaining =
@@ -812,12 +760,10 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       freezesRemaining,
       isDesktopApp,
       desktopDataPath,
-      cloudConfig,
       cloudStatus,
+      cloudLastSyncedAt,
       cloudError,
-      connectCloudSync,
       syncNow,
-      disconnectCloudSync,
       celebration,
       dismissCelebration,
       triggerStreakPreview,
@@ -840,12 +786,10 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       freezesRemaining,
       isDesktopApp,
       desktopDataPath,
-      cloudConfig,
       cloudStatus,
+      cloudLastSyncedAt,
       cloudError,
-      connectCloudSync,
       syncNow,
-      disconnectCloudSync,
       celebration,
       dismissCelebration,
       triggerStreakPreview,

@@ -3,7 +3,6 @@ import {
   Cloud,
   Copy,
   Download,
-  ExternalLink,
   Flame,
   FolderOpen,
   PlaySquare,
@@ -11,14 +10,13 @@ import {
   Smartphone,
   Snowflake,
   Trash2,
-  Unlink,
   Upload,
   X,
 } from 'lucide-react'
 import QRCode from 'qrcode'
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import { buildPairingUrl } from '../../lib/cloudSync'
+import { VERCEL_APP_URL } from '../../lib/cloudSync'
 import { ALL_WEEKDAYS, WEEKDAY_FULL_DE, WEEKDAY_SHORT_DE } from '../../lib/streak'
 import { useYunoStore } from '../../store/useYunoStore'
 
@@ -27,19 +25,14 @@ interface BackupModalProps {
   onClose: () => void
 }
 
-const GITHUB_TOKEN_URL =
-  'https://github.com/settings/tokens/new?scopes=gist&description=Yuno+2.0+Cloud+Sync'
-
 export function BackupModal({ open, onClose }: BackupModalProps) {
   const {
     isDesktopApp,
     desktopDataPath,
-    cloudConfig,
     cloudStatus,
+    cloudLastSyncedAt,
     cloudError,
-    connectCloudSync,
     syncNow,
-    disconnectCloudSync,
     streakSettings,
     freezesRemaining,
     updateStreakSettings,
@@ -50,20 +43,14 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
 
   const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
-  const [tokenInput, setTokenInput] = useState('')
-  const [connecting, setConnecting] = useState(false)
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copiedLink, setCopiedLink] = useState(false)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
-    if (!open || !cloudConfig) {
-      setQrDataUrl(null)
-      return
-    }
+    if (!open) return
     let cancelled = false
-    const pairingUrl = buildPairingUrl(cloudConfig)
-    QRCode.toDataURL(pairingUrl, {
+    QRCode.toDataURL(VERCEL_APP_URL, {
       width: 220,
       margin: 1,
       color: { dark: '#1D1D1F', light: '#FFFFFF' },
@@ -77,29 +64,13 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     return () => {
       cancelled = true
     }
-  }, [open, cloudConfig])
+  }, [open])
 
   if (!open) return null
 
-  const handleConnectCloud = async () => {
-    setConnecting(true)
-    const res = await connectCloudSync(tokenInput)
-    setConnecting(false)
-    if (res.ok) {
-      setTokenInput('')
-      setStatus({
-        type: 'ok',
-        text: 'Cloud-Sync aktiv! Scanne jetzt einfach den QR-Code mit iPhone oder iPad.',
-      })
-    } else {
-      setStatus({ type: 'err', text: res.error ?? 'Cloud-Sync fehlgeschlagen.' })
-    }
-  }
-
-  const handleCopyPairingLink = async () => {
-    if (!cloudConfig) return
+  const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(buildPairingUrl(cloudConfig))
+      await navigator.clipboard.writeText(VERCEL_APP_URL)
       setCopiedLink(true)
       setTimeout(() => setCopiedLink(false), 2000)
     } catch {
@@ -166,10 +137,10 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-apple-display text-lg text-[#1D1D1F]">
-              Einstellungen, Cloud-Sync &amp; Backup
+              Einstellungen, Vercel-Sync &amp; Backup
             </h2>
             <p className="text-xs text-[#6E6E73]">
-              Automatische Synchronisation für Mac, iPhone &amp; iPad.
+              Automatischer Echtzeit-Sync für Mac, iPhone &amp; iPad.
             </p>
           </div>
           <button
@@ -182,13 +153,13 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         </div>
 
         {/* ============================================================
-            1. AUTOMATIC CLOUD SYNC (MAC + IPHONE + IPAD)
+            1. ZERO-CONFIG AUTOMATIC VERCEL CLOUD SYNC
            ============================================================ */}
         <div className="space-y-3.5 rounded-2xl border border-[#0071E3]/20 bg-[#F2F8FF] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-extrabold text-[#1D1D1F]">
               <Cloud className="h-4 w-4 text-[#0071E3]" />
-              <span>Automatischer Cloud-Sync (Mac, iPhone &amp; iPad)</span>
+              <span>Vercel Cloud-Sync (Mac, iPhone &amp; iPad)</span>
             </div>
             <span
               className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
@@ -196,122 +167,66 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
                   ? 'bg-[#DCFCE7] text-[#15803D]'
                   : cloudStatus === 'syncing'
                     ? 'bg-[#DBEAFE] text-[#1D4ED8]'
-                    : cloudStatus === 'offline' || cloudStatus === 'error'
-                      ? 'bg-[#FEF3C7] text-[#B45309]'
-                      : 'bg-white text-[#6E6E73]'
+                    : 'bg-[#FEF3C7] text-[#B45309]'
               }`}
             >
               {cloudStatus === 'synced'
-                ? 'Aktiv & synchron'
+                ? 'Automatisch synchron'
                 : cloudStatus === 'syncing'
                   ? 'Synchronisiere…'
                   : cloudStatus === 'offline'
                     ? 'Offline'
-                    : cloudStatus === 'error'
-                      ? 'Fehler'
-                      : 'Nicht verbunden'}
+                    : 'Fehler'}
             </span>
           </div>
 
-          {!cloudConfig ? (
-            <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold text-[#515154]">
+              {cloudLastSyncedAt
+                ? `Zuletzt synchronisiert: ${new Date(cloudLastSyncedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`
+                : 'Synchronisiert automatisch XP, Streak, Freezes, Lektionen & Bücher'}
+            </span>
+            <button
+              type="button"
+              onClick={() => void syncNow()}
+              className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#0071E3] ring-1 ring-black/[0.06] hover:bg-[#E8F2FC]"
+            >
+              <RefreshCw className={`h-3 w-3 ${cloudStatus === 'syncing' ? 'animate-spin' : ''}`} />
+              <span>Jetzt syncen</span>
+            </button>
+          </div>
+
+          {/* Direct QR Code to https://yuno-2.vercel.app for iPhone & iPad */}
+          <div className="grid items-center gap-4 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.06] sm:grid-cols-[132px_1fr]">
+            {qrDataUrl && (
+              <img
+                src={qrDataUrl}
+                alt="QR-Code zu https://yuno-2.vercel.app"
+                className="mx-auto h-32 w-32 rounded-xl border border-black/[0.06]"
+              />
+            )}
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1D1D1F]">
+                <Smartphone className="h-3.5 w-3.5 text-[#0071E3]" />
+                <span>Auf iPhone &amp; iPad öffnen</span>
+              </div>
               <p className="text-[11px] leading-relaxed font-medium text-[#515154]">
-                Speichert deinen Lernstand (XP, Streak, Freezes, Bücher &amp; Wiederholungen)
-                kostenlos in einem <strong>privaten GitHub Gist</strong> und hält Mac, Handy &amp;
-                iPad automatisch synchron.
+                Scanne den QR-Code oder öffne <strong>yuno-2.vercel.app</strong> in Safari. Alles
+                synchronisiert sich <strong>sofort &amp; ohne Anmeldung</strong>. Über{' '}
+                <strong>Teilen → Zum Home-Bildschirm</strong> hast du es wie eine echte App.
               </p>
-
-              <a
-                href={GITHUB_TOKEN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#0071E3] shadow-2xs ring-1 ring-[#0071E3]/20 transition hover:bg-[#E8F2FC]"
+              <button
+                type="button"
+                onClick={() => void handleCopyUrl()}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-[11px] font-bold text-[#1D1D1F] hover:bg-[#E5E5EA]"
               >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>1. Sync-Token bei GitHub erstellen (nur „gist“)</span>
-              </a>
-
-              <div className="flex gap-2">
-                <input
-                  type="password"
-                  value={tokenInput}
-                  onChange={(e) => setTokenInput(e.target.value)}
-                  placeholder="2. GitHub Token hier einfügen (ghp_…)"
-                  className="flex-1 rounded-xl border border-black/[0.1] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] placeholder:text-[#AEAEB2] focus:border-[#0071E3] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  disabled={connecting || !tokenInput.trim()}
-                  onClick={() => void handleConnectCloud()}
-                  className="rounded-xl bg-[#0071E3] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#0077ED] disabled:opacity-50"
-                >
-                  {connecting ? '…' : 'Verbinden'}
-                </button>
-              </div>
+                <Copy className="h-3 w-3" />
+                <span>{copiedLink ? 'Link kopiert!' : 'yuno-2.vercel.app kopieren'}</span>
+              </button>
             </div>
-          ) : (
-            <div className="space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#515154]">
-                  {cloudConfig.lastSyncedAt
-                    ? `Zuletzt synchronisiert: ${new Date(cloudConfig.lastSyncedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`
-                    : 'Verbunden mit deinem privaten Sync-Speicher'}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => void syncNow()}
-                    className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#0071E3] ring-1 ring-black/[0.06] hover:bg-[#E8F2FC]"
-                  >
-                    <RefreshCw className={`h-3 w-3 ${cloudStatus === 'syncing' ? 'animate-spin' : ''}`} />
-                    <span>Jetzt syncen</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={disconnectCloudSync}
-                    className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#DC2626] ring-1 ring-black/[0.06] hover:bg-[#FEF2F2]"
-                    title="Cloud-Sync auf diesem Gerät trennen"
-                  >
-                    <Unlink className="h-3 w-3" />
-                  </button>
-                </div>
-              </div>
+          </div>
 
-              {/* QR Code Pairing for iPhone & iPad */}
-              <div className="grid items-center gap-4 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.06] sm:grid-cols-[136px_1fr]">
-                {qrDataUrl && (
-                  <img
-                    src={qrDataUrl}
-                    alt="QR-Code zum Koppeln von iPhone und iPad"
-                    className="mx-auto h-32 w-32 rounded-xl border border-black/[0.06]"
-                  />
-                )}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1D1D1F]">
-                    <Smartphone className="h-3.5 w-3.5 text-[#0071E3]" />
-                    <span>iPhone &amp; iPad in 5 Sek. koppeln</span>
-                  </div>
-                  <p className="text-[11px] leading-relaxed font-medium text-[#515154]">
-                    Scanne diesen QR-Code mit deiner iPhone- oder iPad-Kamera. Yuno 2.0 öffnet sich
-                    fertig gekoppelt. Tipp: In Safari über <strong>Teilen → Zum Home-Bildschirm</strong>{' '}
-                    wie eine echte App ablegen!
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyPairingLink()}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-[11px] font-bold text-[#1D1D1F] hover:bg-[#E5E5EA]"
-                  >
-                    <Copy className="h-3 w-3" />
-                    <span>{copiedLink ? 'Link kopiert!' : 'Kopplungs-Link kopieren (AirDrop)'}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {cloudError && (
-            <p className="text-[11px] font-bold text-[#DC2626]">{cloudError}</p>
-          )}
+          {cloudError && <p className="text-[11px] font-bold text-[#DC2626]">{cloudError}</p>}
         </div>
 
         {/* ============================================================
