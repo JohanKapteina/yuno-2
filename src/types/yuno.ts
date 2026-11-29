@@ -331,6 +331,7 @@ export interface StreakSettings {
 
 export interface YunoPersistedState {
   version: number
+  updatedAt?: string
   xp: number
   streakDays: number
   lastActivityDate: string | null

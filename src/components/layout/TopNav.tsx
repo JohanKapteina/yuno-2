@@ -1,5 +1,16 @@
 import { motion } from 'framer-motion'
-import { BookMarked, Compass, Flame, Layers, Settings, Snowflake, Sparkles } from 'lucide-react'
+import {
+  BookMarked,
+  Cloud,
+  CloudOff,
+  Compass,
+  Flame,
+  Layers,
+  RefreshCw,
+  Settings,
+  Snowflake,
+  Sparkles,
+} from 'lucide-react'
 import { WEEKDAY_FULL_DE } from '../../lib/streak'
 import { useYunoStore } from '../../store/useYunoStore'
 
@@ -26,35 +37,36 @@ interface TopNavProps {
 }
 
 export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
-  const { state, dueCards, streakSettings, freezesRemaining, triggerStreakPreview } = useYunoStore()
+  const { state, dueCards, streakSettings, freezesRemaining, cloudStatus, triggerStreakPreview } =
+    useYunoStore()
   const isMacElectron =
     typeof window !== 'undefined' &&
     Boolean(window.yunoDesktop?.isElectron && window.yunoDesktop?.platform === 'darwin')
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-black/[0.06] bg-white/85 backdrop-blur-2xl ${
+      className={`sticky top-0 z-40 border-b border-black/[0.06] bg-white/88 backdrop-blur-2xl ${
         isMacElectron ? 'electron-drag-region' : ''
       }`}
     >
       <div
-        className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 py-3 pr-4 sm:flex-nowrap sm:pr-6 ${
-          isMacElectron ? 'pl-22 sm:pl-24' : 'pl-4 sm:pl-6'
+        className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 py-2.5 pr-3 sm:flex-nowrap sm:gap-3 sm:py-3 sm:pr-6 ${
+          isMacElectron ? 'pl-22 sm:pl-24' : 'pl-3 sm:pl-6'
         }`}
       >
         {/* Brand */}
         <button
           type="button"
           onClick={() => onNavigate({ view: 'dashboard' })}
-          className="electron-no-drag group flex items-center gap-2.5 text-left"
+          className="electron-no-drag group flex items-center gap-2 text-left"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#1D1D1F] text-white shadow-xs transition group-hover:scale-105">
-            <Compass className="h-5 w-5 text-white transition-transform duration-300 group-hover:rotate-45" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1D1D1F] text-white shadow-xs transition group-hover:scale-105 sm:h-9 sm:w-9 sm:rounded-2xl">
+            <Compass className="h-4 w-4 text-white transition-transform duration-300 group-hover:rotate-45 sm:h-5 sm:w-5" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-apple-black text-lg text-[#1D1D1F]">Yuno</span>
-              <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#515154]">
+              <span className="font-apple-black text-base text-[#1D1D1F] sm:text-lg">Yuno</span>
+              <span className="rounded-full bg-[#F2F2F7] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#515154]">
                 2.0
               </span>
             </div>
@@ -64,59 +76,12 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
           </div>
         </button>
 
-        {/* 3-Area Segmented Control: Lektionen | Bibliothek | Wiederholung */}
-        <nav className="electron-no-drag flex items-center gap-1 rounded-full bg-[#EFEFF4] p-1">
-          <button
-            type="button"
-            onClick={() => onNavigate({ view: 'dashboard' })}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:px-3.5 sm:text-sm ${
-              route.view === 'dashboard' || route.view === 'lesson'
-                ? 'bg-white text-[#1D1D1F] shadow-xs'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-            }`}
-          >
-            <Compass className="h-3.5 w-3.5" />
-            <span>Lektionen</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate({ view: 'library' })}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:px-3.5 sm:text-sm ${
-              route.view === 'library' || route.view === 'book'
-                ? 'bg-white text-[#1D1D1F] shadow-xs'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-            }`}
-          >
-            <BookMarked className="h-3.5 w-3.5" />
-            <span>Bibliothek</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate({ view: 'review' })}
-            className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:px-3.5 sm:text-sm ${
-              route.view === 'review'
-                ? 'bg-white text-[#1D1D1F] shadow-xs'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            <span>Wiederholung</span>
-            {dueCards.length > 0 && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF3B30] px-1.5 font-mono text-[11px] font-bold text-white">
-                {dueCards.length}
-              </span>
-            )}
-          </button>
-        </nav>
-
-        {/* ALWAYS-VISIBLE Streak + Freezes + XP + Settings */}
-        <div className="electron-no-drag flex items-center gap-1.5 sm:gap-2">
+        {/* ALWAYS-VISIBLE Streak + Freezes + XP + Cloud Sync + Settings (mobile order 2, desktop order 3) */}
+        <div className="electron-no-drag flex items-center gap-1.5 sm:order-3">
           <button
             type="button"
             onClick={triggerStreakPreview}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E6] px-2.5 py-1.5 text-xs font-extrabold text-[#D95300] transition hover:bg-[#FFE6CC]"
+            className="inline-flex items-center gap-1 rounded-full bg-[#FFF3E6] px-2.5 py-1.5 text-xs font-extrabold text-[#D95300] transition hover:bg-[#FFE6CC]"
             title="Gemeinsame Lernserie (Lektionen & Bibliothek)"
           >
             <motion.span
@@ -140,7 +105,7 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
           <button
             type="button"
             onClick={onOpenBackup}
-            className="inline-flex items-center gap-1 rounded-full bg-[#E0F2FE] px-2.5 py-1.5 text-xs font-extrabold text-[#0284C7] transition hover:bg-[#BAE6FD]"
+            className="inline-flex items-center gap-1 rounded-full bg-[#E0F2FE] px-2 py-1.5 text-xs font-extrabold text-[#0284C7] transition hover:bg-[#BAE6FD]"
             title={`${freezesRemaining} von ${streakSettings.weeklyFreezesMax} Streak-Freezes (Auffüllung jeden ${WEEKDAY_FULL_DE[streakSettings.freezeRefillDay]})`}
           >
             <Snowflake className="h-3.5 w-3.5" />
@@ -158,13 +123,92 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
           <button
             type="button"
             onClick={onOpenBackup}
+            className={`flex h-8 w-8 items-center justify-center rounded-full transition ${
+              cloudStatus === 'synced'
+                ? 'bg-[#DCFCE7] text-[#15803D] hover:bg-[#BBF7D0]'
+                : cloudStatus === 'syncing'
+                  ? 'bg-[#E8F2FC] text-[#0071E3]'
+                  : cloudStatus === 'offline' || cloudStatus === 'error'
+                    ? 'bg-[#FEF3C7] text-[#B45309]'
+                    : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+            }`}
+            title={
+              cloudStatus === 'synced'
+                ? 'Cloud-Sync aktiv (Mac, iPhone & iPad)'
+                : cloudStatus === 'syncing'
+                  ? 'Synchronisiere…'
+                  : cloudStatus === 'offline'
+                    ? 'Offline — wird automatisch synchronisiert sobald wieder online'
+                    : 'Cloud-Sync einrichten (Mac, iPhone & iPad)'
+            }
+            aria-label="Cloud-Sync Status"
+          >
+            {cloudStatus === 'syncing' ? (
+              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+            ) : cloudStatus === 'offline' || cloudStatus === 'error' ? (
+              <CloudOff className="h-3.5 w-3.5" />
+            ) : (
+              <Cloud className="h-3.5 w-3.5" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenBackup}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F2F2F7] text-[#515154] transition hover:bg-[#E5E5EA] hover:text-[#1D1D1F]"
-            title="Einstellungen, Wochenstart & Backup"
-            aria-label="Einstellungen & Backup öffnen"
+            title="Einstellungen, Cloud-Sync & Backup"
+            aria-label="Einstellungen & Cloud-Sync öffnen"
           >
             <Settings className="h-3.5 w-3.5" />
           </button>
         </div>
+
+        {/* 3-Area Segmented Control: Lektionen | Bibliothek | Wiederholung */}
+        <nav className="electron-no-drag flex w-full items-center justify-center gap-1 rounded-full bg-[#EFEFF4] p-1 sm:order-2 sm:w-auto">
+          <button
+            type="button"
+            onClick={() => onNavigate({ view: 'dashboard' })}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:flex-none sm:px-3.5 sm:text-sm ${
+              route.view === 'dashboard' || route.view === 'lesson'
+                ? 'bg-white text-[#1D1D1F] shadow-xs'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+            }`}
+          >
+            <Compass className="h-3.5 w-3.5" />
+            <span>Lektionen</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ view: 'library' })}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:flex-none sm:px-3.5 sm:text-sm ${
+              route.view === 'library' || route.view === 'book'
+                ? 'bg-white text-[#1D1D1F] shadow-xs'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+            }`}
+          >
+            <BookMarked className="h-3.5 w-3.5" />
+            <span>Bibliothek</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ view: 'review' })}
+            className={`relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition sm:flex-none sm:px-3.5 sm:text-sm ${
+              route.view === 'review'
+                ? 'bg-white text-[#1D1D1F] shadow-xs'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>Wiederholung</span>
+            {dueCards.length > 0 && (
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF3B30] px-1.5 font-mono text-[11px] font-bold text-white">
+                {dueCards.length}
+              </span>
+            )}
+          </button>
+        </nav>
       </div>
     </header>
   )
