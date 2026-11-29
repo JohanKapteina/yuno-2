@@ -1,21 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Flame, Sparkles, X } from 'lucide-react'
-import { getLocalDateKey, useYunoStore } from '../../store/useYunoStore'
-
-const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
-
-function getCurrentWeekDates(): Array<{ label: string; key: string; isToday: boolean }> {
-  const now = new Date()
-  const jsDay = now.getDay() // 0=Sun..6=Sat
-  const mondayOffset = jsDay === 0 ? -6 : 1 - jsDay
-  const todayKey = getLocalDateKey(now)
-  return WEEKDAYS.map((label, idx) => {
-    const d = new Date(now)
-    d.setDate(now.getDate() + mondayOffset + idx)
-    const key = getLocalDateKey(d)
-    return { label, key, isToday: key === todayKey }
-  })
-}
+import { Check, Flame, Snowflake, Sparkles, X } from 'lucide-react'
+import { WEEKDAY_FULL_DE, getCurrentWeekDays } from '../../lib/streak'
+import { useYunoStore } from '../../store/useYunoStore'
 
 const SPARKS = [
   { x: -78, y: -58, delay: 0.08, color: '#FF6B00' },
@@ -27,9 +13,10 @@ const SPARKS = [
 ]
 
 export function StreakCelebration() {
-  const { celebration, dismissCelebration, state } = useYunoStore()
+  const { celebration, dismissCelebration, state, streakSettings, freezesRemaining } = useYunoStore()
   const activeDates = state.activeDates ?? []
-  const week = getCurrentWeekDates()
+  const frozenDates = state.frozenDates ?? []
+  const week = getCurrentWeekDays(streakSettings.weekStartDay)
 
   return (
     <AnimatePresence>
@@ -61,7 +48,6 @@ export function StreakCelebration() {
 
             {/* Animated Flame Hero */}
             <div className="relative mx-auto mt-2 flex h-32 w-32 items-center justify-center">
-              {/* Breathing rings */}
               <motion.div
                 initial={{ scale: 0.6, opacity: 0 }}
                 animate={{ scale: [0.92, 1.24, 0.92], opacity: [0.32, 0.08, 0.32] }}
@@ -82,7 +68,6 @@ export function StreakCelebration() {
                 </motion.div>
               </motion.div>
 
-              {/* Radial celebratory particles */}
               {SPARKS.map((sp, i) => (
                 <motion.span
                   key={i}
@@ -95,7 +80,6 @@ export function StreakCelebration() {
               ))}
             </div>
 
-            {/* Ultra-bold Day Count */}
             <motion.div
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -106,15 +90,16 @@ export function StreakCelebration() {
                 {celebration.streakDays} {celebration.streakDays === 1 ? 'Tag' : 'Tage'}
               </span>
               <p className="mt-1 text-base font-extrabold tracking-tight text-[#FF6B00]">
-                Lernserie aktiv!
+                Gemeinsame Lernserie (Lektionen &amp; Bücher)
               </p>
               <p className="mt-1 text-sm text-[#6E6E73]">{celebration.reason}</p>
             </motion.div>
 
-            {/* 7-day animated strip */}
+            {/* 7-day animated strip starting on configured weekStartDay */}
             <div className="mt-6 grid grid-cols-7 gap-2 rounded-2xl bg-[#F5F5F7] p-3">
               {week.map((day, i) => {
                 const done = activeDates.includes(day.key) || (day.isToday && state.streakDays > 0)
+                const frozen = !done && frozenDates.includes(day.key)
                 return (
                   <div key={day.key} className="flex flex-col items-center gap-1.5">
                     <motion.div
@@ -124,12 +109,20 @@ export function StreakCelebration() {
                       className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
                         done
                           ? 'bg-[#FF6B00] text-white shadow-sm'
-                          : day.isToday
-                            ? 'border-2 border-dashed border-[#FF6B00] bg-white text-[#FF6B00]'
-                            : 'bg-white text-[#AEAEB2]'
+                          : frozen
+                            ? 'bg-[#E0F2FE] text-[#0284C7] ring-1 ring-[#38BDF8]/50'
+                            : day.isToday
+                              ? 'border-2 border-dashed border-[#FF6B00] bg-white text-[#FF6B00]'
+                              : 'bg-white text-[#AEAEB2]'
                       }`}
                     >
-                      {done ? <Check className="h-4 w-4 stroke-[3]" /> : day.label[0]}
+                      {done ? (
+                        <Check className="h-4 w-4 stroke-[3]" />
+                      ) : frozen ? (
+                        <Snowflake className="h-4 w-4" />
+                      ) : (
+                        day.label[0]
+                      )}
                     </motion.div>
                     <span
                       className={`text-[10px] font-bold ${
@@ -143,12 +136,19 @@ export function StreakCelebration() {
               })}
             </div>
 
-            {celebration.earnedXp > 0 && (
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#E8F2FC] px-3.5 py-1 text-xs font-bold text-[#0071E3]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{celebration.earnedXp.toLocaleString('de-DE')} XP gesammelt</span>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-3.5 py-1 text-xs font-extrabold text-[#0284C7]">
+                <Snowflake className="h-3.5 w-3.5" />
+                <span>
+                  {freezesRemaining}/{streakSettings.weeklyFreezesMax} Freezes · Refill:{' '}
+                  {WEEKDAY_FULL_DE[streakSettings.freezeRefillDay]}
+                </span>
               </div>
-            )}
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F2FC] px-3.5 py-1 text-xs font-bold text-[#0071E3]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{state.xp.toLocaleString('de-DE')} XP gesamt</span>
+              </div>
+            </div>
 
             <button
               type="button"

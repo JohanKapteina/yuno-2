@@ -1,12 +1,16 @@
 # MEDIA_RULES.md
 
 ### Medien- & Internet-Recherche-Regeln (ZERO Broken Links!)
-1. **Keine erfundenen URLs:** Erfinde niemals Bild-URLs oder YouTube-IDs aus dem Gedächtnis. Jede externe URL muss vor dem Einbau aktiv verifiziert oder über offizielle APIs geladen werden.
-2. **Fotos, Gemälde, Architektur, Porträts, Natur:**
-   - Nutze primär die **Wikimedia Commons / Wikipedia REST API** (`https://de.wikipedia.org/api/rest_v1/page/summary/<Titel>` oder direkte verifizierte `upload.wikimedia.org`-URLs) für hochauflösende, lizenzsichere Bilder.
-   - Baue eine wiederverwendbare `<SmartMediaImage />`-Komponente mit sauberem Loading-State, Bildunterschrift, Quellenangabe und automatischem Fallback-Handling, falls ein Bild nicht lädt.
-3. **Videos & echte Musikaufnahmen:**
-   - Suche aktiv echte, verfügbare **YouTube-Videos** (z. B. Dokus, historische Aufnahmen, Symphonien, Live-Aufführungen, Erklärclips).
-   - Bette sie über eine wiederverwendbare `<SmartVideoPlayer />`-Komponente (`youtube-nocookie.com`) ein – **immer mit präzisen `start`- und `end`-Sekunden**, damit der Nutzer direkt die relevante Stelle sieht/hört.
-4. **Interaktive Musik:**
-   - Nutze für Musiktheorie, Motive, Akkorde, Rhythmen oder Stilvergleiche zusätzlich eine wiederverwendbare `<MusicLab />`-Komponente auf Basis von `Tone.js`, sodass der Nutzer Töne, Akkorde und Rhythmen direkt durch Klicken live hören kann.
+
+1. **Zero Broken Links:**
+   - Niemals Bild-URLs, Buchcover-URLs oder YouTube-IDs aus dem Gedächtnis erfinden.
+   - Jede externe URL wird vor dem Einbau aktiv verifiziert oder über offizielle APIs geladen.
+2. **Bilder & Fotos (Wikimedia Commons / Wikipedia REST API):**
+   - Nutze primär verifizierte `upload.wikimedia.org`-URLs (per MediaWiki Query API / Wikipedia REST API) für hochauflösende, lizenzsichere Bilder.
+   - Bette sie über `<SmartMediaImage />` ein (Zoom/Vollbild, Quellenangabe, unbeschnittene `contain`/`natural`-Darstellung und sauberer Offline-Fallback).
+3. **Buchcover (100 % lokal & offline-sicher):**
+   - Recherchiere das echte, hochauflösende Buchcover (z. B. über Open Library Covers API, Google Books oder Wikimedia) und verifiziere visuell, dass es ein echtes Cover (kein Platzhalter) ist.
+   - Speichere jedes Buchcover lokal unter `/public/covers/<slug>.jpg`, damit die Bücherwand immer gestochen scharf und **100 % offline-sicher** lädt.
+4. **Videos & Musik:**
+   - Verifizierte YouTube-Embeds über `<SmartVideoPlayer />` mit präzisen Sprungmarken (`start`-Sekunden, optional `end`-Hinweis ohne Zwangsschnitt), sauberem lokalem HTTP-Referer (`127.0.0.1`) in der Electron-Desktop-App und direktem „In YouTube (Premium) öffnen“-Link.
+   - Interaktives Audio über `<MusicLab />` und die 100 % offline-fähige Synthesizer-Engine (`src/lib/audioEngine.ts` / `Tone.js`).

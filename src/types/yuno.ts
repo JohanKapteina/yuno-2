@@ -39,8 +39,13 @@ export interface QuizResult {
 
 export interface BaseQuizCard {
   id: string
+  /** For lessons: lesson.id; for books: book.id */
   lessonId: string
   categoryId: CategoryId
+  sourceType?: 'lesson' | 'book'
+  bookId?: string
+  chapterId?: string
+  systemId?: string
   prompt: string
   hint?: string
   explanation: string
@@ -149,6 +154,18 @@ export interface VisualConnectQuizCard extends BaseQuizCard {
   }>
 }
 
+export interface ActiveRecallQuizCard extends BaseQuizCard {
+  type: 'active-recall'
+  /** Optional concrete situation or transfer scenario */
+  scenario?: string
+  /** Crisp core answer shown when flipped/revealed */
+  answerSummary: string
+  /** Checklist of key concepts the user should have recalled */
+  keyPoints: string[]
+  /** Optional concrete praxis transfer */
+  applicationTip?: string
+}
+
 export type QuizCard =
   | MapPinQuizCard
   | TimelineSortQuizCard
@@ -156,6 +173,7 @@ export type QuizCard =
   | AudioMatchQuizCard
   | SliderEstimateQuizCard
   | VisualConnectQuizCard
+  | ActiveRecallQuizCard
 
 export interface LessonScreenMeta {
   id: string
@@ -188,11 +206,88 @@ export interface LessonDefinition {
   quizzes: QuizCard[]
 }
 
+/* ===========================
+ * Bibliothek / Bücherwand
+ * =========================== */
+
+export type BookReadingStatus = 'reading' | 'completed'
+
+export interface BookHighlight {
+  quote: string
+  pageOrContext?: string
+  note?: string
+}
+
+export interface BookDeepDiveContent {
+  visualization?: ComponentType
+  visualizationTitle?: string
+  visualizationHint?: string
+  practicalApplication: {
+    title: string
+    steps: string[]
+  }
+  highlights: BookHighlight[]
+  quizIds: string[]
+}
+
+export interface BookChapter {
+  id: string
+  number: number
+  title: string
+  subtitle: string
+  oneLiner: string
+  bullets: string[]
+  relatedSystemIds: string[]
+  deepDive: BookDeepDiveContent
+}
+
+export interface BookSystemCluster {
+  id: string
+  title: string
+  badge: string
+  tagline: string
+  chapterNumbers: number[]
+  oneLiner: string
+  bullets: string[]
+  deepDive: BookDeepDiveContent
+}
+
+export interface BookDefinition {
+  id: string
+  slug: string
+  title: string
+  subtitle: string
+  author: string
+  year: number
+  source: 'Buch' | 'Blinkist' | 'Hörbuch' | 'Buch + Markierungen'
+  status: BookReadingStatus
+  categoryId: CategoryId
+  topics: string[]
+  accent: string
+  accentSoft: string
+  /** Local offline-safe cover path in /public/covers/<slug>.jpg (use relative ./covers/...) */
+  coverPath: string
+  coreThesis: string
+  coreSystemsSummary: Array<{
+    id: string
+    title: string
+    tagline: string
+    badge: string
+  }>
+  chapters: BookChapter[]
+  systems: BookSystemCluster[]
+  quizzes: QuizCard[]
+}
+
 /** Spaced Repetition (SM-2 + Leitner Box) card state */
 export interface ReviewCardState {
   cardId: string
   lessonId: string
   categoryId: CategoryId
+  sourceType?: 'lesson' | 'book'
+  bookId?: string
+  chapterId?: string
+  systemId?: string
   /** Leitner box 1..5 */
   box: number
   /** SM-2 ease factor (starts at 2.5, min 1.3) */
@@ -216,12 +311,35 @@ export interface LessonProgress {
   bestQuizScore?: number
 }
 
+export interface BookProgress {
+  bookId: string
+  status?: BookReadingStatus
+  masteredNodeIds: string[]
+  lastOpenedAt?: string
+}
+
+export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+export interface StreakSettings {
+  /** 0 = Sonntag (default), 1 = Montag, ..., 6 = Samstag */
+  weekStartDay: WeekdayIndex
+  /** 6 = Samstag (default) — day when 2 weekly streak freezes refill */
+  freezeRefillDay: WeekdayIndex
+  /** Default: 2 freezes per week */
+  weeklyFreezesMax: number
+}
+
 export interface YunoPersistedState {
   version: number
   xp: number
   streakDays: number
   lastActivityDate: string | null
   activeDates?: string[]
+  frozenDates?: string[]
+  streakFreezesRemaining?: number
+  lastFreezeRefillDate?: string | null
+  streakSettings?: StreakSettings
   lessonProgress: Record<string, LessonProgress>
+  bookProgress?: Record<string, BookProgress>
   reviewCards: Record<string, ReviewCardState>
 }

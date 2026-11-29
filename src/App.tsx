@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { getBookById } from './books/registry'
 import { BackupModal } from './components/backup/BackupModal'
 import { DashboardView } from './components/dashboard/DashboardView'
 import { TopNav } from './components/layout/TopNav'
 import type { ActiveRoute } from './components/layout/TopNav'
 import { LessonPlayerView } from './components/lesson/LessonPlayerView'
+import { BookDetailView } from './components/library/BookDetailView'
+import { BookshelfView } from './components/library/BookshelfView'
 import { ReviewFolderView } from './components/review/ReviewFolderView'
 import { StreakCelebration } from './components/ui/StreakCelebration'
 import { getLessonById } from './lessons/registry'
@@ -14,6 +17,7 @@ function YunoShell() {
   const [backupOpen, setBackupOpen] = useState(false)
 
   const activeLesson = route.view === 'lesson' ? getLessonById(route.lessonId) : undefined
+  const activeBook = route.view === 'book' ? getBookById(route.bookId) : undefined
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#F5F5F7] text-[#1D1D1F]">
@@ -31,10 +35,39 @@ function YunoShell() {
           />
         )}
 
+        {route.view === 'library' && (
+          <BookshelfView
+            onOpenBook={(bookId) => setRoute({ view: 'book', bookId })}
+            onQuizBook={(bookId) =>
+              setRoute({
+                view: 'review',
+                preset: { scope: 'book', bookId, autoStart: true },
+              })
+            }
+          />
+        )}
+
+        {route.view === 'book' && activeBook && (
+          <BookDetailView
+            key={activeBook.id}
+            book={activeBook}
+            onBackToShelf={() => setRoute({ view: 'library' })}
+            onStartBookQuiz={({ bookId, chapterId, systemId }) =>
+              setRoute({
+                view: 'review',
+                preset: { scope: 'book', bookId, chapterId, systemId, autoStart: true },
+              })
+            }
+          />
+        )}
+
         {route.view === 'review' && (
           <ReviewFolderView
+            key={JSON.stringify(route.preset ?? 'default')}
+            preset={route.preset}
             onBackToDashboard={() => setRoute({ view: 'dashboard' })}
             onOpenLesson={(lessonId) => setRoute({ view: 'lesson', lessonId })}
+            onOpenBook={(bookId) => setRoute({ view: 'book', bookId })}
           />
         )}
 
@@ -49,7 +82,7 @@ function YunoShell() {
       </main>
 
       <footer className="border-t border-black/[0.06] py-6 text-center text-xs font-medium text-[#86868B]">
-        Yuno 2.0 · Persönlicher visueller Wissensatlas
+        Yuno 2.0 · Persönlicher visueller Wissensatlas &amp; Bibliothek
       </footer>
 
       <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />

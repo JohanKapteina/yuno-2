@@ -1,4 +1,5 @@
 import type { QuizCard, QuizResult } from '../../types/yuno'
+import { ActiveRecallCard } from './ActiveRecallCard'
 import { AudioMatchQuiz } from './AudioMatchQuiz'
 import { ImageHotspotQuiz } from './ImageHotspotQuiz'
 import { MapPinQuiz } from './MapPinQuiz'
@@ -13,6 +14,7 @@ export const QUIZ_TYPE_LABELS: Record<QuizCard['type'], string> = {
   'audio-match': 'Audio-Zuordnung',
   'slider-estimate': 'Schätz-Regler',
   'visual-connect': 'Visuelle Verknüpfung',
+  'active-recall': 'Active Recall · System-Check',
 }
 
 interface QuizRendererProps {
@@ -34,5 +36,7 @@ export function QuizRenderer({ card, onComplete }: QuizRendererProps) {
       return <SliderEstimateQuiz key={card.id} card={card} onComplete={onComplete} />
     case 'visual-connect':
       return <VisualConnectQuiz key={card.id} card={card} onComplete={onComplete} />
+    case 'active-recall':
+      return <ActiveRecallCard key={card.id} card={card} onComplete={onComplete} />
   }
 }

@@ -1,28 +1,43 @@
 # VISUAL_GUIDELINES.md
 
-### Goldene Regeln für jede Lektion
-1. **Show, Don't Tell:** Maximal 3–4 kurze Sätze Text pro Screen. Erkläre Konzepte durch Interaktion, Visualisierung und echte Medien – nicht durch Textblöcke.
-2. **Echte Karten-Pflicht (Profi-Tipp):** Nutze für reale Länder, Kontinente, Meere und Grenzen **immer echte GeoJSON/TopoJSON-Daten** aus den Karten-Bibliotheken (Leaflet / d3-geo + world-atlas) statt handgezeichneter SVG-Polygone. Eigene SVGs sind nur für Taktik-Overlays, animierte Pfeile, Moleküle, Explosionszeichnungen und Schemata erlaubt!
-3. **Mindestens 1 echte Interaktion pro Screen:** Slider ziehen, Phasen weiterschalten, Hotspots auf Bildern anklicken, Regler verändern, Layer umschalten oder Audio abspielen. Keine statischen Deko-Boxen.
+### Goldene Regeln für jede Lektion & jedes Buch-System
+1. **Show, Don't Tell:** Wenig Fließtext, maximale visuelle Klarheit (Diagramme, Interaktionen, Karten, klare Stichpunkte, Mikro-Zusammenfassungen).
+2. **Echte Karten-Pflicht:** Nutze für reale Länder, Kontinente, Meere und Grenzen **immer echte GeoJSON/TopoJSON-Daten** aus den Karten-Bibliotheken (`d3-geo` + `topojson-client` + `world-atlas`) – niemals handgezeichnete Fantasie-Umrisse. Eigene SVGs sind nur für Taktik-Overlays, animierte Pfeile, Moleküle, Explosionszeichnungen, System-Diagramme und Schemata erlaubt!
+3. **Mindestens 1 echte Interaktion pro Screen / Deep-Dive:** Slider ziehen, Phasen weiterschalten, Hotspots auf Bildern anklicken, Regler verändern, Layer umschalten, Entscheidungsbaum durchspielen oder Audio abspielen. Keine statischen Deko-Boxen.
 
-### Visualisierungs-Matrix nach Kategorie
-Wähle beim Umwandeln neuer OneNote-Notizen pro Screen die passenden Module:
-- **Geschichte:** Territoriums-Slider (Reiche über Zeit auf echter Karte), animierte Schlacht-/Taktik-Karten (Phasen-Stepper mit `stroke-dashoffset`-Truppenpfeilen), Kausal-Zeitstrahl (Ursache-Wirkung-Highlighting), historische Fotos/Videos.
-- **Geografie:** Zoombarer Standort-Atlas mit pulsierenden Pins & Routen (Handelswege, Flüsse, Platten), interaktive Schichten-/Höhen-Querschnitte (SVG), Klimazonen-Layer.
-- **Architektur:** Echte Bauwerks-Fotos (Wikimedia) mit **klickbarem Hotspot-Scanner** (Bauteile hervorheben), Grundriss-Overlay, Epochen-Vergleichsslider (Vorher/Nachher).
-- **Kunst:** Hochauflösende Gemälde (Wikimedia) mit **Deep-Zoom & umschaltbaren Analyse-Layern** (Fluchtpunkt, Goldener Schnitt, Licht/Schatten, Farbpalette) + klickbare Detail-Hotspots.
-- **Musik:** Verifizierte YouTube-Hörbeispiele mit exakten Sprungmarken (`start`/`end`) + **interaktives Tone.js Sound-Lab** (klickbare Tonleitern, Dur/Moll-Vergleich, Rhythmus-Pattern, visuelle Wellenform/Motiv-Timeline).
-- **Politik:** Interaktive Gewaltenteilungs-/Macht-Organigramme, Parlaments-Sitzverteilung / politischer Kompass, animierter Gesetzgebungs-Flowchart, geopolitische Karten.
-- **Wirtschaft:** Interaktive Kurven- & Markt-Simulatoren mit Live-Slidern (Angebot/Nachfrage, Zins, Inflation), Geld-/Warenfluss-Sankey-Diagramme, Konjunkturphasen-Explorer.
-- **Wissenschaft:** Molekül- & Reaktions-Simulator (CPK-Farbschema, Bindungsbruch per Slider), Physik-/Chemie-Parameter-Spielplatz (Live-Regler für Temperatur, Druck, Strom, Gravitation), Größenordnungs-Zoom.
-- **Technologie:** Interaktive Explosionszeichnungen (Bauteil anklicken → Detailfokus), animierte Daten-/Signalfluss-Simulationen Schritt für Schritt.
-- **Natur:** Ein-/ausblendbare Anatomie- & Zell-Layer, animierte Ökosystem-Nahrungsnetze & Kreisläufe, echte Verbreitungskarten mit Tier-/Pflanzenfotos (Wikimedia).
-- **Philosophie:** Interaktiver Ideen- & Einfluss-Graph (Wer beeinflusste wen? Wer widerspricht wem?), spielbare Gedankenexperimente / Dilemma-Entscheidungspfade, Weltbild-Split-Screen.
-- **Mythologie:** Interaktiver Götter-Stammbaum (Beziehungen & Symbole anklickbar), mythologische Routenkarte auf echter Geografie (z. B. Odyssee) + echte klassische Gemälde/Statuen.
-- **Literatur:** Interaktives Figuren-Beziehungsnetz (Allianzen/Konflikte), klickbarer Spannungsbogen (Akte & Schlüsselszenen), Handlungs-Atlas + interaktiver Zitat-/Stilmittel-Scanner.
+### Fest im Code verankerte Visualisierungs-Engines (`/src/components/visuals/`)
+Nutze bei neuen Lektionen & Büchern aktiv diese wiederverwendbaren, 100 % offline-fähigen Darstellungs-Engines (zusätzlich zu `RealGeoMap`, `SmartMediaImage`, `SmartVideoPlayer`, `MusicLab` & `Recharts`):
+1. **`<CauseEffectFlow />`** – Interaktive Kausal- & Wirkungskette (Ursache → Kipppunkt → Effekt) inkl. **„Was wäre wenn?“-Gegenpfad-Toggle**. Ideal für Geschichte, Wirtschaft, Politik, Psychologie & Buch-Mechanismen.
+2. **`<InteractiveMatrix2x2 />`** – Interaktive 2×2-Strategie- & Entscheidungs-Matrix (z. B. Eisenhower, Risiko/Wirkung, Führungsstile, Konfliktmatrix) mit anklickbaren Fällen & konkreter Handlungsableitung.
+3. **`<BeforeAfterCompare />`** – Interaktiver Vorher/Nachher- & Perspektiven-Split mit stufenlosem Regler und Balken-Vergleich (Epochen, Mindsets, Paradigmenwechsel, Architektur- oder Stilvergleiche).
+4. **`<DecisionTreePlaybook />`** – Spielbarer Wenn-Dann-Entscheidungsbaum (Branching-Simulator: *„Du bist in Situation X — wie reagierst du?“* mit Schritt-Zurück & direkten Konsequenzen).
+5. **`<ConceptNetworkGraph />`** – Interaktiver Ideen-, Figuren- & Einfluss-Graph (Node-Link-Konstellation mit markierbaren Knoten & typisierten Beziehungen: *Einfluss*, *Konflikt*, *Synergie*).
 
-### Qualitätskontrolle vor Abschluss jeder Lektion
+### Erweiterter Ideen-Katalog für neue Visualisierungsformen
+- **Sankey- & Fluss-Diagramme:** Geldströme, Energieflüsse, Informations- oder Machtverteilung.
+- **Explosionszeichnungen & Röntgen-Layer:** Bauteile, Anatomie, Bauwerke oder Gemälde Schicht für Schicht ein-/ausblenden.
+- **Live-Parameter- & Kipppunkt-Labore:** 2–3 gekoppelte Regler (z. B. Zins/Inflation, Druck/Temperatur, Reibung/Motivation) mit Echtzeit-Kurve.
+- **Dialektik- & Perspektiven-Waage:** Gegenargumente vs. Argumente gewichten und Gewichtung live verschieben.
+- **Master-Detail-Studios mit Active-Recall-Schleier:** Große Sammlungen (z. B. Vogelarten, Komponisten, Stilrichtungen, Kognitive Verzerrungen) mit Seiten-Rail, Merk-Schleier und Abhak-Fortschritt.
+
+### Visualisierungs-Baukasten nach Kategorie (Inspiration, kein Limit)
+- **Geschichte:** Territoriums-Slider, Taktik-Karten, `<CauseEffectFlow />` (inkl. Gegenpfad), historische Medien.
+- **Geografie:** `<RealGeoMap />` mit 8× Zoom, Pins & Routen, Höhen-/Schichten-Querschnitte.
+- **Architektur:** Bauwerks-Hotspots (Wikimedia), Grundriss-Overlay, `<BeforeAfterCompare />`.
+- **Kunst:** Hochauflösende Gemälde mit Analyse-Layern (Fluchtpunkt, Licht/Schatten, Farbpalette).
+- **Musik:** Verifizierte YouTube-Hörbeispiele + interaktives `<MusicLab />` (PCM-WAV Offline-Synth).
+- **Politik:** Gewaltenteilungs-Organigramme, `<InteractiveMatrix2x2 />`, `<DecisionTreePlaybook />`.
+- **Wirtschaft:** Markt-Simulatoren mit Live-Slidern, `<CauseEffectFlow />`, Sankey-Flüsse.
+- **Wissenschaft:** Molekül-/Reaktions-Simulator, Parameter-Labor, Größenordnungs-Zoom.
+- **Technik:** Interaktive Explosionszeichnungen, animierte Daten-/Signalfluss-Simulationen.
+- **Natur:** Anatomie-/Zell-Layer, `<ConceptNetworkGraph />` (Nahrungsnetze), Master-Detail-Studios.
+- **Philosophie:** `<ConceptNetworkGraph />` (Ideen-Einflüsse), `<DecisionTreePlaybook />` (Dilemmata), `<BeforeAfterCompare />`.
+- **Mythologie:** `<ConceptNetworkGraph />` (Götter-Stammbaum), Routenkarte auf echter Geografie.
+- **Literatur:** `<ConceptNetworkGraph />` (Figurennetz), Spannungsbogen, Zitat-Scanner.
+- **Bücher & Systeme:** `<DecisionTreePlaybook />`, `<InteractiveMatrix2x2 />`, `<CauseEffectFlow />`, `<BeforeAfterCompare />`, Regelkreise & Recharts-Wirkungskurven.
+
+### Qualitätskontrolle vor Abschluss
 - Laufen alle Karten auf echten Geodaten ohne verzerrte Umrisse?
-- Laden alle externen Bilder/Videos/Audio-Elemente fehlerfrei?
-- Sind alle Fakten aus den OneNote-Notizen sauber verarbeitet?
-- Funktionieren alle Interaktionen und Quiz-Typen auf Desktop und mobil ohne Konsolenfehler?
+- Laden alle Bilder, lokalen Buchcover (`/public/covers/<slug>.jpg`), Videos und Audio-Elemente fehlerfrei?
+- Sind alle Inhalte offline-sicher (mit sauberem Offline-Fallback für externe Medien)?
+- Funktionieren alle Interaktionen und Quiz-Typen ohne Konsolenfehler?

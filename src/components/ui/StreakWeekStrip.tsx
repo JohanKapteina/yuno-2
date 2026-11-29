@@ -1,32 +1,22 @@
 import { motion } from 'framer-motion'
-import { Check, Flame } from 'lucide-react'
-import { getLocalDateKey, useYunoStore } from '../../store/useYunoStore'
-
-const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+import { Check, Flame, Snowflake, Sparkles } from 'lucide-react'
+import { WEEKDAY_FULL_DE, getCurrentWeekDays } from '../../lib/streak'
+import { useYunoStore } from '../../store/useYunoStore'
 
 export function StreakWeekStrip() {
-  const { state, triggerStreakPreview } = useYunoStore()
+  const { state, streakSettings, freezesRemaining, triggerStreakPreview } = useYunoStore()
   const activeDates = state.activeDates ?? []
-  const now = new Date()
-  const jsDay = now.getDay()
-  const mondayOffset = jsDay === 0 ? -6 : 1 - jsDay
-  const todayKey = getLocalDateKey(now)
-
-  const days = WEEKDAYS.map((label, idx) => {
-    const d = new Date(now)
-    d.setDate(now.getDate() + mondayOffset + idx)
-    const key = getLocalDateKey(d)
-    return { label, key, isToday: key === todayKey, active: activeDates.includes(key) }
-  })
+  const frozenDates = state.frozenDates ?? []
+  const days = getCurrentWeekDays(streakSettings.weekStartDay)
 
   return (
     <button
       type="button"
       onClick={triggerStreakPreview}
       className="apple-card-hover group flex w-full flex-col justify-between rounded-3xl p-5 text-left"
-      title="Streak-Animation ansehen"
+      title="Gemeinsame Lernserie für Lektionen & Bibliothek ansehen"
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF3E6]">
             <motion.div
@@ -47,38 +37,77 @@ export function StreakWeekStrip() {
             </motion.div>
           </div>
           <div>
-            <p className="text-xs font-bold tracking-wide text-[#86868B] uppercase">Lernserie</p>
+            <p className="text-[11px] font-bold tracking-wide text-[#86868B] uppercase">
+              Lernserie · Lektionen &amp; Bücher
+            </p>
             <p className="font-apple-black text-2xl text-[#1D1D1F] tabular-nums">
               {state.streakDays} {state.streakDays === 1 ? 'Tag' : 'Tage'}
             </p>
           </div>
         </div>
 
-        <span className="rounded-full bg-[#F2F2F7] px-3 py-1 text-[11px] font-bold text-[#515154] transition group-hover:bg-[#FF6B00] group-hover:text-white">
-          Animation
-        </span>
+        <div className="flex items-center gap-1.5">
+          <span
+            className="inline-flex items-center gap-1 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-[11px] font-extrabold text-[#0284C7]"
+            title={`Jeden ${WEEKDAY_FULL_DE[streakSettings.freezeRefillDay]} auf ${streakSettings.weeklyFreezesMax} aufgefüllt`}
+          >
+            <Snowflake className="h-3 w-3" />
+            <span className="tabular-nums">
+              {freezesRemaining}/{streakSettings.weeklyFreezesMax}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F2FC] px-2.5 py-1 text-[11px] font-extrabold text-[#0071E3]">
+            <Sparkles className="h-3 w-3" />
+            <span className="tabular-nums">{state.xp.toLocaleString('de-DE')} XP</span>
+          </span>
+        </div>
       </div>
 
       <div className="mt-4 grid grid-cols-7 gap-1.5">
-        {days.map((day) => (
-          <div key={day.key} className="flex flex-col items-center gap-1">
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold transition ${
-                day.active
-                  ? 'bg-[#FF6B00] text-white'
-                  : day.isToday
-                    ? 'border-2 border-[#FF6B00]/60 bg-[#FFF3E6] text-[#FF6B00]'
-                    : 'bg-[#F2F2F7] text-[#AEAEB2]'
-              }`}
-            >
-              {day.active ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : day.label[0]}
-            </motion.div>
-            <span className={`text-[10px] font-semibold ${day.isToday ? 'text-[#1D1D1F]' : 'text-[#86868B]'}`}>
-              {day.label}
-            </span>
-          </div>
-        ))}
+        {days.map((day) => {
+          const isActive = activeDates.includes(day.key)
+          const isFrozen = !isActive && frozenDates.includes(day.key)
+          return (
+            <div key={day.key} className="flex flex-col items-center gap-1">
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold transition ${
+                  isActive
+                    ? 'bg-[#FF6B00] text-white'
+                    : isFrozen
+                      ? 'bg-[#E0F2FE] text-[#0284C7] ring-1 ring-[#38BDF8]/50'
+                      : day.isToday
+                        ? 'border-2 border-[#FF6B00]/60 bg-[#FFF3E6] text-[#FF6B00]'
+                        : 'bg-[#F2F2F7] text-[#AEAEB2]'
+                }`}
+                title={isFrozen ? 'Durch Streak-Freeze geschützt' : undefined}
+              >
+                {isActive ? (
+                  <Check className="h-3.5 w-3.5 stroke-[3]" />
+                ) : isFrozen ? (
+                  <Snowflake className="h-3.5 w-3.5" />
+                ) : (
+                  day.label[0]
+                )}
+              </motion.div>
+              <span
+                className={`text-[10px] font-semibold ${
+                  day.isToday ? 'text-[#1D1D1F]' : 'text-[#86868B]'
+                }`}
+              >
+                {day.label}
+              </span>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="mt-3 flex items-center justify-between text-[10px] font-semibold text-[#86868B]">
+        <span>Wochenstart: {WEEKDAY_FULL_DE[streakSettings.weekStartDay]}</span>
+        <span>
+          {streakSettings.weeklyFreezesMax} Freezes jeden{' '}
+          {WEEKDAY_FULL_DE[streakSettings.freezeRefillDay]}
+        </span>
       </div>
     </button>
   )
