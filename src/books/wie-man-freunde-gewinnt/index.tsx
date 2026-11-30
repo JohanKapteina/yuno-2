@@ -40,24 +40,31 @@ const wieManFreundeGewinntBook: BookDefinition = {
       oneLiner:
         'Kritik ist zwecklos und gefährlich: Sie zwingt Menschen in die Defensive, verletzt ihren Stolz und kehrt wie ein Bumerang als Groll zu uns zurück.',
       bullets: [
-        '99 % aller Menschen üben nie Selbstkritik — selbst Verbrecher wie „Two Gun“ Crowley oder Al Capone rechtfertigen sich.',
-        'B.F. Skinner & Hans Selye: Menschen lernen durch Belohnung erwünschten Verhaltens und fürchten Verurteilung ebenso stark, wie sie nach Bestätigung dürsten.',
-        'Wenn man Honig haben möchte, darf man den Bienenstock nicht umtreten — Menschen sind emotionale, keine rein logischen Wesen.',
-        'Regel 1: Kritisieren, verurteilen und klagen Sie nicht. Stattdessen verstehen („Alles verstehen heißt alles verzeihen“) und bei sich selbst anfangen.',
+        'System 1 (Kritik-Bumerang & Psychologische Sicherheit): 99 % aller Menschen üben nie Selbstkritik (Crowley, Al Capone, Taft); B.F. Skinner & Hans Selye zeigen, dass Belohnung Bestrafung schlägt; „Wenn man Honig haben möchte, darf man den Bienenstock nicht umtreten.“',
+        'Menschen sind emotionale, keine rein logischen Wesen (Stolz & Eitelkeit) — George Johnston löste die Bauhelm-Pflicht erst durch respektvolle Fragen statt Zeigefinger.',
+        'System 2 (Schubladen-Filter, Selbstfokus & Perspektivwechsel): Abraham Lincoln schrieb 1863 einen scharfen Brief an General Meade, schickte ihn aber nie ab („Richtet nicht, damit ihr nicht gerichtet werdet“); ebenso Mark Twains unveröffentlichte Briefe.',
+        'Selbstfokus (S. 41–42), Benjamin Franklins Regel („Über niemanden schlecht sprechen und all das Gute berichten“), Bob Hoovers Vertrauens-Move (Carlyle: wahre Größe im Umgang mit dem „kleinen Mann“) & „Alles verstehen heißt alles verzeihen“ → Regel 1: Kritisieren, verurteilen und klagen Sie nicht.',
       ],
       relatedSystemIds: ['sys-criticism-boomerang', 'sys-deescalation-perspective'],
       deepDive: {
         visualization: CriticismBoomerangLab,
-        visualizationTitle: 'Der Kritik-Bumerang-Simulator (4 Buch-Fälle)',
+        visualizationTitle: 'System 1 im Kapitel: Der Kritik-Bumerang-Simulator (4 Buch-Fälle)',
         visualizationHint:
           'Wähle ein Beispiel aus Kapitel 1 und vergleiche Pfad A (Kritik) mit Pfad B (Carnegie).',
+        extraVisualizations: [
+          {
+            title: 'System 2 im Kapitel: Lincolns Schubladen-Filter & Perspektivwechsel',
+            hint: 'Schiebe den Regler von der Impuls-Reaktion über die Schubladen-Pause bis zum Carnegie-Move.',
+            component: LincolnDrawerFilterLab,
+          },
+        ],
         practicalApplication: {
           title: 'Regel 1 im Alltag anwenden (inkl. Carnegies Arbeitsbuch-Prinzip, S. 30)',
           steps: [
             'Bevor du kritisierst, stoppe kurz und frage: „Will ich gerade Dampf ablassen — oder will ich wirklich Honig gewinnen?“',
-            'Versetze dich in die Lage des anderen („Warum handelt diese Person so?“) statt nur Logik zu fordern.',
-            'Wenn du wütend bist, schreib deinen „Lincoln-Brief“ — aber schicke ihn nicht ab.',
-            'Arbeitsbuch-Tipp (S. 30): Wende Regel 1 diese Woche bewusst täglich an und notiere dir abends kurz, wann du Kritik durch Verständnis ersetzt hast.',
+            'Schubladen-Pause (Lincoln/Twain): Bei Ärger scharfe Antworten erst zurückhalten und die Perspektive des anderen einnehmen.',
+            'Vertrauens-Reset (Bob Hoover) & Franklin-Regel: Statt zu verurteilen, das Gute betonen und bei sich selbst anfangen.',
+            'Arbeitsbuch-Tipp (S. 30): Wende Regel 1 diese Woche täglich an und notiere dir abends, wann du Kritik durch Verständnis ersetzt hast.',
           ],
         },
         highlights: [
@@ -82,14 +89,41 @@ const wieManFreundeGewinntBook: BookDefinition = {
             pageOrContext: 'S. 37 · Bumerang-Effekt & Präsident Taft (Markierung)',
           },
           {
+            quote: 'Richtet nicht, damit ihr nicht gerichtet werdet.',
+            pageOrContext: 'S. 39 · Abraham Lincolns Lieblingszitat (Markierung)',
+          },
+          {
+            quote:
+              'Durch seine eigene Erfahrung hatte er erkannt, dass scharfe Kritik und Vorwürfe meist zwecklos sind.',
+            pageOrContext: 'S. 41 · Abraham Lincoln nach Gettysburg (Markierung)',
+          },
+          {
+            quote:
+              'Aber warum fangen Sie nicht bei sich selbst an? Aus rein egoistischer Sicht ist das viel sinnvoller, als andere ändern zu wollen. Außerdem ist es wesentlich ungefährlicher.',
+            pageOrContext: 'S. 41–42 · Selbstfokus & Konfuzius (Markierung)',
+          },
+          {
             quote:
               'Wenn man mit Menschen umgeht, darf man nicht vergessen, dass es nicht um logische Wesen geht.',
             pageOrContext: 'S. 43 · Emotion, Stolz & Eitelkeit (Markierung)',
           },
           {
+            quote: 'Über niemanden werde ich schlecht sprechen und all das Gute über alle berichten.',
+            pageOrContext: 'S. 43 · Benjamin Franklins Erfolgsrezept (Markierung)',
+          },
+          {
+            quote: 'Ein großer Mensch zeigt seine Größe darin, wie er den kleinen Mann behandelt.',
+            pageOrContext: 'S. 43 · Carlyle & Bob Hoover (Markierung)',
+          },
+          {
             quote:
               'Anstatt die Menschen zu verurteilen, versuchen wir doch, sie zu verstehen. Warum tun sie das, was sie tun? Daraus entsteht Sympathie, Toleranz und Freundlichkeit. »Alles verstehen heißt alles verzeihen.«',
             pageOrContext: 'S. 49 · Schlussakkord vor Regel 1 (Markierung)',
+          },
+          {
+            quote:
+              'Gott selbst, werter Herr, wartete mit dem Urteil über den Menschen bis zum letzten Tag. Warum sollten wir es anders machen?',
+            pageOrContext: 'S. 49 · Dr. Johnson (Markierung)',
           },
         ],
         quizIds: [
@@ -108,6 +142,14 @@ const wieManFreundeGewinntBook: BookDefinition = {
       title: 'Der Kritik-Bumerang & Psychologische Sicherheit',
       tagline: 'Warum Kritik Widerstand produziert und Bestärkung Verhalten verändert',
       chapterNumbers: [1],
+      chapterContributions: [
+        {
+          chapterNumber: 1,
+          chapterTitle: 'Respekt — Regel 1',
+          contribution:
+            'Grundprinzip (Skinner, Selye, Honig/Bienenstock, Taft & George Johnstons Bauhelme).',
+        },
+      ],
       oneLiner:
         'Weil Menschen emotional reagieren und ihren Stolz schützen, führt Kritik fast immer zu Rechtfertigung und Groll — echte Verhaltensänderung gelingt über Bestätigung und Gesichtswahrung.',
       bullets: [
@@ -149,6 +191,14 @@ const wieManFreundeGewinntBook: BookDefinition = {
       title: 'Schubladen-Filter, Selbstfokus & Perspektivwechsel',
       tagline: 'Wie man Konflikte deeskaliert, bevor Schaden entsteht',
       chapterNumbers: [1],
+      chapterContributions: [
+        {
+          chapterNumber: 1,
+          chapterTitle: 'Respekt — Regel 1',
+          contribution:
+            'Lincolns unabgeschickter Gettysburg-Brief, Selbstfokus, Franklins Regel, Bob Hoovers Vertrauens-Reset & Verstehen statt Verurteilen.',
+        },
+      ],
       oneLiner:
         'Charakter und Selbstdisziplin zeigen sich im Innehalten: Zorn nicht abschicken, erst vor der eigenen Tür kehren, nach den Motiven des anderen fragen und Würde schenken.',
       bullets: [

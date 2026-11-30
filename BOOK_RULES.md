@@ -9,9 +9,9 @@ Gilt strikt für alle Bücher, Blinkist-Zusammenfassungen und hochgeladenen Foto
    - Entscheide pro Baustein klug:
      - **Komplexe Abläufe, Strategien, Psychologie- oder Business-Systeme** → interaktive Visualisierung (bevorzugt aus dem wiederverwendbaren Baukasten `/src/components/visuals/`: `<CauseEffectFlow />`, `<InteractiveMatrix2x2 />`, `<BeforeAfterCompare />`, `<DecisionTreePlaybook />`, `<ConceptNetworkGraph />` oder spezialisierte Regelkreise/Diagramme).
      - **Kompakte Fakten, Regeln oder Checklisten** → glasklare Stichpunkte & kurze Mikro-Texte (scannbar in 10 Sekunden).
-3. **Doppelte Struktur pflegen (Kapitel + Sinn/Systeme):**
-   - Ordne jeden neuen Inhalt sowohl dem passenden **Kapitel** (`Nach Kapiteln`) als auch einem oder mehreren **Sinnabschnitten / System-Kompetenzen** (`Nach Sinn & Systemen`) zu, sodass der Dual-Switch im Buch immer sauber funktioniert.
-   - Jeder Sinnabschnitt verweist explizit auf die Kapitelnummern, aus denen seine Bausteine stammen.
+3. **Doppelte Struktur pflegen (Kapitel + Sinn/Systeme — lückenlos nachvollziehbar!):**
+   - **Vollständigkeit in `Nach Kapiteln`:** Alles, was ein Kapitel an Sinnen, Systemen, Visualisierungen und Markierungen enthält, steht **vollständig und nachvollziehbar direkt in diesem Kapitel** (Kap. 1 enthält alles aus Kap. 1, Kap. 2 alles aus Kap. 2 usw.).
+   - **Kapitelübergreifende Synthese in `Nach Sinn & Systemen`:** Hier wird **nicht nach Kapiteln**, sondern explizit **nach System & Sinn** geordnet (und durchsuchbar gemacht). Wenn sich z. B. Kapitel 1 und Kapitel 2 bei einem System ergänzen, enthält Kap. 1 seinen Teil, Kap. 2 seinen Teil – und unter **Sinn & Systeme** stehen **beide Teile vereint als ein zusammenhängendes Gesamtsystem** (inkl. `chapterContributions`, die exakt zeigen, was aus welchem Kapitel kommt).
 4. **Inkrementelles Anbauen (Wachsendes Buch):**
    - Bücher werden oft häppchenweise gefüttert, während sie gelesen werden.
    - Wenn ein Buch bereits unter `/src/books/<slug>/` existiert, **überschreibe niemals alte Kapitel oder Systeme**, sondern erweitere sie intelligent:

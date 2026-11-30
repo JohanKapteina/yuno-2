@@ -4,11 +4,13 @@ import {
   BookMarked,
   CalendarClock,
   CheckCircle2,
+  Clock,
   Compass,
   Filter,
   Layers,
   Play,
   Sparkles,
+  Zap,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { BOOKS, getBookById } from '../../books/registry'
@@ -43,7 +45,14 @@ export function ReviewFolderView({
   onOpenLesson,
   onOpenBook,
 }: ReviewFolderViewProps) {
-  const { allReviewCards, enrollBookQuizzes, recordReviewAttempt } = useYunoStore()
+  const {
+    allReviewCards,
+    dailyDose,
+    streakSettings,
+    updateStreakSettings,
+    enrollBookQuizzes,
+    recordReviewAttempt,
+  } = useYunoStore()
 
   const [scope, setScope] = useState<'all' | 'lessons' | 'books' | 'book'>(preset?.scope ?? 'all')
   const [selectedLessonId, setSelectedLessonId] = useState<string>(preset?.lessonId ?? 'all')
@@ -74,6 +83,7 @@ export function ReviewFolderView({
       .map((q) => q.id)
     return ids.length > 0 ? ids : null
   })
+  const [sessionLabel, setSessionLabel] = useState<string | null>(null)
   const [currentIdx, setCurrentIdx] = useState(0)
   const [lastResult, setLastResult] = useState<QuizResult | null>(null)
   const [reviewedInSession, setReviewedInSession] = useState(0)
@@ -131,14 +141,10 @@ export function ReviewFolderView({
     })
   }, [allReviewCards, scope, selectedLessonId, selectedBookId, selectedSubFilter])
 
-  const filteredDueCards = useMemo(
-    () => filteredCards.filter((c) => isCardDue(c)),
-    [filteredCards],
-  )
-
-  const startSession = (cardIds: string[]) => {
+  const startSession = (cardIds: string[], label?: string) => {
     if (cardIds.length === 0) return
     setSessionQueue(cardIds)
+    setSessionLabel(label ?? null)
     setCurrentIdx(0)
     setLastResult(null)
     setReviewedInSession(0)
@@ -156,6 +162,7 @@ export function ReviewFolderView({
       setCurrentIdx((i) => i + 1)
     } else {
       setSessionQueue(null)
+      setSessionLabel(null)
     }
   }
 
@@ -166,15 +173,25 @@ export function ReviewFolderView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setSessionQueue(null)}
+            onClick={() => {
+              setSessionQueue(null)
+              setSessionLabel(null)
+            }}
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#1D1D1F] shadow-xs ring-1 ring-black/[0.06] hover:bg-[#F2F2F7]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Sitzung beenden
           </button>
-          <span className="font-mono text-xs font-bold text-[#0071E3]">
-            Karte {currentIdx + 1} von {sessionQueue.length}
-          </span>
+          <div className="flex items-center gap-2">
+            {sessionLabel && (
+              <span className="rounded-full bg-[#E8F2FC] px-3 py-1 text-xs font-extrabold text-[#0071E3]">
+                {sessionLabel}
+              </span>
+            )}
+            <span className="font-mono text-xs font-bold text-[#0071E3]">
+              Karte {currentIdx + 1} von {sessionQueue.length}
+            </span>
+          </div>
         </div>
 
         <AnimatePresence mode="wait">
@@ -269,6 +286,8 @@ export function ReviewFolderView({
     )
   }
 
+  const dailyPct = Math.min(100, Math.round((dailyDose.reviewedToday / dailyDose.targetSize) * 100))
+
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -283,71 +302,229 @@ export function ReviewFolderView({
           </button>
           <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#0071E3] uppercase">
             <Layers className="h-4 w-4" />
-            <span>Spaced Repetition · Lektionen &amp; Bücher vereint</span>
+            <span>Smart Spaced Repetition · Minimaler Aufwand, maximales Behalten</span>
           </div>
           <h1 className="font-apple-black mt-1 text-3xl text-[#1D1D1F] sm:text-4xl">
             Dein Wiederholungsordner
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {filteredDueCards.length > 0 && (
-            <button
-              type="button"
-              onClick={() => startSession(filteredDueCards.map((c) => c.cardId))}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#0077ED]"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              <span>{filteredDueCards.length} fällige Karten starten</span>
-            </button>
-          )}
-          {filteredCards.length > 0 && filteredDueCards.length === 0 && (
-            <button
-              type="button"
-              onClick={() => startSession(filteredCards.map((c) => c.cardId))}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1D1D1F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0071E3]"
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>Freies Training ({filteredCards.length} Karten)</span>
-            </button>
-          )}
+        {/* Daily Dose Size Selector */}
+        <div className="flex items-center gap-1.5 rounded-full bg-white p-1 shadow-xs ring-1 ring-black/[0.06]">
+          <span className="pl-2.5 text-[11px] font-bold text-[#6E6E73]">Daily Dose:</span>
+          {[
+            { size: 5, label: '5 · Kurz' },
+            { size: 7, label: '7 · Optimal' },
+            { size: 10, label: '10 · Intensiv' },
+          ].map((opt) => {
+            const active = (streakSettings.dailyDoseTarget ?? 5) === opt.size
+            return (
+              <button
+                key={opt.size}
+                type="button"
+                onClick={() => updateStreakSettings({ dailyDoseTarget: opt.size })}
+                className={`rounded-full px-3 py-1 text-xs font-extrabold transition ${
+                  active ? 'bg-[#1D1D1F] text-white' : 'text-[#515154] hover:bg-[#F2F2F7]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            )
+          })}
         </div>
       </div>
 
-      {/* Unified Filter Bar */}
-      <section className="space-y-3 rounded-3xl border border-black/[0.06] bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-extrabold text-[#6E6E73]">
-            <Filter className="h-3.5 w-3.5" />
-            Filter:
-          </span>
-          {(
-            [
-              { id: 'all', label: `Alles (${counts.all})` },
-              { id: 'lessons', label: `Nur Lektionen (${counts.lessons})` },
-              { id: 'books', label: `Nur Bücher (${counts.books})` },
-              { id: 'book', label: 'Bestimmtes Buch' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => {
-                setScope(tab.id)
-                if (tab.id !== 'book') setSelectedSubFilter({ kind: 'all' })
-              }}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                scope === tab.id
-                  ? 'bg-[#1D1D1F] text-white'
-                  : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+      {/* ====================================================================
+          DAILY DOSE HERO — ALWAYS ONE FOCUSED SOURCE, NEVER OVERWHELMING
+         ==================================================================== */}
+      <section className="apple-card relative overflow-hidden rounded-[32px] p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${
+                  dailyDose.completedToday
+                    ? 'bg-[#DCFCE7] text-[#15803D]'
+                    : 'bg-[#E8F2FC] text-[#0071E3]'
+                }`}
+              >
+                <Zap className="h-3.5 w-3.5" />
+                {dailyDose.completedToday
+                  ? 'Daily Dose heute erledigt ✓'
+                  : 'Empfohlene Daily Dose für heute'}
+              </span>
+              {dailyDose.recommended && (
+                <span
+                  style={{
+                    backgroundColor: dailyDose.recommended.accentSoft,
+                    color: dailyDose.recommended.accent,
+                  }}
+                  className="rounded-full px-3 py-1 text-xs font-extrabold"
+                >
+                  {dailyDose.recommended.sourceBadge}: {dailyDose.recommended.sourceTitle}
+                </span>
+              )}
+            </div>
+
+            <h2 className="font-apple-black text-2xl text-[#1D1D1F] sm:text-3xl">
+              {dailyDose.completedToday
+                ? 'Dein Gedächtnis ist für heute auf Optimal-Kurs!'
+                : dailyDose.recommended
+                  ? `${dailyDose.recommended.cardIds.length} fokussierte Karten zu „${dailyDose.recommended.sourceTitle}“`
+                  : 'Alle Themen sitzen — heute keine Wiederholung nötig'}
+            </h2>
+
+            <p className="text-sm leading-relaxed font-medium text-[#515154]">
+              {dailyDose.completedToday
+                ? `Du hast heute bereits ${dailyDose.reviewedToday} von ${dailyDose.targetSize} Daily-Dose-Karten geschafft. Du kannst entspannt Schluss machen — oder freiwillig noch einen kurzen Themen-Block wählen.`
+                : dailyDose.recommended
+                  ? dailyDose.recommended.reason
+                  : 'Alle SM-2-Intervalle liegen in der Zukunft.'}
+            </p>
+
+            {/* Daily Progress Bar */}
+            <div className="max-w-md space-y-1.5 pt-1">
+              <div className="flex justify-between text-xs font-bold">
+                <span className="text-[#515154]">Heutiges Ziel</span>
+                <span className="font-mono text-[#1D1D1F]">
+                  {dailyDose.reviewedToday} / {dailyDose.targetSize} Karten ({dailyPct}%)
+                </span>
+              </div>
+              <div className="h-2.5 overflow-hidden rounded-full bg-[#EFEFF4]">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${dailyPct}%`,
+                    backgroundColor: dailyDose.completedToday ? '#16A34A' : '#0071E3',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {dailyDose.recommended && (
+            <div className="flex flex-col items-start gap-2 lg:items-end">
+              <button
+                type="button"
+                onClick={() =>
+                  startSession(
+                    dailyDose.recommended!.cardIds,
+                    `Daily Dose · ${dailyDose.recommended!.sourceTitle}`,
+                  )
+                }
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-sm transition ${
+                  dailyDose.completedToday
+                    ? 'bg-[#1D1D1F] hover:bg-[#0071E3]'
+                    : 'bg-[#0071E3] hover:bg-[#0077ED]'
+                }`}
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span>
+                  {dailyDose.completedToday
+                    ? `Bonus-Block (${dailyDose.recommended.cardIds.length} Karten)`
+                    : `Daily Dose starten (${dailyDose.recommended.cardIds.length} Karten)`}
+                </span>
+              </button>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6E6E73]">
+                <Clock className="h-3.5 w-3.5" />
+                ca. {dailyDose.recommended.estimatedMinutes} Min. · 100 % ein Thema
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Individual Lesson Filter Pills */}
+        {/* Alternative Single-Source Focused Blocks */}
+        {dailyDose.alternatives.length > 0 && (
+          <div className="mt-6 border-t border-black/[0.06] pt-4">
+            <div className="mb-2.5 text-[11px] font-extrabold tracking-wide text-[#86868B] uppercase">
+              Oder heute lieber ein anderer fokussierter Themen-Block (immer nur 1 Quelle):
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {dailyDose.alternatives.map((opt) => (
+                <button
+                  key={opt.sourceKey}
+                  type="button"
+                  onClick={() => startSession(opt.cardIds, `Fokus · ${opt.sourceTitle}`)}
+                  className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#FAFAFC] px-3.5 py-2 text-xs font-bold text-[#1D1D1F] transition hover:border-[#0071E3]/40 hover:bg-[#E8F2FC]"
+                >
+                  <span
+                    style={{ backgroundColor: opt.accentSoft, color: opt.accent }}
+                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold"
+                  >
+                    {opt.sourceBadge}
+                  </span>
+                  <span>{opt.sourceTitle}</span>
+                  <span className="font-mono text-[11px] text-[#6E6E73]">
+                    ({opt.cardIds.length} · ~{opt.estimatedMinutes}m)
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {reviewedInSession > 0 && (
+        <div className="flex items-center gap-2.5 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-sm font-medium text-[#14532D]">
+          <CheckCircle2 className="h-5 w-5 text-[#16A34A]" />
+          <span>
+            Starke Sitzung! Du hast <strong>{reviewedInSession}</strong> Karten fokussiert wiederholt
+            und deine SM-2-Intervalle aktualisiert.
+          </span>
+        </div>
+      )}
+
+      {/* Unified Filter Bar for Targeted Drilling */}
+      <section className="space-y-3 rounded-3xl border border-black/[0.06] bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-extrabold text-[#6E6E73]">
+              <Filter className="h-3.5 w-3.5" />
+              Gezielt filtern:
+            </span>
+            {(
+              [
+                { id: 'all', label: `Alles (${counts.all})` },
+                { id: 'lessons', label: `Nur Lektionen (${counts.lessons})` },
+                { id: 'books', label: `Nur Bücher (${counts.books})` },
+                { id: 'book', label: 'Bestimmtes Buch' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setScope(tab.id)
+                  if (tab.id !== 'book') setSelectedSubFilter({ kind: 'all' })
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  scope === tab.id
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {filteredCards.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                startSession(
+                  filteredCards.slice(0, dailyDose.targetSize).map((c) => c.cardId),
+                  'Gezielte Auswahl',
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-xs font-extrabold text-[#1D1D1F] transition hover:bg-[#E5E5EA]"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
+              <span>Auswahl üben (max. {dailyDose.targetSize})</span>
+            </button>
+          )}
+        </div>
+
         {scope === 'lessons' && LESSONS.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 border-t border-black/[0.06] pt-3">
             <span className="pr-1 text-[11px] font-bold text-[#6E6E73]">Lektion:</span>
@@ -379,7 +556,6 @@ export function ReviewFolderView({
           </div>
         )}
 
-        {/* Individual Book + Chapter/System Filter Pills */}
         {scope === 'book' && BOOKS.length > 0 && (
           <div className="space-y-2.5 border-t border-black/[0.06] pt-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -450,16 +626,6 @@ export function ReviewFolderView({
         )}
       </section>
 
-      {reviewedInSession > 0 && (
-        <div className="flex items-center gap-2.5 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-sm font-medium text-[#14532D]">
-          <CheckCircle2 className="h-5 w-5 text-[#16A34A]" />
-          <span>
-            Starke Sitzung! Du hast <strong>{reviewedInSession}</strong> Karten wiederholt und deine
-            SM-2-Intervalle aktualisiert.
-          </span>
-        </div>
-      )}
-
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {LEITNER_BOX_LABELS.map((label, idx) => {
           const boxNum = idx + 1
@@ -473,105 +639,93 @@ export function ReviewFolderView({
         })}
       </div>
 
-      {filteredCards.length === 0 ? (
-        <div className="apple-card flex flex-col items-center justify-center rounded-3xl p-12 text-center">
-          <Layers className="h-10 w-10 text-[#AEAEB2]" />
-          <h2 className="font-apple-display mt-4 text-xl text-[#1D1D1F]">
-            Keine Karten in dieser Auswahl
-          </h2>
-          <p className="mt-1.5 max-w-md text-sm text-[#6E6E73]">
-            Wähle oben einen anderen Filter, um deine Lektions- oder Buch-Wissenskarten anzuzeigen.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <h2 className="text-xs font-bold tracking-wide text-[#86868B] uppercase">
-            Gefilterte Karten ({filteredCards.length})
-          </h2>
+      <div className="space-y-3">
+        <h2 className="text-xs font-bold tracking-wide text-[#86868B] uppercase">
+          Gefilterte Karten ({filteredCards.length})
+        </h2>
 
-          <div className="grid gap-3 md:grid-cols-2">
-            {filteredCards.map((cardState) => {
-              const entry = resolveQuizCardById(cardState.cardId)
-              if (!entry) return null
-              const cat = getCategoryById(cardState.categoryId)
-              const due = isCardDue(cardState)
+        <div className="grid gap-3 md:grid-cols-2">
+          {filteredCards.map((cardState) => {
+            const entry = resolveQuizCardById(cardState.cardId)
+            if (!entry) return null
+            const cat = getCategoryById(cardState.categoryId)
+            const due = isCardDue(cardState)
 
-              return (
-                <div
-                  key={cardState.cardId}
-                  className="apple-card flex flex-col justify-between gap-4 rounded-2xl p-5"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {entry.sourceType === 'book' ? (
-                          <span
-                            style={{
-                              backgroundColor: entry.book.accentSoft,
-                              color: entry.book.accent,
-                            }}
-                            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
-                          >
-                            <BookMarked className="h-3 w-3" />
-                            Buch
-                          </span>
-                        ) : (
-                          <span
-                            style={{ backgroundColor: cat.accentSoft, color: cat.accent }}
-                            className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-                          >
-                            {cat.name}
-                          </span>
-                        )}
-                        <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
-                          {QUIZ_TYPE_LABELS[entry.card.type]}
+            return (
+              <div
+                key={cardState.cardId}
+                className="apple-card flex flex-col justify-between gap-4 rounded-2xl p-5"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {entry.sourceType === 'book' ? (
+                        <span
+                          style={{
+                            backgroundColor: entry.book.accentSoft,
+                            color: entry.book.accent,
+                          }}
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
+                        >
+                          <BookMarked className="h-3 w-3" />
+                          Buch
                         </span>
-                      </div>
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
-                          due
-                            ? 'bg-[#FEE2E2] text-[#DC2626]'
-                            : 'bg-[#F2F2F7] text-[#6E6E73]'
-                        }`}
-                      >
-                        <CalendarClock className="h-3 w-3" />
-                        {formatDueLabel(cardState.dueDate)}
+                      ) : (
+                        <span
+                          style={{ backgroundColor: cat.accentSoft, color: cat.accent }}
+                          className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        >
+                          {cat.name}
+                        </span>
+                      )}
+                      <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
+                        {QUIZ_TYPE_LABELS[entry.card.type]}
                       </span>
                     </div>
-
-                    <p className="mt-3 text-sm font-bold text-[#1D1D1F]">{entry.card.prompt}</p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        entry.sourceType === 'book'
-                          ? onOpenBook(entry.book.id)
-                          : onOpenLesson(entry.lesson.id)
-                      }
-                      className="mt-1 text-xs font-semibold text-[#0071E3] hover:underline"
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                        due
+                          ? 'bg-[#FEE2E2] text-[#DC2626]'
+                          : 'bg-[#F2F2F7] text-[#6E6E73]'
+                      }`}
                     >
-                      Aus: {entry.sourceTitle}
-                      {entry.sourceSubtitle ? ` · ${entry.sourceSubtitle}` : ''}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-black/[0.06] pt-3 text-xs text-[#6E6E73]">
-                    <span className="font-mono font-semibold">
-                      Box {cardState.box}/5 · Ease {cardState.easeFactor.toFixed(2)}
+                      <CalendarClock className="h-3 w-3" />
+                      {formatDueLabel(cardState.dueDate)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => startSession([cardState.cardId])}
-                      className="font-bold text-[#0071E3] hover:underline"
-                    >
-                      Einzeln üben →
-                    </button>
                   </div>
+
+                  <p className="mt-3 text-sm font-bold text-[#1D1D1F]">{entry.card.prompt}</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      entry.sourceType === 'book'
+                        ? onOpenBook(entry.book.id)
+                        : onOpenLesson(entry.lesson.id)
+                    }
+                    className="mt-1 text-xs font-semibold text-[#0071E3] hover:underline"
+                  >
+                    Aus: {entry.sourceTitle}
+                    {entry.sourceSubtitle ? ` · ${entry.sourceSubtitle}` : ''}
+                  </button>
                 </div>
-              )
-            })}
-          </div>
+
+                <div className="flex items-center justify-between border-t border-black/[0.06] pt-3 text-xs text-[#6E6E73]">
+                  <span className="font-mono font-semibold">
+                    Box {cardState.box}/5 · Ease {cardState.easeFactor.toFixed(2)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => startSession([cardState.cardId], entry.sourceTitle)}
+                    className="font-bold text-[#0071E3] hover:underline"
+                  >
+                    Einzeln üben →
+                  </button>
+                </div>
+              </div>
+            )
+          })}
         </div>
-      )}
+      </div>
     </div>
   )
 }

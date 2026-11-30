@@ -222,6 +222,12 @@ export interface BookDeepDiveContent {
   visualization?: ComponentType
   visualizationTitle?: string
   visualizationHint?: string
+  /** Optional additional interactive visualizations when a chapter feeds into multiple systems */
+  extraVisualizations?: Array<{
+    title: string
+    hint?: string
+    component: ComponentType
+  }>
   practicalApplication: {
     title: string
     steps: string[]
@@ -247,6 +253,12 @@ export interface BookSystemCluster {
   badge: string
   tagline: string
   chapterNumbers: number[]
+  /** Explicit per-chapter breakdown showing how e.g. Kap. 1 + Kap. 2 complement each other in this system */
+  chapterContributions?: Array<{
+    chapterNumber: number
+    chapterTitle: string
+    contribution: string
+  }>
   oneLiner: string
   bullets: string[]
   deepDive: BookDeepDiveContent
@@ -327,6 +339,8 @@ export interface StreakSettings {
   freezeRefillDay: WeekdayIndex
   /** Default: 2 freezes per week */
   weeklyFreezesMax: number
+  /** Target cards per focused Daily Dose (default: 5) */
+  dailyDoseTarget?: number
 }
 
 export interface YunoPersistedState {

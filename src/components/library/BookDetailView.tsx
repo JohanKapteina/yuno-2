@@ -9,9 +9,10 @@ import {
   Lightbulb,
   Play,
   Quote,
+  Search,
   Sparkles,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useYunoStore } from '../../store/useYunoStore'
 import type { BookDeepDiveContent, BookDefinition } from '../../types/yuno'
 
@@ -43,7 +44,7 @@ function DeepDiveSection({
       className="overflow-hidden"
     >
       <div className="mt-5 space-y-5 border-t border-black/[0.07] pt-5">
-        {/* Interactive System Visualization */}
+        {/* Primary Interactive System Visualization */}
         {VisualComponent && (
           <div className="rounded-3xl border border-black/[0.07] bg-[#F5F5F7] p-4 sm:p-6">
             {(deepDive.visualizationTitle || deepDive.visualizationHint) && (
@@ -69,6 +70,34 @@ function DeepDiveSection({
             <VisualComponent />
           </div>
         )}
+
+        {/* Additional Interactive Visualizations when a chapter contains multiple systems */}
+        {deepDive.extraVisualizations &&
+          deepDive.extraVisualizations.map((extra) => {
+            const ExtraComp = extra.component
+            return (
+              <div
+                key={extra.title}
+                className="rounded-3xl border border-black/[0.07] bg-[#F5F5F7] p-4 sm:p-6"
+              >
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="font-apple-display text-base text-[#1D1D1F] sm:text-lg">
+                      {extra.title}
+                    </h4>
+                    {extra.hint && (
+                      <p className="text-xs font-medium text-[#6E6E73]">{extra.hint}</p>
+                    )}
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#0071E3] shadow-2xs ring-1 ring-black/[0.05]">
+                    <Sparkles className="h-3 w-3" />
+                    Interaktives System
+                  </span>
+                </div>
+                <ExtraComp />
+              </div>
+            )
+          })}
 
         {/* Practical Application Playbook */}
         <div className="rounded-2xl border border-black/[0.06] bg-[#FAFAFC] p-5">
@@ -96,7 +125,7 @@ function DeepDiveSection({
           <div className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#6E6E73] uppercase">
               <Quote className="h-3.5 w-3.5" />
-              <span>Schlüsselsätze &amp; Markierungen</span>
+              <span>Schlüsselsätze &amp; Markierungen ({deepDive.highlights.length})</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {deepDive.highlights.map((hl) => (
@@ -153,11 +182,48 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
   const { state, toggleBookNodeMastered, setBookReadingStatus, enrollBookQuizzes } = useYunoStore()
   const [mode, setMode] = useState<BookViewMode>('systems')
   const [expandedId, setExpandedId] = useState<string | null>(book.systems[0]?.id ?? null)
+  const [searchQuery, setSearchQuery] = useState('')
 
   const progress = state.bookProgress?.[book.id]
   const effectiveStatus = progress?.status ?? book.status
   const masteredSet = new Set(progress?.masteredNodeIds ?? [])
   const totalNodes = book.chapters.length + book.systems.length
+
+  const filteredChapters = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return book.chapters
+    return book.chapters.filter((ch) => {
+      const text = [
+        ch.title,
+        ch.subtitle,
+        ch.oneLiner,
+        ...ch.bullets,
+        ...ch.deepDive.highlights.map((h) => `${h.quote} ${h.pageOrContext ?? ''} ${h.note ?? ''}`),
+      ]
+        .join(' ')
+        .toLowerCase()
+      return text.includes(q)
+    })
+  }, [book.chapters, searchQuery])
+
+  const filteredSystems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return book.systems
+    return book.systems.filter((sys) => {
+      const text = [
+        sys.title,
+        sys.badge,
+        sys.tagline,
+        sys.oneLiner,
+        ...sys.bullets,
+        ...(sys.chapterContributions?.map((c) => `${c.chapterTitle} ${c.contribution}`) ?? []),
+        ...sys.deepDive.highlights.map((h) => `${h.quote} ${h.pageOrContext ?? ''} ${h.note ?? ''}`),
+      ]
+        .join(' ')
+        .toLowerCase()
+      return text.includes(q)
+    })
+  }, [book.systems, searchQuery])
 
   const handleQuizFullBook = () => {
     enrollBookQuizzes(book)
@@ -176,6 +242,7 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
 
   const jumpToSystem = (systemId: string) => {
     setMode('systems')
+    setSearchQuery('')
     setExpandedId(systemId)
     setTimeout(() => {
       const el = document.getElementById(`book-node-${systemId}`)
@@ -232,7 +299,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
          ========================================================= */}
       <section className="apple-card overflow-hidden rounded-[34px] p-6 sm:p-9">
         <div className="grid gap-7 lg:grid-cols-[200px_1fr]">
-          {/* Real Local Book Cover */}
           <div className="mx-auto w-44 shrink-0 lg:mx-0 lg:w-full">
             <div className="relative aspect-[2/3] overflow-hidden rounded-r-2xl rounded-l-[5px] bg-[#E5E5EA] shadow-[0_18px_36px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/10">
               <img
@@ -251,7 +317,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
             </div>
           </div>
 
-          {/* Core Info + Thesis + 3-5 Core Systems + CTA */}
           <div className="space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
@@ -284,7 +349,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
               </button>
             </div>
 
-            {/* Kernthese */}
             <div className="rounded-2xl border border-black/[0.06] bg-[#F5F5F7] p-5">
               <div className="text-[11px] font-extrabold tracking-wide text-[#0071E3] uppercase">
                 Kernthese des Buches
@@ -294,7 +358,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
               </p>
             </div>
 
-            {/* 3-5 Core Systems Overview */}
             <div>
               <div className="mb-2.5 flex items-center justify-between">
                 <span className="text-xs font-extrabold tracking-wide text-[#6E6E73] uppercase">
@@ -333,52 +396,70 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
       </section>
 
       {/* =========================================================
-          EBENE 2 — DER PROMINENTE DUAL-MODUS-SWITCH
+          EBENE 2 — DUAL-MODUS-SWITCH + EXPLIZITE SYSTEM-SUCHE
          ========================================================= */}
-      <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-black/[0.06] bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
-        <div>
-          <div className="text-xs font-extrabold tracking-wide text-[#86868B] uppercase">
-            Struktur-Ansicht wählen
+      <section className="space-y-3 rounded-3xl border border-black/[0.06] bg-white p-4 shadow-xs sm:p-6">
+        <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
+          <div>
+            <div className="text-xs font-extrabold tracking-wide text-[#86868B] uppercase">
+              Struktur-Ansicht wählen
+            </div>
+            <p className="text-sm font-semibold text-[#515154]">
+              {mode === 'chapters'
+                ? 'Nach Kapiteln: Alles, was im jeweiligen Kapitel steht — inkl. aller enthaltenen Sinne, Systeme & Markierungen.'
+                : 'Nach Sinn & Systemen: Geordnet nach Systemen statt Kapiteln — ergänzende Kapitel werden hier vereint dargestellt.'}
+            </p>
           </div>
-          <p className="text-sm font-semibold text-[#515154]">
-            {mode === 'chapters'
-              ? 'Chronologische Buchstruktur — ideal zum schrittweisen Nachlesen & Kapitel-Wiederholen.'
-              : 'Kapitelübergreifende Prinzipien & Systeme — ideal zum Verstehen & Anwenden.'}
-          </p>
+
+          <div className="inline-flex rounded-full bg-[#EFEFF4] p-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('chapters')
+                setExpandedId(book.chapters[0]?.id ?? null)
+              }}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+                mode === 'chapters'
+                  ? 'bg-white text-[#1D1D1F] shadow-sm'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Nach Kapiteln ({book.chapters.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMode('systems')
+                setExpandedId(book.systems[0]?.id ?? null)
+              }}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+                mode === 'systems'
+                  ? 'bg-white text-[#1D1D1F] shadow-sm'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+              }`}
+            >
+              <Cpu className="h-4 w-4" />
+              <span>Nach Sinn &amp; Systemen ({book.systems.length})</span>
+            </button>
+          </div>
         </div>
 
-        <div className="inline-flex rounded-full bg-[#EFEFF4] p-1.5">
-          <button
-            type="button"
-            onClick={() => {
-              setMode('chapters')
-              setExpandedId(book.chapters[0]?.id ?? null)
-            }}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
-              mode === 'chapters'
-                ? 'bg-white text-[#1D1D1F] shadow-sm'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>Nach Kapiteln ({book.chapters.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode('systems')
-              setExpandedId(book.systems[0]?.id ?? null)
-            }}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+        {/* Explicit System / Content Search Bar */}
+        <div className="relative border-t border-black/[0.06] pt-3">
+          <Search className="pointer-events-none absolute top-[calc(50%+6px)] left-3.5 h-4 w-4 -translate-y-1/2 text-[#86868B]" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={
               mode === 'systems'
-                ? 'bg-white text-[#1D1D1F] shadow-sm'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-            }`}
-          >
-            <Cpu className="h-4 w-4" />
-            <span>Nach Sinn &amp; Systemen ({book.systems.length})</span>
-          </button>
+                ? 'Explizit nach einem System, Prinzip, Namen oder Zitat suchen (z. B. Bumerang, Lincoln, Skinner)…'
+                : 'In den Kapiteln nach Thema, System oder Markierung suchen…'
+            }
+            className="w-full rounded-2xl border border-black/[0.08] bg-[#F5F5F7] py-2.5 pr-4 pl-10 text-xs font-semibold text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+          />
         </div>
       </section>
 
@@ -386,8 +467,13 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
           EBENE 3 — STUFENLOSE TIEFE (GROB ↔ DETAIL DEEP-DIVE)
          ========================================================= */}
       <section className="space-y-4">
-        {mode === 'chapters'
-          ? book.chapters.map((chapter) => {
+        {mode === 'chapters' ? (
+          filteredChapters.length === 0 ? (
+            <div className="apple-card rounded-3xl p-8 text-center text-sm font-semibold text-[#6E6E73]">
+              Kein Kapitel für „{searchQuery}“ gefunden.
+            </div>
+          ) : (
+            filteredChapters.map((chapter) => {
               const isOpen = expandedId === chapter.id
               const mastered = masteredSet.has(chapter.id)
               return (
@@ -398,7 +484,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
                     isOpen ? 'ring-2 ring-[#0071E3]/25' : ''
                   }`}
                 >
-                  {/* Grob / Kompakt-Ansicht */}
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex-1 space-y-2.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -415,9 +500,10 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
                               onClick={() => jumpToSystem(sysId)}
                               style={{ backgroundColor: book.accentSoft, color: book.accent }}
                               className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold hover:opacity-80"
+                              title="Zu diesem vereinten System springen"
                             >
                               <Layers className="h-3 w-3" />
-                              {sys.title}
+                              Enthält: {sys.title}
                             </button>
                           )
                         })}
@@ -473,7 +559,7 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
                             : 'bg-[#E8F2FC] text-[#0071E3] hover:bg-[#D6E8FA]'
                         }`}
                       >
-                        <span>{isOpen ? 'Deep-Dive schließen' : 'Deep-Dive & System'}</span>
+                        <span>{isOpen ? 'Deep-Dive schließen' : 'Deep-Dive & Systeme'}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                         />
@@ -481,7 +567,6 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
                     </div>
                   </div>
 
-                  {/* Detail / Deep-Dive */}
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <DeepDiveSection
@@ -494,103 +579,125 @@ export function BookDetailView({ book, onBackToShelf, onStartBookQuiz }: BookDet
                 </article>
               )
             })
-          : book.systems.map((system) => {
-              const isOpen = expandedId === system.id
-              const mastered = masteredSet.has(system.id)
-              return (
-                <article
-                  id={`book-node-${system.id}`}
-                  key={system.id}
-                  className={`apple-card rounded-[28px] p-5 transition sm:p-7 ${
-                    isOpen ? 'ring-2 ring-[#0071E3]/25' : ''
-                  }`}
-                >
-                  {/* Grob / Kompakt-Ansicht */}
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex-1 space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          style={{ backgroundColor: book.accentSoft, color: book.accent }}
-                          className="rounded-full px-3 py-0.5 font-mono text-[11px] font-extrabold"
-                        >
-                          {system.badge}
-                        </span>
-                        <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
-                          Aus Kap. {system.chapterNumbers.join(' · ')}
-                        </span>
-                      </div>
+          )
+        ) : filteredSystems.length === 0 ? (
+          <div className="apple-card rounded-3xl p-8 text-center text-sm font-semibold text-[#6E6E73]">
+            Kein System für „{searchQuery}“ gefunden.
+          </div>
+        ) : (
+          filteredSystems.map((system) => {
+            const isOpen = expandedId === system.id
+            const mastered = masteredSet.has(system.id)
+            return (
+              <article
+                id={`book-node-${system.id}`}
+                key={system.id}
+                className={`apple-card rounded-[28px] p-5 transition sm:p-7 ${
+                  isOpen ? 'ring-2 ring-[#0071E3]/25' : ''
+                }`}
+              >
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex-1 space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        style={{ backgroundColor: book.accentSoft, color: book.accent }}
+                        className="rounded-full px-3 py-0.5 font-mono text-[11px] font-extrabold"
+                      >
+                        {system.badge}
+                      </span>
+                      <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
+                        Vereint aus Kap. {system.chapterNumbers.join(' + ')}
+                      </span>
+                    </div>
 
-                      <div>
-                        <h2 className="font-apple-black text-xl text-[#1D1D1F] sm:text-2xl">
-                          {system.title}
-                        </h2>
-                        <p className="text-xs font-semibold text-[#6E6E73]">{system.tagline}</p>
-                      </div>
+                    <div>
+                      <h2 className="font-apple-black text-xl text-[#1D1D1F] sm:text-2xl">
+                        {system.title}
+                      </h2>
+                      <p className="text-xs font-semibold text-[#6E6E73]">{system.tagline}</p>
+                    </div>
 
-                      <p className="text-sm leading-relaxed font-bold text-[#1D1D1F]">
-                        {system.oneLiner}
-                      </p>
+                    <p className="text-sm leading-relaxed font-bold text-[#1D1D1F]">
+                      {system.oneLiner}
+                    </p>
 
-                      <ul className="grid gap-1.5 pt-1 sm:grid-cols-2">
-                        {system.bullets.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="flex items-start gap-2 text-xs leading-relaxed font-medium text-[#515154]"
+                    {/* Per-chapter contributions traceability (when Kap. 1 + Kap. 2 complement each other) */}
+                    {system.chapterContributions && system.chapterContributions.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {system.chapterContributions.map((c) => (
+                          <div
+                            key={`${system.id}-ch-${c.chapterNumber}`}
+                            className="rounded-xl border border-black/[0.06] bg-[#FAFAFC] px-3 py-1.5 text-[11px]"
                           >
-                            <span
-                              style={{ backgroundColor: book.accent }}
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                            />
-                            <span>{bullet}</span>
-                          </li>
+                            <span className="font-extrabold text-[#1D1D1F]">
+                              Kap. {c.chapterNumber} ({c.chapterTitle}):{' '}
+                            </span>
+                            <span className="font-medium text-[#515154]">{c.contribution}</span>
+                          </div>
                         ))}
-                      </ul>
-                    </div>
+                      </div>
+                    )}
 
-                    <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
-                      <button
-                        type="button"
-                        onClick={() => toggleBookNodeMastered(book.id, system.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                          mastered
-                            ? 'bg-[#DCFCE7] text-[#15803D]'
-                            : 'bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]'
-                        }`}
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>{mastered ? 'Verinnerlicht' : 'Abhaken'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setExpandedId(isOpen ? null : system.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition ${
-                          isOpen
-                            ? 'bg-[#1D1D1F] text-white'
-                            : 'bg-[#E8F2FC] text-[#0071E3] hover:bg-[#D6E8FA]'
-                        }`}
-                      >
-                        <span>{isOpen ? 'Deep-Dive schließen' : 'Deep-Dive & Visualisierung'}</span>
-                        <ChevronDown
-                          className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-                    </div>
+                    <ul className="grid gap-1.5 pt-1 sm:grid-cols-2">
+                      {system.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2 text-xs leading-relaxed font-medium text-[#515154]"
+                        >
+                          <span
+                            style={{ backgroundColor: book.accent }}
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  {/* Detail / Deep-Dive */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <DeepDiveSection
-                        deepDive={system.deepDive}
-                        accent={book.accent}
-                        onQuizThisNode={() => handleQuizSystem(system.id)}
+                  <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
+                    <button
+                      type="button"
+                      onClick={() => toggleBookNodeMastered(book.id, system.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                        mastered
+                          ? 'bg-[#DCFCE7] text-[#15803D]'
+                          : 'bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>{mastered ? 'Verinnerlicht' : 'Abhaken'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(isOpen ? null : system.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition ${
+                        isOpen
+                          ? 'bg-[#1D1D1F] text-white'
+                          : 'bg-[#E8F2FC] text-[#0071E3] hover:bg-[#D6E8FA]'
+                      }`}
+                    >
+                      <span>{isOpen ? 'Deep-Dive schließen' : 'Deep-Dive & Visualisierung'}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                       />
-                    )}
-                  </AnimatePresence>
-                </article>
-              )
-            })}
+                    </button>
+                  </div>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <DeepDiveSection
+                      deepDive={system.deepDive}
+                      accent={book.accent}
+                      onQuizThisNode={() => handleQuizSystem(system.id)}
+                    />
+                  )}
+                </AnimatePresence>
+              </article>
+            )
+          })
+        )}
       </section>
     </div>
   )

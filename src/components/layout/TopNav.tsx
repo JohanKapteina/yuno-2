@@ -37,7 +37,7 @@ interface TopNavProps {
 }
 
 export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
-  const { state, dueCards, streakSettings, freezesRemaining, cloudStatus, triggerStreakPreview } =
+  const { state, dailyDose, streakSettings, freezesRemaining, cloudStatus, triggerStreakPreview } =
     useYunoStore()
   const isMacElectron =
     typeof window !== 'undefined' &&
@@ -202,9 +202,12 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
           >
             <Layers className="h-3.5 w-3.5" />
             <span>Wiederholung</span>
-            {dueCards.length > 0 && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF3B30] px-1.5 font-mono text-[11px] font-bold text-white">
-                {dueCards.length}
+            {!dailyDose.completedToday && dailyDose.remainingToday > 0 && dailyDose.recommended && (
+              <span
+                className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF3B30] px-1.5 font-mono text-[11px] font-bold text-white"
+                title={`Deine Daily Dose heute: ${dailyDose.remainingToday} Karten`}
+              >
+                {dailyDose.remainingToday}
               </span>
             )}
           </button>

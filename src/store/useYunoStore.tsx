@@ -8,6 +8,8 @@ import {
   pushVercelCloudState,
 } from '../lib/cloudSync'
 import type { CloudSyncStatus } from '../lib/cloudSync'
+import { buildDailyDosePlan } from '../lib/dailyDose'
+import type { DailyDosePlan } from '../lib/dailyDose'
 import { resolveQuizCardById } from '../lib/quizLookup'
 import { calculateNextReview, createInitialReviewCard, isCardDue } from '../lib/sm2'
 import type { ReviewQuality } from '../lib/sm2'
@@ -137,6 +139,12 @@ function sanitizePersistedState(raw: unknown): YunoPersistedState {
       parsed.streakSettings.weeklyFreezesMax <= 7
         ? parsed.streakSettings.weeklyFreezesMax
         : DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
+    dailyDoseTarget:
+      typeof parsed.streakSettings?.dailyDoseTarget === 'number' &&
+      parsed.streakSettings.dailyDoseTarget >= 3 &&
+      parsed.streakSettings.dailyDoseTarget <= 12
+        ? parsed.streakSettings.dailyDoseTarget
+        : DEFAULT_STREAK_SETTINGS.dailyDoseTarget,
   }
 
   const reconciled = reconcileStreakWithFreezes({
@@ -208,6 +216,7 @@ interface YunoStoreContextValue {
   state: YunoPersistedState
   dueCards: ReviewCardState[]
   allReviewCards: ReviewCardState[]
+  dailyDose: DailyDosePlan
   streakSettings: StreakSettings
   freezesRemaining: number
   isDesktopApp: boolean
@@ -751,11 +760,17 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
 
   const dueCards = useMemo(() => allReviewCards.filter((card) => isCardDue(card)), [allReviewCards])
 
+  const dailyDose = useMemo(
+    () => buildDailyDosePlan(allReviewCards, streakSettings.dailyDoseTarget ?? 5),
+    [allReviewCards, streakSettings.dailyDoseTarget],
+  )
+
   const value = useMemo<YunoStoreContextValue>(
     () => ({
       state,
       dueCards,
       allReviewCards,
+      dailyDose,
       streakSettings,
       freezesRemaining,
       isDesktopApp,
@@ -782,6 +797,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       state,
       dueCards,
       allReviewCards,
+      dailyDose,
       streakSettings,
       freezesRemaining,
       isDesktopApp,

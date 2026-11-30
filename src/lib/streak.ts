@@ -4,6 +4,7 @@ export const DEFAULT_STREAK_SETTINGS: StreakSettings = {
   weekStartDay: 0, // Sonntag
   freezeRefillDay: 6, // Samstag
   weeklyFreezesMax: 2,
+  dailyDoseTarget: 5,
 }
 
 export const WEEKDAY_SHORT_DE: Record<WeekdayIndex, string> = {

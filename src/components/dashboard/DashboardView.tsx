@@ -21,7 +21,7 @@ interface DashboardViewProps {
 }
 
 export function DashboardView({ onOpenLesson, onOpenReview }: DashboardViewProps) {
-  const { state, dueCards, allReviewCards } = useYunoStore()
+  const { state, dailyDose } = useYunoStore()
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all')
 
   const filteredLessons = useMemo(() => {
@@ -104,30 +104,36 @@ export function DashboardView({ onOpenLesson, onOpenReview }: DashboardViewProps
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#86868B] uppercase">
                   <Layers className="h-4 w-4 text-[#0071E3]" />
-                  <span>Wiederholungsordner</span>
+                  <span>Daily Dose · Wiederholung</span>
                 </div>
                 <span
                   className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
-                    dueCards.length > 0
-                      ? 'bg-[#FEE2E2] text-[#DC2626]'
-                      : 'bg-[#DCFCE7] text-[#15803D]'
+                    dailyDose.completedToday || !dailyDose.recommended
+                      ? 'bg-[#DCFCE7] text-[#15803D]'
+                      : 'bg-[#E8F2FC] text-[#0071E3]'
                   }`}
                 >
-                  {dueCards.length} fällig
+                  {dailyDose.completedToday
+                    ? '✓ Erledigt'
+                    : dailyDose.recommended
+                      ? `${dailyDose.recommended.cardIds.length} Karten · ~${dailyDose.recommended.estimatedMinutes} Min.`
+                      : 'Alles frisch'}
                 </span>
               </div>
 
               <h2 className="font-apple-display mt-2.5 text-xl text-[#1D1D1F]">
-                {allReviewCards.length === 0
-                  ? 'Noch keine Karten gespeichert'
-                  : dueCards.length > 0
-                    ? `${dueCards.length} ${dueCards.length === 1 ? 'Aufgabe wartet' : 'Aufgaben warten'}`
+                {dailyDose.completedToday
+                  ? 'Daily Dose heute geschafft!'
+                  : dailyDose.recommended
+                    ? `Fokus: ${dailyDose.recommended.sourceTitle}`
                     : 'Alles auf dem neuesten Stand'}
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
-                {allReviewCards.length === 0
-                  ? 'Nach Abschluss einer Lektion wandern alle visuellen Aufgaben automatisch hier hinein.'
-                  : `${allReviewCards.length} Karten aktiv im SM-2-Zeitplan.`}
+                {dailyDose.completedToday
+                  ? `${dailyDose.reviewedToday} von ${dailyDose.targetSize} Karten heute wiederholt — maximaler Behaltenseffekt bei minimalem Aufwand.`
+                  : dailyDose.recommended
+                    ? dailyDose.recommended.reason
+                    : 'Keine Karte ist heute fällig.'}
               </p>
             </div>
 
@@ -137,7 +143,11 @@ export function DashboardView({ onOpenLesson, onOpenReview }: DashboardViewProps
               className="mt-4 flex w-full items-center justify-between rounded-2xl bg-[#F5F5F7] px-4 py-3 text-sm font-bold text-[#1D1D1F] transition hover:bg-[#EBEBF0]"
             >
               <span>
-                {dueCards.length > 0 ? 'Fällige Karten üben' : 'Ordner öffnen'}
+                {dailyDose.completedToday
+                  ? 'Wiederholungsordner öffnen'
+                  : dailyDose.recommended
+                    ? 'Daily Dose starten'
+                    : 'Ordner öffnen'}
               </span>
               <ArrowRight className="h-4 w-4 text-[#0071E3]" />
             </button>
