@@ -23,20 +23,27 @@ export interface ConceptNetworkGraphProps {
 /**
  * Reusable interactive Node-Link Constellation Graph for ideas, book concepts,
  * philosophical schools, literary characters, or ecosystems.
+ * Uses auto-sized rounded capsule nodes so long names (e.g. "Michelangelo")
+ * always fit cleanly inside with zero truncation or overflow.
  */
 export function ConceptNetworkGraph({ nodes, edges }: ConceptNetworkGraphProps) {
   const [activeId, setActiveId] = useState<string>(nodes[0]?.id ?? '')
 
   const positioned = useMemo(() => {
-    const cx = 180
-    const cy = 130
-    const r = nodes.length <= 4 ? 82 : 95
+    const cx = 220
+    const cy = 142
+    const rx = nodes.length <= 3 ? 128 : 138
+    const ry = nodes.length <= 3 ? 86 : 94
     return nodes.map((n, i) => {
       const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2 - Math.PI / 2
+      const pillW = Math.max(96, Math.min(156, n.label.length * 8.6 + 28))
+      const pillH = 38
       return {
         ...n,
-        x: cx + Math.cos(angle) * r,
-        y: cy + Math.sin(angle) * r,
+        x: cx + Math.cos(angle) * rx,
+        y: cy + Math.sin(angle) * ry,
+        pillW,
+        pillH,
       }
     })
   }, [nodes])
@@ -57,8 +64,12 @@ export function ConceptNetworkGraph({ nodes, edges }: ConceptNetworkGraphProps) 
   }
 
   return (
-    <div className="grid items-center gap-5 md:grid-cols-[360px_1fr]">
-      <svg viewBox="0 0 360 260" className="mx-auto w-full max-w-[360px] rounded-2xl bg-white ring-1 ring-black/[0.06]">
+    <div className="grid items-center gap-5 md:grid-cols-[1.1fr_1fr]">
+      <svg
+        viewBox="0 0 440 284"
+        className="mx-auto w-full rounded-2xl bg-white ring-1 ring-black/[0.06]"
+      >
+        {/* Edges */}
         {edges.map((edge, idx) => {
           const from = posMap.get(edge.from)
           const to = posMap.get(edge.to)
@@ -72,40 +83,46 @@ export function ConceptNetworkGraph({ nodes, edges }: ConceptNetworkGraphProps) 
               x2={to.x}
               y2={to.y}
               stroke={isRelated ? edgeColor(edge.kind) : '#D1D1D6'}
-              strokeWidth={isRelated ? 3 : 1.5}
-              strokeDasharray={edge.kind === 'conflict' ? '5 4' : undefined}
+              strokeWidth={isRelated ? 3.2 : 1.8}
+              strokeDasharray={edge.kind === 'conflict' ? '6 5' : undefined}
               opacity={isRelated ? 0.95 : 0.45}
             />
           )
         })}
 
+        {/* Auto-sized Capsule Nodes (zero overflow, full name always readable) */}
         {positioned.map((node) => {
           const isActive = node.id === activeNode?.id
           const isNeighbor = relatedEdges.some((e) => e.from === node.id || e.to === node.id)
           const color = node.accent ?? '#0071E3'
+          const w = isActive ? node.pillW + 8 : node.pillW
+          const h = isActive ? node.pillH + 4 : node.pillH
+
           return (
             <g
               key={node.id}
               onClick={() => setActiveId(node.id)}
               className="cursor-pointer"
             >
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={isActive ? 28 : 22}
+              <rect
+                x={node.x - w / 2}
+                y={node.y - h / 2}
+                width={w}
+                height={h}
+                rx={h / 2}
                 fill={isActive ? color : '#FFFFFF'}
                 stroke={isActive || isNeighbor ? color : '#C7C7CC'}
-                strokeWidth={isActive ? 3.5 : 2}
+                strokeWidth={isActive ? 3.5 : 2.2}
               />
               <text
                 x={node.x}
-                y={node.y + 4}
+                y={node.y + 4.5}
                 textAnchor="middle"
-                fontSize={9.5}
+                fontSize={12.5}
                 fontWeight={800}
                 fill={isActive ? '#FFFFFF' : '#1D1D1F'}
               >
-                {node.label.slice(0, 11)}
+                {node.label}
               </text>
             </g>
           )

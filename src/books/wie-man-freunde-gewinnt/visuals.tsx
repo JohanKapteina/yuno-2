@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BeforeAfterCompare } from '../../components/visuals'
 
 /* ============================================================================
  * 1. Der Kritik-Bumerang-Simulator (Pfad A: Kritik vs. Pfad B: Verstehen)
@@ -449,6 +450,259 @@ export function LincolnDrawerFilterLab() {
         </div>
 
         <p className="mt-3 text-xs leading-relaxed font-medium text-[#515154]">{stage.note}</p>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 3. Das 8-Wünsche- & Geltungsdrang-Radar (Kapitel 2 · S. 50–53 & 59)
+ * ============================================================================ */
+const EIGHT_DESIRES = [
+  { num: 1, label: 'Gesundheit & langes Leben', satisfiedPct: 78, note: 'Im Alltag meist bewusst verfolgt.' },
+  { num: 2, label: 'Essen', satisfiedPct: 92, note: 'Physisch fast täglich gestillt — anders als Hunger nach Wertschätzung.' },
+  { num: 3, label: 'Schlaf', satisfiedPct: 80, note: 'Biologisches Grundbedürfnis.' },
+  { num: 4, label: 'Geld & was man kaufen kann', satisfiedPct: 68, note: 'Dient oft heimlich Status & Bedeutung.' },
+  { num: 5, label: 'Glaube an Leben nach dem Tod', satisfiedPct: 70, note: 'Sinn- und Hoffnungsebene.' },
+  { num: 6, label: 'Sexuelle Befriedigung', satisfiedPct: 72, note: 'Eines von Sigmund Freuds zwei Hauptmotiven.' },
+  { num: 7, label: 'Wohlergehen der eigenen Kinder', satisfiedPct: 84, note: 'Starker familiärer Schutzantrieb.' },
+  {
+    num: 8,
+    label: 'Das Gefühl, wichtig zu sein',
+    satisfiedPct: 16,
+    highlight: true,
+    note: 'John Dewey & William James: Das tiefste, aber am seltensten gestillte Bedürfnis des Menschen — der Schlüssel zu echter Kooperation!',
+  },
+] as const
+
+export function DesiresAndImportanceRadar() {
+  const [selectedNum, setSelectedNum] = useState<number>(8)
+  const [direction, setDirection] = useState<'constructive' | 'destructive'>('constructive')
+
+  const activeDesire = EIGHT_DESIRES.find((d) => d.num === selectedNum) ?? EIGHT_DESIRES[7]
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-[#1D1D1F]">
+            Die 8 menschlichen Grundwünsche (S. 50–51) — welcher bleibt fast immer hungrig?
+          </span>
+          <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-extrabold text-[#B45309]">
+            Klicken zum Prüfen
+          </span>
+        </div>
+
+        <div className="grid gap-2 sm:grid-cols-2">
+          {EIGHT_DESIRES.map((d) => {
+            const isSelected = d.num === selectedNum
+            const isEight = d.num === 8
+            return (
+              <button
+                key={d.num}
+                type="button"
+                onClick={() => setSelectedNum(d.num)}
+                className={`rounded-xl border p-3 text-left transition ${
+                  isSelected
+                    ? isEight
+                      ? 'border-[#D97706] bg-[#FFFBEB]'
+                      : 'border-[#0071E3] bg-[#E8F2FC]'
+                    : isEight
+                      ? 'border-[#FDE68A] bg-[#FFFDF5] hover:bg-[#FFFBEB]'
+                      : 'border-black/[0.06] bg-[#FAFAFC] hover:bg-[#F2F2F7]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-[#1D1D1F]">
+                    {d.num}. {d.label}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] font-extrabold ${
+                      isEight ? 'text-[#DC2626]' : 'text-[#6E6E73]'
+                    }`}
+                  >
+                    {d.satisfiedPct}% gestillt
+                  </span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/[0.07]">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${d.satisfiedPct}%`,
+                      backgroundColor: isEight ? '#DC2626' : '#15803D',
+                    }}
+                  />
+                </div>
+              </button>
+            )
+          })}
+        </div>
+
+        <p className="mt-3 rounded-xl bg-[#F5F5F7] p-3 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+          <strong>
+            {activeDesire.num}. {activeDesire.label}:
+          </strong>{' '}
+          {activeDesire.note}
+        </p>
+      </div>
+
+      {/* Constructive vs. Destructive Channeling of the Desire to be Important */}
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-[#1D1D1F]">
+            Zwei Wege desselben Geltungsdrangs (S. 52–53 &amp; 59)
+          </span>
+          <div className="inline-flex rounded-full bg-[#EFEFF4] p-0.5">
+            <button
+              type="button"
+              onClick={() => setDirection('constructive')}
+              className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                direction === 'constructive' ? 'bg-[#15803D] text-white' : 'text-[#515154]'
+              }`}
+            >
+              Konstruktiv (Größe &amp; Ziegfeld)
+            </button>
+            <button
+              type="button"
+              onClick={() => setDirection('destructive')}
+              className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                direction === 'destructive' ? 'bg-[#DC2626] text-white' : 'text-[#515154]'
+              }`}
+            >
+              Destruktiv (Gangs &amp; Ego)
+            </button>
+          </div>
+        </div>
+
+        <div
+          className={`mt-3 rounded-xl p-3.5 text-xs leading-relaxed font-medium ${
+            direction === 'constructive'
+              ? 'bg-[#F0FDF4] text-[#14532D]'
+              : 'bg-[#FEF2F2] text-[#7F1D1D]'
+          }`}
+        >
+          {direction === 'constructive' ? (
+            <>
+              <strong>Spitzenleistung &amp; Selbstvertrauen:</strong> Derselbe Wunsch nach
+              Bedeutung inspirierte <strong>Charles Dickens</strong> (Romane),{' '}
+              <strong>Amelia Earhart</strong> (Atlantik-Soloflug), <strong>Marie Curie</strong>{' '}
+              (Radioaktivität) und <strong>John D. Rockefeller</strong> (Krankenhaus in Peking).
+              Und <strong>Florenz Ziegfeld</strong> nutzte die <em>Wechselwirkung von Anerkennung und Selbstvertrauen</em>, um gewöhnliche Darstellerinnen zu Broadway-Stars zu machen!
+            </>
+          ) : (
+            <>
+              <strong>Fehlgeleiteter Hunger nach Bedeutung:</strong> Wenn Anerkennung fehlt,
+              schließen sich laut Ex-Polizeipräsident <strong>E.P. Mulrooney</strong> junge Leute
+              Gangs an — nach der Verhaftung fragen sie als Erstes nach Boulevardblättern, um sich
+              neben Sportlern, Stars und Politikern als „Held“ zu sehen (wie Bankräuber John
+              Dillinger).
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 4. Wertschätzung vs. Schmeichelei — Detektor & Praxis-Beispiele (S. 55–63)
+ * ============================================================================ */
+const APPRECIATION_CASES = [
+  {
+    id: 'job',
+    label: 'Führung (Schwab & Rockefeller)',
+    flattery: '„Du bist sowieso das größte Genie in der ganzen Firma!“ (hohl & pauschal)',
+    appreciation:
+      '„Hervorragend, dass du trotz des schwierigen Abschlusses 60 % des Kapitals retten konntest — das gelingt selbst dem Vorstand nicht immer.“ (Rockefeller an Bedford, S. 56)',
+  },
+  {
+    id: 'partner',
+    label: 'Partnerschaft (6-Rosen-Karte)',
+    flattery: '„Klar, du bist perfekt, lass uns einfach nicht drüber reden.“ (abwiegelnd)',
+    appreciation:
+      '6 Rosen am nächsten Morgen mit Karte: „Mir fallen keine sechs Dinge ein, die du ändern sollst. Ich liebe dich so, wie du bist.“ (S. 56–57)',
+  },
+  {
+    id: 'everyday',
+    label: 'Alltag (Emerson & Dankbarkeit)',
+    flattery: '„Super Service, wie immer!“ (automatische Floskel beim Rausgehen)',
+    appreciation:
+      'Der Küche im Restaurant konkret sagen, wie gut das Essen war — oder einer müden Verkäuferin für ihre besondere Höflichkeit danken (S. 62).',
+  },
+] as const
+
+export function AppreciationVsFlatteryLab() {
+  const [caseId, setCaseId] = useState<string>(APPRECIATION_CASES[0].id)
+  const active = APPRECIATION_CASES.find((c) => c.id === caseId) ?? APPRECIATION_CASES[0]
+
+  return (
+    <div className="space-y-4">
+      <BeforeAfterCompare
+        sliderLabel="Die klare Grenze (S. 60–61)"
+        left={{
+          title: 'Billige Schmeichelei',
+          badge: '„Falschgeld“ · Eigennützig',
+          accent: '#DC2626',
+          summary:
+            'Schmeichelei sind nur hohle Worte — sie sagt dem anderen bloß, was er von sich selbst denkt.',
+          bullets: [
+            'Geistlos, aufgesetzt und eigennützig — intelligente Menschen durchschauen sie sofort',
+            'Álvaro Obregón: „Fürchte dich vor Freunden, die dir schmeicheln“',
+            'Richtet auf lange Sicht mehr Schaden an als Nutzen',
+          ],
+          metrics: [
+            { label: 'Glaubwürdigkeit', value: 18 },
+            { label: 'Langfristiges Vertrauen', value: 14 },
+          ],
+        }}
+        right={{
+          title: 'Aufrichtige Wertschätzung',
+          badge: 'Regel 2 · Kommt aus dem Herzen',
+          accent: '#15803D',
+          summary:
+            'Ehrliches, konkretes Lob aus einer Haltung echter Neugier (Emerson: „Jeder Mensch ist mir auf irgendeine Weise überlegen“).',
+          bullets: [
+            'Nicht selbstbezogen — 95 % Denken über sich selbst kurz abschalten',
+            'Charles Schwab: „Tiefempfundenen Beifall spenden und nicht mit Lob sparen“',
+            'Wird vom Gegenüber noch Jahre später in Ehren gehalten (S. 63)',
+          ],
+          metrics: [
+            { label: 'Glaubwürdigkeit', value: 96 },
+            { label: 'Langfristiges Vertrauen', value: 95 },
+          ],
+        }}
+      />
+
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {APPRECIATION_CASES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setCaseId(c.id)}
+              className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                caseId === c.id
+                  ? 'bg-[#1D1D1F] text-white'
+                  : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-xs">
+            <div className="font-extrabold text-[#DC2626]">× Hohle Schmeichelei</div>
+            <p className="mt-1 leading-relaxed font-semibold text-[#7F1D1D]">{active.flattery}</p>
+          </div>
+          <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-xs">
+            <div className="font-extrabold text-[#15803D]">✓ Aufrichtige Wertschätzung</div>
+            <p className="mt-1 leading-relaxed font-semibold text-[#14532D]">
+              {active.appreciation}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   )

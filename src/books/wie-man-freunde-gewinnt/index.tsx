@@ -1,5 +1,10 @@
 import type { BookDefinition } from '../../types/yuno'
-import { CriticismBoomerangLab, LincolnDrawerFilterLab } from './visuals'
+import {
+  AppreciationVsFlatteryLab,
+  CriticismBoomerangLab,
+  DesiresAndImportanceRadar,
+  LincolnDrawerFilterLab,
+} from './visuals'
 
 const wieManFreundeGewinntBook: BookDefinition = {
   id: 'wie-man-freunde-gewinnt',
@@ -29,6 +34,12 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYS 02',
       title: 'Schubladen-Filter & Perspektivwechsel',
       tagline: 'Lincolns unabgeschickter Brief, Bob Hoovers Vertrauens-Reset & Franklins Regel.',
+    },
+    {
+      id: 'sys-appreciation-engine',
+      badge: 'SYS 03',
+      title: 'Geltungsdrang & Aufrichtige Wertschätzung',
+      tagline: 'Die 8 Grundwünsche, Ziegfelds Selbstvertrauens-Schleife & Wertschätzung vs. Schmeichelei.',
     },
   ],
   chapters: [
@@ -134,41 +145,137 @@ const wieManFreundeGewinntBook: BookDefinition = {
         ],
       },
     },
+    {
+      id: 'wfg-ch-2-anerkennung',
+      number: 2,
+      title: 'Teil 1 · Kap. 2: Das große Geheimnis im Umgang mit Menschen',
+      subtitle: 'Geltungsdrang, 8 Grundwünsche & aufrichtige Wertschätzung (S. 50–63)',
+      oneLiner:
+        'Es gibt nur einen Weg, jemanden dauerhaft zu etwas zu bewegen: ihn dazu zu bringen, es selbst zu wollen — indem man sein tiefstes Bedürfnis nach Anerkennung ehrlich stillt.',
+      bullets: [
+        'System 3 (Motivations-Motor): Zwang/Drohung wirkt nur solange man hinschaut; der stärkste menschliche Antrieb (Freud & John Dewey) ist „das Bedürfnis, wichtig zu sein“ — der einzige der 8 Grundwünsche, der fast immer ungestillt bleibt.',
+        'Derselbe Geltungsdrang treibt Menschen zu großen Taten (Dickens, Earhart, Marie Curie, Rockefeller) oder in Kriminalität/Gangs (E.P. Mulrooney).',
+        'Ergänzt System 1 (Kritik-Bumerang): Charles Schwab (1 Mio. $/Jahr) beweist, dass Kritik vom Vorgesetzten Ehrgeiz tötet, während eine Atmosphäre des Lobes Höchstleistungen weckt („Von meinem Fehler spricht man immer, von meinen guten Taten nimmer“).',
+        'Praxis & Grenze (Regel 2): Rockefeller lobt 60 % Rettung statt Verlust, 6-Rosen-Karte, Alice MacDougall, Ziegfelds Wechselwirkung von Anerkennung & Selbstvertrauen; strikte Trennung von ehrlicher Wertschätzung vs. billiger Schmeichelei + Emersons Lern-Haltung.',
+      ],
+      relatedSystemIds: ['sys-appreciation-engine', 'sys-criticism-boomerang'],
+      deepDive: {
+        visualization: DesiresAndImportanceRadar,
+        visualizationTitle: 'System 3 im Kapitel: Das 8-Wünsche- & Geltungsdrang-Radar',
+        visualizationHint:
+          'Klicke alle 8 Grundwünsche an und vergleiche die konstruktive vs. destruktive Wirkung von Geltungsdrang.',
+        extraVisualizations: [
+          {
+            title: 'Wertschätzung vs. Schmeichelei — Detektor & Praxis-Beispiele',
+            hint: 'Schiebe den Regler zwischen „Falschgeld“-Schmeichelei und echter Wertschätzung (Regel 2).',
+            component: AppreciationVsFlatteryLab,
+          },
+        ],
+        practicalApplication: {
+          title: 'Regel 2 täglich umsetzen („Funken Dankbarkeit hinterlassen“, S. 62–63)',
+          steps: [
+            'Schalte deine 95 % Selbstbezogenheit kurz ab und suche bei jedem Gespräch 1 konkretes Detail, das du an der Person ehrlich schätzt.',
+            'Nutze Emersons Brille: „Worin ist mir dieser Mensch überlegen, was kann ich von ihm lernen?“',
+            'Lobe konkret statt pauschal (wie Rockefeller: 60 % gerettet, oder im Restaurant/Alltag gezielt danken) — niemals mit hohler Schmeichelei.',
+            'Denke an die 6-Rosen-Lektion: Sag den Menschen, die dir nahestehen, aktiv, was du an ihnen schätzt — nicht erst, wenn es zu spät ist.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Wenn man es sich recht überlegt, gibt es im Prinzip nur einen Weg, jemanden dazu zu bringen, etwas zu tun. Nur einen. Und zwar, indem man die Person dazu bringt, es zu wollen.',
+            pageOrContext: 'S. 50 · Kernprinzip von Kapitel 2 (Markierung)',
+          },
+          {
+            quote:
+              'Die einzige Art und Weise, dass ich Sie zu etwas bringen kann, ist, Ihnen etwas zu geben, was Sie haben möchten. Was also möchten Sie?',
+            pageOrContext: 'S. 50 · Zwang vs. echtes Wollen (Markierung)',
+          },
+          {
+            quote:
+              'Der stärkste Antrieb des Menschen sei »das Bedürfnis, wichtig zu sein«.',
+            pageOrContext: 'S. 50–51 · John Dewey & die 8 Grundwünsche (Markierung)',
+            note: 'Die 8 Wünsche: Gesundheit, Essen, Schlaf, Geld, Glaube, Sexualität, Kinder, Wichtig-Sein.',
+          },
+          {
+            quote:
+              'Dieses Bedürfnis nach Geltung inspirierte Charles Dickens, Amelia Earhart, Marie Curie, John D. Rockefeller … und treibt viele junge Leute dazu, sich Gangs anzuschließen und kriminell zu werden.',
+            pageOrContext: 'S. 52 · Beide Seiten des Geltungsdrangs (Markierung)',
+          },
+          {
+            quote:
+              'Durch Wertschätzung und Ermutigung lässt sich das Potenzial einer Person fördern. Nichts tötet den Ehrgeiz eines Menschen mehr als Kritik von der oder dem Vorgesetzten. Wenn ich eine Leistung schätze, dann äußere ich tiefempfundenen Beifall und spare nicht mit Lob.',
+            pageOrContext: 'S. 55 · Charles Schwab (Markierung)',
+          },
+          {
+            quote: 'Von meinem Fehler spricht man immer, von meinen guten Taten nimmer.',
+            pageOrContext: 'S. 55 · Sprichwort (Markierung)',
+          },
+          {
+            quote:
+              '… bisher bin ich noch niemandem begegnet, der nicht in einer von Lob geprägten Atmosphäre besser und engagierter gearbeitet hätte als in einer, die sich durch eine kritische Haltung auszeichnete.',
+            pageOrContext: 'S. 55 · Charles Schwab (Markierung)',
+          },
+          {
+            quote:
+              'Mir fallen keine sechs Dinge ein, die du ändern sollst. Ich liebe dich so, wie du bist. … Da ist mir aufgegangen, was Anerkennung bewirken kann.',
+            pageOrContext: 'S. 56–57 · Die 6-Rosen-Geschichte (Markierung)',
+          },
+          {
+            quote: 'Ziegfeld wusste um die Wechselwirkung von Anerkennung und Selbstvertrauen.',
+            pageOrContext: 'S. 59 · Florenz Ziegfeld (Markierung)',
+          },
+          {
+            quote:
+              'Jeder Mensch, dem ich begegne, ist mir auf irgendeine Weise überlegen. Und ich kann von ihm lernen.',
+            pageOrContext: 'S. 63 · Ralph Waldo Emerson (Markierung)',
+            note: 'Wer tiefempfundenen Beifall spendet, dessen Worte hält das Gegenüber noch Jahre später in Ehren.',
+          },
+        ],
+        quizIds: ['wfg-q-schwab-rockefeller', 'wfg-q-appreciation-vs-flattery', 'wfg-q-ch2-connect'],
+      },
+    },
   ],
   systems: [
     {
       id: 'sys-criticism-boomerang',
       badge: 'SYSTEM 01',
       title: 'Der Kritik-Bumerang & Psychologische Sicherheit',
-      tagline: 'Warum Kritik Widerstand produziert und Bestärkung Verhalten verändert',
-      chapterNumbers: [1],
+      tagline: 'Warum Kritik Widerstand & Ehrgeiz-Tod erzeugt — und Lob Höchstleistung weckt',
+      chapterNumbers: [1, 2],
       chapterContributions: [
         {
           chapterNumber: 1,
           chapterTitle: 'Respekt — Regel 1',
           contribution:
-            'Grundprinzip (Skinner, Selye, Honig/Bienenstock, Taft & George Johnstons Bauhelme).',
+            'Skinner, Selye, Honig/Bienenstock, Bumerang-Effekt (Taft) & George Johnstons Bauhelme.',
+        },
+        {
+          chapterNumber: 2,
+          chapterTitle: 'Das große Geheimnis — Regel 2',
+          contribution:
+            'Charles Schwabs 1-Mio.-$-Beweis (Kritik vom Vorgesetzten tötet Ehrgeiz; Lob-Atmosphäre gewinnt immer) & Rockefellers 60-%-Lob statt Vorwurf.',
         },
       ],
       oneLiner:
-        'Weil Menschen emotional reagieren und ihren Stolz schützen, führt Kritik fast immer zu Rechtfertigung und Groll — echte Verhaltensänderung gelingt über Bestätigung und Gesichtswahrung.',
+        'Kapitel 1 und 2 zeigen beide Seiten derselben Medaille: Kritik zwingt Menschen in Abwehr und tötet Ehrgeiz — während eine Atmosphäre aufrichtiger Ermutigung ihr Potenzial freisetzt.',
       bullets: [
-        'B.F. Skinner: Belohnung erwünschten Verhaltens wird schneller gelernt und länger behalten als Bestrafung.',
-        'Hans Selye: Durst nach Bestätigung und Angst vor Verurteilung sind zwei Seiten derselben menschlichen Natur.',
-        'Bumerang-Mechanismus: Kritik → verletzter Stolz → Rechtfertigung (Taft) → versteckter Widerstand (Baustellen-Helme).',
-        'Honig-Regel: Wer Kooperation will, darf den Bienenstock nicht umtreten.',
+        'B.F. Skinner & Hans Selye (Kap. 1): Belohnung erwünschten Verhaltens wirkt schneller & nachhaltiger als Bestrafung; Angst vor Verurteilung ist gewaltig.',
+        'Bumerang-Mechanismus (Kap. 1): Kritik → verletzter Stolz → Rechtfertigung (Taft) → versteckter Widerstand (Baustellen-Helme).',
+        'Charles Schwab (Kap. 2): „Nichts tötet den Ehrgeiz mehr als Kritik von Vorgesetzten“ — in einer Lob-Atmosphäre arbeitet jeder engagierter.',
+        'John D. Rockefeller (Kap. 2): Statt 1 Mio. $ Verlust zu kritisieren, lobte er Bedford dafür, dass er 60 % retten konnte.',
       ],
       deepDive: {
         visualization: CriticismBoomerangLab,
         visualizationTitle: 'Kritik-Bumerang vs. Positive Bestärkung',
         visualizationHint:
-          'Teste alle 4 Fallbeispiele aus Teil 1 und vergleiche beide Reaktionspfade direkt.',
+          'Teste die Fallbeispiele aus Teil 1 und vergleiche Kritik-Pfad vs. Ermutigungs-Pfad.',
         practicalApplication: {
-          title: 'Vom Zeigefinger zur kooperativen Frage (Johnston-Formel)',
+          title: 'Von Fehler-Suche auf Potenzial-Förderung umstellen (Kap. 1 + 2)',
           steps: [
-            'Ersetze Vorwürfe („Warum trägst du keinen Helm?“) durch eine fürsorgliche Frage („Ist er unbequem oder passt er nicht richtig?“).',
-            'Benenne den konkreten Nutzen für das Gegenüber statt nur auf deine Autorität oder Regeln zu pochen.',
-            'Bestärke sofort ehrlich, sobald das erwünschte Verhalten gezeigt wird (Skinner-Prinzip).',
+            'Ersetze Vorwürfe („Warum trägst du keinen Helm?“) durch fürsorgliche Fragen (Johnston, Kap. 1).',
+            'Suche selbst nach einem Rückschlag bewusst den Teil, der gut gelöst wurde (Rockefeller: 60 % gerettet, Kap. 2).',
+            'Brich das Sprichwort „Von meinem Fehler spricht man immer, von meinen guten Taten nimmer“ — lobe sichtbar und spare nicht mit echtem Beifall (Schwab, Kap. 2).',
           ],
         },
         highlights: [
@@ -181,8 +288,13 @@ const wieManFreundeGewinntBook: BookDefinition = {
               'Durch seine eigene Erfahrung hatte er erkannt, dass scharfe Kritik und Vorwürfe meist zwecklos sind.',
             pageOrContext: 'Kap. 1 · S. 41 (Abraham Lincoln)',
           },
+          {
+            quote:
+              'Nichts tötet den Ehrgeiz eines Menschen mehr als Kritik von der oder dem Vorgesetzten. … Von meinem Fehler spricht man immer, von meinen guten Taten nimmer.',
+            pageOrContext: 'Kap. 2 · S. 55 (Charles Schwab)',
+          },
         ],
-        quizIds: ['wfg-q-skinner-selye', 'wfg-q-anchors-connect'],
+        quizIds: ['wfg-q-skinner-selye', 'wfg-q-schwab-rockefeller', 'wfg-q-anchors-connect'],
       },
     },
     {
@@ -245,6 +357,67 @@ const wieManFreundeGewinntBook: BookDefinition = {
           },
         ],
         quizIds: ['wfg-q-hoover', 'wfg-q-verstehen-franklin'],
+      },
+    },
+    {
+      id: 'sys-appreciation-engine',
+      badge: 'SYSTEM 03',
+      title: 'Der Motivations-Motor: Geltungsdrang & Aufrichtige Wertschätzung',
+      tagline: 'Wie man Menschen dazu bringt, etwas wirklich zu wollen (Regel 2)',
+      chapterNumbers: [2],
+      chapterContributions: [
+        {
+          chapterNumber: 2,
+          chapterTitle: 'Das große Geheimnis — Regel 2',
+          contribution:
+            '8 Grundwünsche (Dewey/Freud), Geltungsdrang als Doppel-Kraft, Ziegfelds Selbstvertrauens-Schleife, 6-Rosen-Karte, Wertschätzung vs. Schmeichelei & Emerson.',
+        },
+      ],
+      oneLiner:
+        'Das Gefühl, wichtig und geschätzt zu sein, ist das tiefste ungestillte Bedürfnis des Menschen — wer es ehrlich (ohne Schmeichelei) nährt, entfacht Selbstvertrauen und echte Kooperation.',
+      bullets: [
+        'Einziger Weg (S. 50): Jemanden dazu bringen, es selbst zu wollen — statt Zwang oder Drohung.',
+        '8 Grundwünsche (S. 50–51): Fast alle werden im Alltag erfüllt, nur Nr. 8 („Das Gefühl, wichtig zu sein“) hungert chronisch.',
+        'Wechselwirkung (Ziegfeld, S. 59): Aufrichtige Anerkennung nährt das Selbstvertrauen und hebt Menschen über sich hinaus.',
+        'Klare Grenze (S. 60–63): Wertschätzung (herzlich, uneigennützig, Emerson-Haltung) vs. Schmeichelei (eigennütziges Falschgeld).',
+      ],
+      deepDive: {
+        visualization: DesiresAndImportanceRadar,
+        visualizationTitle: '8-Wünsche- & Geltungsdrang-Radar',
+        visualizationHint:
+          'Entdecke den blinden Fleck unter den 8 Grundwünschen und wie Geltungsdrang konstruktiv oder destruktiv wirkt.',
+        extraVisualizations: [
+          {
+            title: 'Wertschätzung vs. Schmeichelei — Der Praxis-Detektor',
+            hint: 'Vergleiche hohles Falschgeld-Lob mit ehrlicher Wertschätzung in Job, Partnerschaft und Alltag.',
+            component: AppreciationVsFlatteryLab,
+          },
+        ],
+        practicalApplication: {
+          title: 'Die 3-Punkte-Wertschätzungs-Routine',
+          steps: [
+            'Beende kurz die 95 % Selbstbeschäftigung und beobachte bewusst die Stärken deines Gegenübers.',
+            'Frage mit Emerson: „Worin ist diese Person mir überlegen und was kann ich von ihr lernen?“',
+            'Sprich genau diese ehrliche Beobachtung aus — „hinterlasse jeden Tag kleine Funken Dankbarkeit“.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Der stärkste Antrieb des Menschen sei »das Bedürfnis, wichtig zu sein«.',
+            pageOrContext: 'Kap. 2 · S. 50 (John Dewey)',
+          },
+          {
+            quote: 'Ziegfeld wusste um die Wechselwirkung von Anerkennung und Selbstvertrauen.',
+            pageOrContext: 'Kap. 2 · S. 59',
+          },
+          {
+            quote:
+              'Jeder Mensch, dem ich begegne, ist mir auf irgendeine Weise überlegen. Und ich kann von ihm lernen.',
+            pageOrContext: 'Kap. 2 · S. 63 (Ralph Waldo Emerson)',
+          },
+        ],
+        quizIds: ['wfg-q-schwab-rockefeller', 'wfg-q-appreciation-vs-flattery', 'wfg-q-ch2-connect'],
       },
     },
   ],
@@ -371,6 +544,105 @@ const wieManFreundeGewinntBook: BookDefinition = {
           leftSub: 'Testpilot & Kerosin-Panne',
           right: 'Vertrauen statt Demütigung',
           rightSub: 'Größe im Umgang nach schwerem Fehler',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-schwab-rockefeller',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-2-anerkennung',
+      systemId: 'sys-criticism-boomerang',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Warum zahlte Andrew Carnegie Charles Schwab 1 Mio. Dollar Jahresgehalt — und wie handelte John D. Rockefeller, als sein Partner Bedford 1 Mio. Dollar verlor?',
+      scenario:
+        'Ein Mitarbeiter oder Projektpartner gibt sein Bestes, aber ein Deal geht trotzdem teilweise schief und kostet Geld.',
+      hint: 'Denke an Schwabs Atmosphäre-Prinzip (S. 55) und Rockefellers 60-%-Perspektive (S. 56).',
+      answerSummary:
+        'Schwab erhielt das Rekordgehalt für seine Fähigkeit, Menschen durch aufrichtige Wertschätzung statt Kritik zu begeistern. Rockefeller lobte Bedford statt Vorwürfen dafür, dass er 60 % des investierten Kapitals retten konnte.',
+      keyPoints: [
+        'Schwab (S. 55): „Nichts tötet den Ehrgeiz eines Menschen mehr als Kritik von Vorgesetzten“ — in einer von Lob geprägten Atmosphäre arbeitet jeder engagierter.',
+        'Sprichwort (S. 55): „Von meinem Fehler spricht man immer, von meinen guten Taten nimmer.“',
+        'Schwabs Regel: Tiefempfundenen Beifall spenden und nicht mit Lob sparen.',
+        'Rockefeller (S. 56): Fand selbst bei 1 Mio. $ Verlust den positiven Aspekt (60 % gerettet) und bestärkte Bedford.',
+      ],
+      applicationTip:
+        'Wenn jemand nachweislich sein Bestes gegeben hat und etwas misslingt: Hebe zuerst ehrlich hervor, was gerettet oder stark gelöst wurde.',
+      explanation:
+        'Kapitel 2 ergänzt Kapitel 1 direkt: Kritik vernichtet Motivation, während konkrete Wertschätzung Potenzial und Einsatzbereitschaft freisetzt.',
+    },
+    {
+      id: 'wfg-q-appreciation-vs-flattery',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-2-anerkennung',
+      systemId: 'sys-appreciation-engine',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie unterscheidet Dale Carnegie aufrichtige Wertschätzung von billiger Schmeichelei — und wie hilft Emersons Satz dabei, Regel 2 ehrlich zu leben?',
+      scenario:
+        'Du möchtest Regel 2 („Äußern Sie ehrliche und aufrichtige Anerkennung“) anwenden, ohne aufgesetzt oder schleimig zu wirken.',
+      answerSummary:
+        'Wertschätzung ist aufrichtig, konkret, uneigennützig und kommt aus dem Herzen; Schmeichelei ist eigennütziges „Falschgeld“, das intelligente Menschen sofort durchschauen. Mit Emersons Haltung („Jeder Mensch ist mir auf irgendeine Weise überlegen“) findest du bei jedem etwas ehrlich Bewundernswertes.',
+      keyPoints: [
+        'Wertschätzung = aufrichtig, aus dem Herzen, nicht selbstbezogen → schafft Vertrauen & bleibt jahrelang in Erinnerung.',
+        'Schmeichelei = falsch wie Falschgeld, hohl, eigennützig → richtet langfristig Schaden an (Obregón: „Fürchte dich vor Freunden, die dir schmeicheln“).',
+        '95-%-Regel (S. 61): Kurz aufhören, über sich selbst nachzudenken, und gezielt auf die Stärken des anderen schauen.',
+        'Ralph Waldo Emerson (S. 63): „Jeder Mensch, dem ich begegne, ist mir auf irgendeine Weise überlegen. Und ich kann von ihm lernen.“',
+      ],
+      applicationTip:
+        'Suche vor jedem Gespräch mindestens 1 echtes Detail, das die andere Person besser kann oder besonders gut macht, und benenne es konkret.',
+      explanation:
+        'Regel 2 ist keine Manipulationstechnik, sondern eine Haltung echter Wertschätzung („Mir geht es um eine neue Haltung“, S. 61).',
+    },
+    {
+      id: 'wfg-q-ch2-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-2-anerkennung',
+      systemId: 'sys-appreciation-engine',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe die vier Schlüsselbeispiele aus Kapitel 2 mit dem Prinzip, das sie veranschaulichen:',
+      explanation:
+        'Alle vier Geschichten zeigen aus unterschiedlichen Lebensbereichen (Psychologie, Business, Bühne, Ehe), wie stark ehrliche Anerkennung wirkt.',
+      leftColumnTitle: 'Beispiel aus Kapitel 2',
+      rightColumnTitle: 'Kernprinzip',
+      pairs: [
+        {
+          id: 'dewey',
+          left: 'John Dewey (8 Grundwünsche)',
+          leftSub: 'Philosoph',
+          right: 'Das Bedürfnis, wichtig zu sein',
+          rightSub: 'Tiefster, meist ungestillter Antrieb',
+        },
+        {
+          id: 'schwab',
+          left: 'Charles Schwab (1 Mio. $)',
+          leftSub: 'US Steel',
+          right: 'Lob-Atmosphäre schlägt Kritik',
+          rightSub: 'Potenzial durch Ermutigung fördern',
+        },
+        {
+          id: 'ziegfeld',
+          left: 'Florenz Ziegfeld (Broadway)',
+          leftSub: 'Theaterproduzent',
+          right: 'Anerkennung ↔ Selbstvertrauen',
+          rightSub: 'Galanterie macht Stars aus Menschen',
+        },
+        {
+          id: 'roses',
+          left: '6-Rosen-Ehemann',
+          leftSub: 'S. 56–57',
+          right: '„Ich liebe dich, wie du bist“',
+          rightSub: 'Wertschätzung statt 6-Punkte-Kritikliste',
         },
       ],
     },
