@@ -431,22 +431,36 @@ function Screen3SistineChapel() {
         />
         {highlightFingers && (
           <svg
-            viewBox="0 0 1000 460"
-            preserveAspectRatio="none"
+            viewBox="0 0 1280 581"
             className="pointer-events-none absolute inset-0 h-full w-full"
           >
             <circle
               cx={486}
-              cy={196}
-              r={42}
+              cy={263}
+              r={46}
               fill="#F59E0B"
               fillOpacity={0.18}
               stroke="#FBBF24"
-              strokeWidth={4}
-              strokeDasharray="8 6"
+              strokeWidth={4.5}
+              strokeDasharray="10 7"
             />
-            <rect x={365} y={248} width={242} height={32} rx={16} fill="#1D1D1F" fillOpacity={0.86} />
-            <text x={486} y={269} textAnchor="middle" fontSize={14} fontWeight={800} fill="#FFFFFF">
+            <rect
+              x={316}
+              y={324}
+              width={340}
+              height={40}
+              rx={20}
+              fill="#1D1D1F"
+              fillOpacity={0.88}
+            />
+            <text
+              x={486}
+              y={350}
+              textAnchor="middle"
+              fontSize={18}
+              fontWeight={800}
+              fill="#FFFFFF"
+            >
               Die zwei fast sich berührenden Finger
             </text>
           </svg>
@@ -811,9 +825,9 @@ const michelangeloLesson: LessonDefinition = {
         credit: 'Michelangelo · Sixtinische Kapelle (Wikimedia Commons)',
       },
       target: {
-        x: 49,
-        y: 43,
-        radiusPct: 10,
+        x: 38,
+        y: 45,
+        radiusPct: 9,
         label: 'Die zwei fast sich berührenden Finger',
       },
     },
