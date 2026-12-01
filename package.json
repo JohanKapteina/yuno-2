@@ -11,7 +11,7 @@
     "dev:web": "vite",
     "build": "tsc -b && vite build",
     "build:app": "./scripts/build-desktop-app.sh",
-    "deploy": "npx vercel deploy --prod --yes",
+    "deploy": "npx -y vercel deploy --prod --yes",
     "deploy:gh": "./scripts/deploy-web.sh",
     "publish": "npm run deploy && npm run build:app",
     "build:mac": "./scripts/build-desktop-app.sh",
