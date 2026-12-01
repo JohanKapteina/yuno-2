@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BeforeAfterCompare } from '../../components/visuals'
+import { BeforeAfterCompare, DecisionTreePlaybook } from '../../components/visuals'
 
 /* ============================================================================
  * 1. Der Kritik-Bumerang-Simulator (Pfad A: Kritik vs. Pfad B: Verstehen)
@@ -704,6 +704,305 @@ export function AppreciationVsFlatteryLab() {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 5. Der „Ich-Modus → Fisch-Köder“-Umschreiber (Kapitel 3 · S. 64–81)
+ * ============================================================================ */
+interface BaitCase {
+  id: string
+  label: string
+  egoVersion: {
+    title: string
+    quote: string
+    reaction: string
+    result: string
+  }
+  baitVersion: {
+    title: string
+    quote: string
+    reaction: string
+    result: string
+  }
+}
+
+const BAIT_CASES: BaitCase[] = [
+  {
+    id: 'hotel',
+    label: 'Hotel-Ballsaal (+300 % Miete)',
+    egoVersion: {
+      title: 'Erdbeeren mit Sahne (Eigene Empörung)',
+      quote:
+        '„Was soll das heißen, Sie verdreifachen die Miete?! Meine Tickets sind gedruckt und die Termine angekündigt! Das kommt gar nicht in Frage!“',
+      reaction: 'Stolz des Managers verletzt → erhitzter Streit, niemand gibt nach.',
+      result: 'Verlust des Ballsaals oder volle 300 % Preiserhöhung.',
+    },
+    baitVersion: {
+      title: 'Wurm am Haken (Vorteile/Nachteile des Managers)',
+      quote:
+        '„In Ihrer Position hätte ich genauso gehandelt. Lassen Sie uns kurz Ihre Vor- und Nachteile notieren: Ohne meine 20 Abende verdienen Sie gar nichts — und verlieren gebildete Gäste im Wert von 5.000 $ Werbung.“',
+      reaction: 'Manager wägt in Ruhe seinen eigenen geschäftlichen Nutzen ab.',
+      result: 'Miete steigt nur um 50 % statt 300 % — ohne ein Wort über Carnegies Wünsche! (S. 68–69)',
+    },
+  },
+  {
+    id: 'vermylen',
+    label: 'Speditions-Brief (Vermylen)',
+    egoVersion: {
+      title: 'Ich-Fokus (Probleme der Spedition zuerst)',
+      quote:
+        '„Unsere Abläufe im Frachtzentrum leiden, unsere Mitarbeiter machen Überstunden… Bitte liefern Sie früher. (PS: Ganz am Ende: Ihre Lkw werden schneller entladen.)“',
+      reaction: 'Edward Vermylen: „Das, woran wir interessiert sind, kommt als Letztes → ich will eher widersprechen als kooperieren.“',
+      result: 'Trotz & abgelehnte Kooperation (S. 73–74).',
+    },
+    baitVersion: {
+      title: 'Fisch-Köder (Nutzen des Kunden zuerst)',
+      quote:
+        '„Vielen Dank für 14 Jahre Partnerschaft! Wenn Ihre Lkw morgens liefern, fahren sie ohne Verzögerung weiter und Ihre Ware wird sofort abgefertigt — egal wann Sie liefern, wir tun unser Bestes.“',
+      reaction: 'Kunde spürt Respekt & erkennt sofort seinen eigenen Zeit- und Frachtvorteil.',
+      result: 'Win-Win: Beide Seiten profitieren (S. 75 & 78).',
+    },
+  },
+  {
+    id: 'anderson',
+    label: 'Bewerbung (Barbara Anderson)',
+    egoVersion: {
+      title: 'Standard-Bewerbung (Was ICH brauche)',
+      quote:
+        '„Ich ziehe wegen meines Sohnes nach Phoenix und suche dringend eine gute Stelle mit Entwicklungsmöglichkeiten für mich.“',
+      reaction: 'Personalabteilung: „Interessiert mich nicht — wir haben genug eigene Probleme.“',
+      result: 'Standard-Absage im Papierkorb.',
+    },
+    baitVersion: {
+      title: 'Fisch-Köder (Wie ich IHRER Bank helfe)',
+      quote:
+        '„Zehn Jahre Bankerfahrung bei Bankers Trust könnten für eine schnell expandierende Bank wie die Ihre interessant sein. Ich zeige Ihnen gern, wie ich zum Wachstum und Gewinn Ihres Hauses beitragen kann.“',
+      reaction: 'Die Bank erkennt sofort eine Lösung für ihre eigenen Wachstumsziele.',
+      result: '11 von 12 angeschriebenen Banken laden Barbara Anderson ein! (S. 75–76)',
+    },
+  },
+  {
+    id: 'basketball',
+    label: 'Pause (Basketball-Kollege)',
+    egoVersion: {
+      title: 'Ich-Fokus („Ich will Körbe werfen“)',
+      quote:
+        '„Ich möchte, dass ihr mitkommt, weil letztes Mal zu wenig Leute da waren und ich ein blaues Auge bekam. Ich möchte Basketball spielen.“',
+      reaction: 'Kollegen denken: „Weder interessiere ich mich für dein Hobby noch will ich ein blaues Auge.“',
+      result: 'Niemand kommt in die Sporthalle (S. 80).',
+    },
+    baitVersion: {
+      title: 'Fisch-Köder (Spaß & Abschalten für alle)',
+      quote:
+        '„Wer hat Lust, nach dem Arbeitstag beim Sport den Kopf freizubekommen — lockere Bewegung, Spaß im Team und ein kleiner freundschaftlicher Wettbewerb?“',
+      reaction: 'Kollegen spüren den eigenen Nutzen (Ausgleich, Spaß, Teamgefühl).',
+      result: 'Andere bekommen selbst Lust mitzuspielen (S. 80–81).',
+    },
+  },
+]
+
+export function BaitRewriterLab() {
+  const [caseId, setCaseId] = useState(BAIT_CASES[0].id)
+  const [mode, setMode] = useState<'ego' | 'bait'>('bait')
+
+  const active = BAIT_CASES.find((c) => c.id === caseId) ?? BAIT_CASES[0]
+  const isBait = mode === 'bait'
+  const view = isBait ? active.baitVersion : active.egoVersion
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {BAIT_CASES.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => setCaseId(c.id)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              caseId === c.id
+                ? 'bg-[#1D1D1F] text-white'
+                : 'bg-white text-[#515154] ring-1 ring-black/[0.08] hover:bg-[#EFEFF4]'
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-black/[0.08]">
+        <button
+          type="button"
+          onClick={() => setMode('ego')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            !isBait ? 'bg-[#DC2626] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          🍓 Erdbeeren (Ich-Modus)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('bait')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            isBait ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          🎣 Fisch-Köder (Win-Win-Nutzen)
+        </button>
+      </div>
+
+      <div
+        className={`space-y-3 rounded-2xl border p-5 ${
+          isBait ? 'border-[#BBF7D0] bg-[#F0FDF4]' : 'border-[#FECACA] bg-[#FEF2F2]'
+        }`}
+      >
+        <div
+          className={`text-xs font-extrabold uppercase ${
+            isBait ? 'text-[#15803D]' : 'text-[#DC2626]'
+          }`}
+        >
+          {view.title}
+        </div>
+        <blockquote className="rounded-xl bg-white/90 p-3.5 text-sm leading-relaxed font-bold text-[#1D1D1F]">
+          {view.quote}
+        </blockquote>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="rounded-xl bg-white/80 p-3 text-xs">
+            <span className="font-extrabold text-[#6E6E73]">Reaktion beim Gegenüber:</span>
+            <p className="mt-0.5 font-semibold text-[#1D1D1F]">{view.reaction}</p>
+          </div>
+          <div className="rounded-xl bg-white/80 p-3 text-xs">
+            <span className="font-extrabold text-[#6E6E73]">Ergebnis:</span>
+            <p className="mt-0.5 font-bold text-[#1D1D1F]">{view.result}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 6. Überraschungs-Visualisierung: „Der Wunsch-Wecker“ (DecisionTreePlaybook)
+ * ============================================================================ */
+export function DesireAwakenerTree() {
+  const [scenario, setScenario] = useState<'shell' | 'breakfast'>('shell')
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          onClick={() => setScenario('shell')}
+          className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+            scenario === 'shell'
+              ? 'bg-[#15803D] text-white'
+              : 'bg-white text-[#515154] ring-1 ring-black/[0.08] hover:bg-[#EFEFF4]'
+          }`}
+        >
+          Fall 1: Störrischer Shell-Tankstellenpächter (S. 79)
+        </button>
+        <button
+          type="button"
+          onClick={() => setScenario('breakfast')}
+          className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+            scenario === 'breakfast'
+              ? 'bg-[#15803D] text-white'
+              : 'bg-white text-[#515154] ring-1 ring-black/[0.08] hover:bg-[#EFEFF4]'
+          }`}
+        >
+          Fall 2: Kind verweigert Frühstück / Kindergarten (S. 67 &amp; 81)
+        </button>
+      </div>
+
+      {scenario === 'shell' ? (
+        <DecisionTreePlaybook
+          key="shell-tree"
+          startNodeId="start"
+          nodes={{
+            start: {
+              id: 'start',
+              situation:
+                'Du bist Michael Whidden (Shell). Eine heruntergewirtschaftete Tankstelle ruiniert deinen Bezirk — der alte Pächter ist störrisch und will nichts ändern.',
+              detail: 'Wie versuchst du, ihn zum Aufräumen und Modernisieren zu bewegen?',
+              choices: [
+                {
+                  label: 'Rationale Ratschläge, Schmeichelei & Flehen',
+                  hint: 'Erklären, warum er aufräumen muss',
+                  nextNodeId: 'push',
+                },
+                {
+                  label: 'Neugier wecken: Ausflug zur modernsten Tankstelle',
+                  hint: 'Lass ihn selbst sehen, was die Konkurrenz macht',
+                  nextNodeId: 'visit',
+                },
+              ],
+            },
+            push: {
+              id: 'push',
+              situation: 'Der Pächter blockt komplett ab („störrisch wie ein Maulesel“).',
+              detail:
+                'Weder rationale Argumente noch vertrauliche Gespräche oder flehentliches Bitten erzeugen in ihm einen eigenen Wunsch.',
+              outcomeTone: 'risky',
+              takeaway:
+                'Überredungsversuche fruchten nicht, solange der andere keinen eigenen dringenden Wunsch verspürt (S. 79–80). Geh 1 Schritt zurück und teste den Köder!',
+            },
+            visit: {
+              id: 'visit',
+              situation:
+                'Der Pächter ist neugierig auf die Konkurrenz und kommt mit — die topmoderne Anlage beeindruckt ihn tief!',
+              detail:
+                'Beim nächsten Besuch erkennst du seine Tankstelle kaum wieder: blitzsauber, aufgeräumt — und die Verkaufszahlen steigen sofort.',
+              outcomeTone: 'strong',
+              takeaway:
+                'Win-Win durch eigenen Wunsch: Erst als der Pächter selbst eine attraktive Tankstelle betreiben wollte, veränderte er alles freiwillig (Regel 3).',
+            },
+          }}
+        />
+      ) : (
+        <DecisionTreePlaybook
+          key="breakfast-tree"
+          startNodeId="start"
+          nodes={{
+            start: {
+              id: 'start',
+              situation:
+                'Deine 3-jährige Tochter weigert sich hartnäckig, ihr Frühstück zu essen (oder dein Sohn Tim will nicht in den Kindergarten).',
+              detail: 'Welche Strategie wählst du nach Kapitel 3?',
+              choices: [
+                {
+                  label: 'Schimpfen, diskutieren & gut zureden',
+                  hint: '„Du musst jetzt essen / gehen!“',
+                  nextNodeId: 'scold',
+                },
+                {
+                  label: 'Eigenverantwortung & Vorfreude wecken',
+                  hint: 'Sie darf das Frühstück selbst zubereiten / Fingerstempeln nur im Kindergarten',
+                  nextNodeId: 'empower',
+                },
+              ],
+            },
+            scold: {
+              id: 'scold',
+              situation: 'Widerstand, Tränen und Machtkampf am Frühstückstisch.',
+              detail:
+                'Wie bei Emersons Kälbchen gilt: Wer zieht und schiebt, stößt auf instinktive Gegenwehr.',
+              outcomeTone: 'risky',
+              takeaway:
+                'Vorträge und Diskussionen wecken keinen Wunsch. Stopp-Frage (S. 67): „Wie schaffe ich es, dass die Person es selbst will?“',
+            },
+            empower: {
+              id: 'empower',
+              situation:
+                '„Guck mal, Daddy, heute mach ich das Frühstück!“ — Ohne jedes Zureden isst sie stolz ZWEI Schüsseln!',
+              detail:
+                'Und beim Kindergarten (Stan Novak): Tim schläft am nächsten Morgen schon im Sessel, um das Fingerstempeln bloß nicht zu verpassen.',
+              outcomeTone: 'strong',
+              takeaway:
+                'William Winter (S. 81): „Selbstentfaltung ist ein grundlegendes Bedürfnis.“ Lass andere spüren, es sei ihre eigene Idee — dann essen sie zwei Schüsseln davon!',
+            },
+          }}
+        />
+      )}
     </div>
   )
 }

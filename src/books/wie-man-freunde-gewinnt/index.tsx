@@ -1,7 +1,9 @@
 import type { BookDefinition } from '../../types/yuno'
 import {
   AppreciationVsFlatteryLab,
+  BaitRewriterLab,
   CriticismBoomerangLab,
+  DesireAwakenerTree,
   DesiresAndImportanceRadar,
   LincolnDrawerFilterLab,
 } from './visuals'
@@ -38,8 +40,14 @@ const wieManFreundeGewinntBook: BookDefinition = {
     {
       id: 'sys-appreciation-engine',
       badge: 'SYS 03',
-      title: 'Geltungsdrang & Aufrichtige Wertschätzung',
-      tagline: 'Die 8 Grundwünsche, Ziegfelds Selbstvertrauens-Schleife & Wertschätzung vs. Schmeichelei.',
+      title: 'Geltungsdrang, Wertschätzung & Selbstentfaltung',
+      tagline: 'Die 8 Grundwünsche, Ziegfeld, Wertschätzung vs. Schmeichelei & Eigenverantwortung.',
+    },
+    {
+      id: 'sys-bait-winwin',
+      badge: 'SYS 04',
+      title: 'Das Köder- & Win-Win-Prinzip (Regel 3)',
+      tagline: 'Erdbeeren vs. Würmer, Wünsche wecken statt überreden & Brief-/Gesprächs-Umkehr.',
     },
   ],
   chapters: [
@@ -235,6 +243,80 @@ const wieManFreundeGewinntBook: BookDefinition = {
         quizIds: ['wfg-q-schwab-rockefeller', 'wfg-q-appreciation-vs-flattery', 'wfg-q-ch2-connect'],
       },
     },
+    {
+      id: 'wfg-ch-3-koeder',
+      number: 3,
+      title: 'Teil 1 · Kap. 3: Der Köder muss dem Fisch schmecken',
+      subtitle: 'Perspektivwechsel, Win-Win & einen lebhaften Wunsch wecken (S. 64–81)',
+      oneLiner:
+        'Sprich nicht darüber, was du willst (Erdbeeren mit Sahne), sondern darüber, was dein Gegenüber will (Wurm am Haken) — und zeige, wie beide Seiten davon profitieren.',
+      bullets: [
+        'System 4 (Köder- & Win-Win-Prinzip): Lloyd George & Emersons Kälbchen zeigen, dass Überreden/Drücken scheitert — erst wer Wünsche antizipiert (Andrew Carnegie, Harry A. Overstreet) und echte Vorteile zeigt, weckt freiwillige Kooperation.',
+        'Stopp-Frage vor jedem Gespräch (S. 67): „Wie schaffe ich es, dass die Person es selbst will?“ (Stan Novaks Sohn Tim & das Fingerstempeln, Michael Whiddens Shell-Tankstelle).',
+        'Ergänzt System 2 (Perspektivwechsel): Henry Fords Erfolgsgeheimnis (S. 69) — die Dinge sowohl aus der Warte des anderen als auch aus der eigenen betrachten (Carnegies Hotel-Ballsaal: +50 % statt +300 %; Vermylen-Brief; Barbara Anderson: 11/12 Bank-Zusagen).',
+        'Ergänzt System 3 (Motivations-Motor): William Winter (S. 81) — „Selbstentfaltung ist ein grundlegendes Bedürfnis“ (3-jährige Tochter macht Frühstück selbst & isst zwei Schüsseln) → Regel 3: Wecken Sie in anderen einen lebhaften Wunsch.',
+      ],
+      relatedSystemIds: [
+        'sys-bait-winwin',
+        'sys-deescalation-perspective',
+        'sys-appreciation-engine',
+      ],
+      deepDive: {
+        visualization: BaitRewriterLab,
+        visualizationTitle: 'System 4 im Kapitel: „Ich-Modus → Fisch-Köder“-Umschreiber',
+        visualizationHint:
+          'Wähle 4 echte Fälle aus Kapitel 3 und schalte zwischen Erdbeeren (Ich-Fokus) und Fisch-Köder (Win-Win) um.',
+        extraVisualizations: [
+          {
+            title: 'Der Wunsch-Wecker — Spielbarer Entscheidungsbaum (Shell & Familie)',
+            hint: 'Spiele beide Buch-Szenarien durch und teste Überreden vs. Wunsch wecken.',
+            component: DesireAwakenerTree,
+          },
+        ],
+        practicalApplication: {
+          title: 'Die 4-Schritt-Köder-Formel vor jeder E-Mail & Verhandlung',
+          steps: [
+            'Innehalten & Stopp-Frage stellen (S. 67): „Wie schaffe ich es, dass die andere Person es selbst will?“',
+            'Henry Fords Doppelblick anwenden: Schreibe zuerst die Vor- und Nachteile aus Sicht deines Gegenübers auf (wie beim Hotel-Ballsaal).',
+            'E-Mail/Gespräch umdrehen (Vermylen & Barbara Anderson): Starte im allerersten Satz mit dem konkreten Vorteil für dein Gegenüber — nie mit deinen eigenen Problemen.',
+            'Win-Win prüfen (S. 78) & Selbstentfaltung nutzen: Profitieren wirklich beide Seiten? Und wie kann die andere Person die Idee zu ihrer eigenen machen?',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Jede Handlung basiert auf einem grundlegenden Wunsch … Wecken Sie in Ihrem Gegenüber den dringenden Wunsch, das zu tun, was Sie von ihm wünschen. Wem das gelingt, der hat die ganze Welt auf seiner Seite. Wem das nicht gelingt, der hat einen einsamen Weg vor sich.',
+            pageOrContext: 'S. 66 · Harry A. Overstreet (Markierung)',
+          },
+          {
+            quote:
+              'Schon früh in seinem Leben begriff er, dass der einzige Weg, andere zu beeinflussen, darin besteht, ihre Wünsche zu antizipieren.',
+            pageOrContext: 'S. 66 · Andrew Carnegie (Markierung)',
+          },
+          {
+            quote:
+              'Halten Sie vorher inne und fragen Sie sich: »Wie schaffe ich es, dass die Person es selbst will?«',
+            pageOrContext: 'S. 67 · Die Stopp-Frage vor jedem Gespräch (Markierung)',
+          },
+          {
+            quote:
+              'Wenn es ein Erfolgsgeheimnis gibt, dann liegt es in der Fähigkeit, die Perspektive der anderen Person einzunehmen und die Dinge sowohl aus ihrer Warte als auch aus der eigenen zu betrachten.',
+            pageOrContext: 'S. 69 · Henry Ford (Markierung)',
+          },
+          {
+            quote:
+              'Die beste Art und Weise, jemanden dazu zu bringen, etwas für einen zu tun, besteht darin, aufzuzeigen, welche Vorteile für die betreffende Person darin liegen.',
+            pageOrContext: 'S. 79 · Win-Win-Prinzip ohne Manipulation (Markierung)',
+          },
+          {
+            quote: 'Selbstentfaltung ist ein grundlegendes Bedürfnis',
+            pageOrContext: 'S. 81 · William Winter & die zwei Schüsseln Frühstück (Markierung)',
+            note: 'Lass andere eine Idee weiterentwickeln und als ihre eigene erleben.',
+          },
+        ],
+        quizIds: ['wfg-q-anderson-vermylen', 'wfg-q-hotel-ford', 'wfg-q-ch3-connect'],
+      },
+    },
   ],
   systems: [
     {
@@ -301,8 +383,8 @@ const wieManFreundeGewinntBook: BookDefinition = {
       id: 'sys-deescalation-perspective',
       badge: 'SYSTEM 02',
       title: 'Schubladen-Filter, Selbstfokus & Perspektivwechsel',
-      tagline: 'Wie man Konflikte deeskaliert, bevor Schaden entsteht',
-      chapterNumbers: [1],
+      tagline: 'Konflikte deeskalieren & die Welt durch die Augen des anderen sehen',
+      chapterNumbers: [1, 3],
       chapterContributions: [
         {
           chapterNumber: 1,
@@ -310,14 +392,20 @@ const wieManFreundeGewinntBook: BookDefinition = {
           contribution:
             'Lincolns unabgeschickter Gettysburg-Brief, Selbstfokus, Franklins Regel, Bob Hoovers Vertrauens-Reset & Verstehen statt Verurteilen.',
         },
+        {
+          chapterNumber: 3,
+          chapterTitle: 'Der Köder muss dem Fisch schmecken — Regel 3',
+          contribution:
+            'Henry Fords Erfolgsgeheimnis (eigene + fremde Warte zugleich sehen), Owen D. Young & Carnegies Ballsaal-Verhandlung.',
+        },
       ],
       oneLiner:
-        'Charakter und Selbstdisziplin zeigen sich im Innehalten: Zorn nicht abschicken, erst vor der eigenen Tür kehren, nach den Motiven des anderen fragen und Würde schenken.',
+        'Charakter und Einfluss entstehen durch echten Perspektivwechsel: erst Zorn zurückhalten (Kap. 1) und dann jede Situation konsequent durch die Augen des anderen betrachten (Kap. 3).',
       bullets: [
-        'Lincolns Schubladen-Filter & Mark Twains Briefe: Dampf ablassen, aber scharfe Nachrichten niemals abschicken.',
-        'Selbstfokus (S. 41–42): Bei sich selbst anzufangen ist sinnvoller und ungefährlicher, als andere ändern zu wollen.',
-        'Benjamin Franklins Diplomatie-Regel: Über niemanden schlecht sprechen und all das Gute über alle berichten.',
-        'Carlyle & Bob Hoover: Wahre Größe zeigt sich darin, wie man Menschen nach Fehlern oder in schwächerer Position behandelt.',
+        'Lincolns Schubladen-Filter & Mark Twains Briefe (Kap. 1): Dampf ablassen, aber scharfe Nachrichten niemals abschicken.',
+        'Selbstfokus & Benjamin Franklin (Kap. 1): Vor der eigenen Tür kehren und über niemanden schlecht sprechen.',
+        'Henry Fords Erfolgsgeheimnis (Kap. 3, S. 69): Die Dinge sowohl aus der Warte des anderen als auch aus der eigenen betrachten.',
+        'Owen D. Young (Kap. 3, S. 78): Wer sich selbstlos in andere hineinversetzen kann, ist praktisch konkurrenzlos.',
       ],
       deepDive: {
         visualization: LincolnDrawerFilterLab,
@@ -325,11 +413,11 @@ const wieManFreundeGewinntBook: BookDefinition = {
         visualizationHint:
           'Schiebe den Regler von der Impuls-Reaktion über die Schubladen-Pause bis zum Carnegie-Move.',
         practicalApplication: {
-          title: 'Das 3-Schritt-Deeskalations-Protokoll',
+          title: 'Das 3-Schritt-Perspektiv-Protokoll (Kap. 1 + 3)',
           steps: [
-            'Schubladen-Pause: Bei Ärger Nachricht/Reaktion 24 Stunden zurückhalten (Lincoln-Meade-Prinzip).',
-            'Perspektivwechsel: Frage dich ehrlich „Wie würde ich handeln, wenn ich genau in der Haut und Situation dieser Person steckte?“',
-            'Vertrauens-Reset (Bob Hoover): Wenn jemand seinen Fehler längst bereut, schenke ihm statt Demütigung die Chance, es morgen besser zu machen.',
+            'Schubladen-Pause (Kap. 1): Bei Ärger Nachricht/Reaktion 24 Stunden zurückhalten (Lincoln-Meade-Prinzip).',
+            'Henry-Ford-Doppelblick (Kap. 3): Notiere vor jedem wichtigen Gespräch zuerst die Ziele, Ängste und Vor-/Nachteile deines Gegenübers.',
+            'Vertrauens-Reset (Bob Hoover): Schenke nach Fehlern Würde und Vertrauen statt Demütigung.',
           ],
         },
         highlights: [
@@ -347,24 +435,20 @@ const wieManFreundeGewinntBook: BookDefinition = {
             pageOrContext: 'Kap. 1 · S. 43 · Carlyle (Markierung)',
           },
           {
-            quote: 'Richtet nicht, damit ihr nicht gerichtet werdet.',
-            pageOrContext: 'Kap. 1 · S. 39 · Lincolns Lieblingszitat (Markierung)',
-          },
-          {
             quote:
-              'Gott selbst, werter Herr, wartete mit dem Urteil über den Menschen bis zum letzten Tag. Warum sollten wir es anders machen?',
-            pageOrContext: 'Kap. 1 · S. 49 · Dr. Johnson (Markierung)',
+              'Wenn es ein Erfolgsgeheimnis gibt, dann liegt es in der Fähigkeit, die Perspektive der anderen Person einzunehmen und die Dinge sowohl aus ihrer Warte als auch aus der eigenen zu betrachten.',
+            pageOrContext: 'Kap. 3 · S. 69 · Henry Ford (Markierung)',
           },
         ],
-        quizIds: ['wfg-q-hoover', 'wfg-q-verstehen-franklin'],
+        quizIds: ['wfg-q-hoover', 'wfg-q-verstehen-franklin', 'wfg-q-hotel-ford'],
       },
     },
     {
       id: 'sys-appreciation-engine',
       badge: 'SYSTEM 03',
-      title: 'Der Motivations-Motor: Geltungsdrang & Aufrichtige Wertschätzung',
-      tagline: 'Wie man Menschen dazu bringt, etwas wirklich zu wollen (Regel 2)',
-      chapterNumbers: [2],
+      title: 'Der Motivations-Motor: Geltungsdrang, Wertschätzung & Selbstentfaltung',
+      tagline: 'Wie man Menschen durch Anerkennung & Eigenverantwortung innerlich begeistert',
+      chapterNumbers: [2, 3],
       chapterContributions: [
         {
           chapterNumber: 2,
@@ -372,14 +456,20 @@ const wieManFreundeGewinntBook: BookDefinition = {
           contribution:
             '8 Grundwünsche (Dewey/Freud), Geltungsdrang als Doppel-Kraft, Ziegfelds Selbstvertrauens-Schleife, 6-Rosen-Karte, Wertschätzung vs. Schmeichelei & Emerson.',
         },
+        {
+          chapterNumber: 3,
+          chapterTitle: 'Der Köder muss dem Fisch schmecken — Regel 3',
+          contribution:
+            'William Winters Prinzip „Selbstentfaltung ist ein grundlegendes Bedürfnis“ — Eigenverantwortung & eigene Ideen wecken intrinsische Begeisterung (2 Schüsseln Frühstück).',
+        },
       ],
       oneLiner:
-        'Das Gefühl, wichtig und geschätzt zu sein, ist das tiefste ungestillte Bedürfnis des Menschen — wer es ehrlich (ohne Schmeichelei) nährt, entfacht Selbstvertrauen und echte Kooperation.',
+        'Menschen dürsten nach Bedeutung (Kap. 2) und Selbstentfaltung (Kap. 3): Wer sie ehrlich wertschätzt und ihnen Eigenverantwortung gibt, verwandelt Widerstand in freiwillige Begeisterung.',
       bullets: [
-        'Einziger Weg (S. 50): Jemanden dazu bringen, es selbst zu wollen — statt Zwang oder Drohung.',
-        '8 Grundwünsche (S. 50–51): Fast alle werden im Alltag erfüllt, nur Nr. 8 („Das Gefühl, wichtig zu sein“) hungert chronisch.',
-        'Wechselwirkung (Ziegfeld, S. 59): Aufrichtige Anerkennung nährt das Selbstvertrauen und hebt Menschen über sich hinaus.',
-        'Klare Grenze (S. 60–63): Wertschätzung (herzlich, uneigennützig, Emerson-Haltung) vs. Schmeichelei (eigennütziges Falschgeld).',
+        '8 Grundwünsche (Kap. 2, S. 50–51): Fast alle werden im Alltag erfüllt, nur Nr. 8 („Das Gefühl, wichtig zu sein“) hungert chronisch.',
+        'Wechselwirkung (Ziegfeld, Kap. 2): Aufrichtige Anerkennung nährt das Selbstvertrauen und hebt Menschen über sich hinaus.',
+        'Klare Grenze (Kap. 2): Wertschätzung (herzlich, uneigennützig, Emerson-Haltung) vs. Schmeichelei (eigennütziges Falschgeld).',
+        'Selbstentfaltung (Kap. 3, S. 81): Lass andere selbst gestalten und spüren, es sei ihre eigene Idee — dann essen sie freiwillig „zwei Schüsseln“.',
       ],
       deepDive: {
         visualization: DesiresAndImportanceRadar,
@@ -394,17 +484,16 @@ const wieManFreundeGewinntBook: BookDefinition = {
           },
         ],
         practicalApplication: {
-          title: 'Die 3-Punkte-Wertschätzungs-Routine',
+          title: 'Anerkennung + Selbstentfaltung kombinieren (Kap. 2 + 3)',
           steps: [
-            'Beende kurz die 95 % Selbstbeschäftigung und beobachte bewusst die Stärken deines Gegenübers.',
-            'Frage mit Emerson: „Worin ist diese Person mir überlegen und was kann ich von ihr lernen?“',
-            'Sprich genau diese ehrliche Beobachtung aus — „hinterlasse jeden Tag kleine Funken Dankbarkeit“.',
+            'Schalte deine 95 % Selbstbeschäftigung ab und finde mit Emersons Brille 1 echte Stärke an deinem Gegenüber.',
+            'Lobe konkret und aufrichtig — niemals mit hohler Schmeichelei.',
+            'Übergib bei Projekten oder in der Familie bewusst Verantwortung & Gestaltungsspielraum, statt alles vorzukauen (Selbstentfaltung, S. 81).',
           ],
         },
         highlights: [
           {
-            quote:
-              'Der stärkste Antrieb des Menschen sei »das Bedürfnis, wichtig zu sein«.',
+            quote: 'Der stärkste Antrieb des Menschen sei »das Bedürfnis, wichtig zu sein«.',
             pageOrContext: 'Kap. 2 · S. 50 (John Dewey)',
           },
           {
@@ -416,8 +505,74 @@ const wieManFreundeGewinntBook: BookDefinition = {
               'Jeder Mensch, dem ich begegne, ist mir auf irgendeine Weise überlegen. Und ich kann von ihm lernen.',
             pageOrContext: 'Kap. 2 · S. 63 (Ralph Waldo Emerson)',
           },
+          {
+            quote: 'Selbstentfaltung ist ein grundlegendes Bedürfnis',
+            pageOrContext: 'Kap. 3 · S. 81 (William Winter)',
+          },
         ],
         quizIds: ['wfg-q-schwab-rockefeller', 'wfg-q-appreciation-vs-flattery', 'wfg-q-ch2-connect'],
+      },
+    },
+    {
+      id: 'sys-bait-winwin',
+      badge: 'SYSTEM 04',
+      title: 'Das Köder- & Win-Win-Prinzip: Wünsche wecken statt überreden',
+      tagline: 'Der Köder muss dem Fisch schmecken — nicht dem Angler (Regel 3)',
+      chapterNumbers: [3],
+      chapterContributions: [
+        {
+          chapterNumber: 3,
+          chapterTitle: 'Der Köder muss dem Fisch schmecken — Regel 3',
+          contribution:
+            'Erdbeeren vs. Würmer, Overstreet, Stopp-Frage (S. 67), Win-Win ohne Manipulation, Hotel-Ballsaal, Vermylen-Brief, Barbara Anderson (11/12) & Shell-Tankstelle.',
+        },
+      ],
+      oneLiner:
+        '90 % aller Menschen reden in 90 von 100 Fällen nur über eigene Wünsche — wer stattdessen die Wünsche des anderen antizipiert und echten Win-Win-Nutzen aufzeigt, öffnet fast jede Tür.',
+      bullets: [
+        'Leitbild (S. 64): Fische fressen Würmer, keine Erdbeeren mit Sahne — sprich über das, was dein Gegenüber will.',
+        'Stopp-Frage (S. 67): „Wie schaffe ich es, dass die Person es selbst will?“',
+        'Brief- & Gesprächs-Umkehr: Beginne immer mit dem Nutzen des Empfängers (Barbara Anderson: 11/12 Banken; Vermylen-Spedition).',
+        'Ethische Grenze (S. 78): Keine Manipulation — echte Überzeugungskunst schafft Win-Win, von dem beide Seiten profitieren.',
+      ],
+      deepDive: {
+        visualization: BaitRewriterLab,
+        visualizationTitle: '„Ich-Modus → Fisch-Köder“-Umschreiber (4 Buch-Fälle)',
+        visualizationHint:
+          'Vergleiche Ich-Fokus vs. Win-Win-Köder bei Hotel, Spedition, Bewerbung und Basketball.',
+        extraVisualizations: [
+          {
+            title: 'Der Wunsch-Wecker — Spielbarer Entscheidungsbaum',
+            hint: 'Teste selbst, was bei Überreden vs. Wunsch-Wecken (Shell & Familie) passiert.',
+            component: DesireAwakenerTree,
+          },
+        ],
+        practicalApplication: {
+          title: 'Jede Anfrage in 60 Sekunden auf „Fisch-Köder“ prüfen',
+          steps: [
+            'Lies deinen E-Mail-Entwurf oder Pitch durch und zähle „Ich/Wir“ vs. „Sie/Du/Ihr Nutzen“.',
+            'Streiche eigene interne Probleme am Anfang und ziehe den konkreten Vorteil des Empfängers in den ersten Absatz.',
+            'Prüfe die Win-Win-Frage: Was hat die andere Person wirklich davon — und wie kann ich ihr das plastisch zeigen (wie Whidden bei Shell)?',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Wecken Sie in Ihrem Gegenüber den dringenden Wunsch, das zu tun, was Sie von ihm wünschen. Wem das gelingt, der hat die ganze Welt auf seiner Seite.',
+            pageOrContext: 'Kap. 3 · S. 66 (Harry A. Overstreet)',
+          },
+          {
+            quote:
+              'Halten Sie vorher inne und fragen Sie sich: »Wie schaffe ich es, dass die Person es selbst will?«',
+            pageOrContext: 'Kap. 3 · S. 67',
+          },
+          {
+            quote:
+              'Die beste Art und Weise, jemanden dazu zu bringen, etwas für einen zu tun, besteht darin, aufzuzeigen, welche Vorteile für die betreffende Person darin liegen.',
+            pageOrContext: 'Kap. 3 · S. 79',
+          },
+        ],
+        quizIds: ['wfg-q-anderson-vermylen', 'wfg-q-hotel-ford', 'wfg-q-ch3-connect'],
       },
     },
   ],
@@ -643,6 +798,105 @@ const wieManFreundeGewinntBook: BookDefinition = {
           leftSub: 'S. 56–57',
           right: '„Ich liebe dich, wie du bist“',
           rightSub: 'Wertschätzung statt 6-Punkte-Kritikliste',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-anderson-vermylen',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-3-koeder',
+      systemId: 'sys-bait-winwin',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Warum erhielt Barbara Anderson bei 11 von 12 Banken Einladungen — und welcher Denkfehler ruinierte den ursprünglichen Speditionsbrief an Edward Vermylen?',
+      scenario:
+        'Du schreibst eine wichtige Bewerbung oder eine geschäftliche Bitte an einen vielbeschäftigten Ansprechpartner.',
+      hint: 'Denke an Erdbeeren mit Sahne vs. Wurm am Haken — und daran, was im ersten Absatz steht.',
+      answerSummary:
+        'Barbara Anderson schrieb kein Wort über ihre eigenen Wünsche, sondern zeigte direkt, wie ihre 10 Jahre Erfahrung dem Wachstum und Gewinn der Bank helfen. Der erste Speditionsbrief scheiterte, weil er mit den Problemen der Spedition begann und den Kundennutzen erst ganz am Ende nannte.',
+      keyPoints: [
+        'Köder-Regel (S. 64): Rede darüber, was dein Gegenüber will — nicht über deine eigenen Wünsche.',
+        'Barbara Anderson (S. 75–76): Fokus 100 % auf Wachstum & Gewinn der Bank → 11 von 12 Banken luden sie ein.',
+        'Vermylen-Umbau (S. 73–75): Dank & konkreter Kundennutzen (schnellere Entladung, pünktliche Fracht) gehören an den Anfang statt ans Ende.',
+        'Win-Win statt Manipulation (S. 78): Beide Seiten profitieren vom Ergebnis.',
+      ],
+      applicationTip:
+        'Prüfe vor dem Absenden jeder wichtigen E-Mail den allerersten Satz: Steht dort der Vorteil für dein Gegenüber — oder dein eigenes Problem?',
+      explanation:
+        '90 % der Menschen beginnen Nachrichten mit ihren eigenen Wünschen; wer den Nutzen des Empfängers voranstellt, sticht sofort heraus.',
+    },
+    {
+      id: 'wfg-q-hotel-ford',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-3-koeder',
+      systemId: 'sys-deescalation-perspective',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie wendete Dale Carnegie bei der 300-%-Mieterhöhung für den Hotel-Ballsaal Henry Fords Erfolgsgeheimnis an?',
+      scenario:
+        'Ein Geschäftspartner oder Vermieter stellt plötzlich eine extrem unfaire Forderung — du willst wütend protestieren.',
+      answerSummary:
+        'Statt sich zu empören, versetzte sich Carnegie komplett in die Position des Hotelmanagers (Henry Ford: beide Warten sehen) und schrieb gemeinsam mit ihm die Vor- und Nachteile für das Hotel auf — Ergebnis: +50 % statt +300 %, ohne ein Wort über eigene Wünsche.',
+      keyPoints: [
+        'Henry Fords Erfolgsgeheimnis (S. 69): Die Dinge sowohl aus der Warte des anderen als auch aus der eigenen betrachten.',
+        'Kein Angriff auf den Stolz: „In Ihrer Position hätte ich vermutlich ähnlich gehandelt — Sie müssen Profit erwirtschaften.“',
+        'Konkrete Nachteile für das Hotel: gar kein Geld (Absage) + Verlust hochkarätiger Gäste (5.000 $ Werbewert).',
+        'Die Stopp-Frage (S. 67): „Wie schaffe ich es, dass die Person es selbst will?“',
+      ],
+      applicationTip:
+        'Zeichne bei harten Verhandlungen auf einem Blatt Papier die Pro/Contra-Liste ausschließlich aus Sicht deines Gegenübers auf.',
+      explanation:
+        'Ein wütender Streit verletzt den Stolz; ruhiges Aufzeigen der eigenen Interessen des Verhandlungspartners öffnet echte Kompromisse.',
+    },
+    {
+      id: 'wfg-q-ch3-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-ch-3-koeder',
+      systemId: 'sys-bait-winwin',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe die vier Praxis-Geschichten aus Kapitel 3 mit dem jeweiligen „Wunsch-Wecker“-Hebel (Regel 3):',
+      explanation:
+        'Ob Kälbchen, Kindergarten, Shell-Tankstelle oder Frühstück: Wer in anderen einen eigenen lebhaften Wunsch weckt, braucht weder Zwang noch Überredung.',
+      leftColumnTitle: 'Geschichte aus Kapitel 3',
+      rightColumnTitle: 'Wunsch-Wecker-Hebel',
+      pairs: [
+        {
+          id: 'calf',
+          left: 'Emersons Kälbchen (S. 65)',
+          leftSub: 'Hausmädchen statt Ziehen',
+          right: 'Finger zum Saugen geben',
+          rightSub: 'Das bieten, was der andere will',
+        },
+        {
+          id: 'tim',
+          left: 'Stan Novak & Sohn Tim (S. 67)',
+          leftSub: 'Angst vor Kindergarten',
+          right: 'Begeisterung für Fingerstempeln',
+          rightSub: 'Vorfreude statt Diskussion',
+        },
+        {
+          id: 'shell',
+          left: 'Michael Whidden / Shell (S. 79)',
+          leftSub: 'Störrischer Pächter',
+          right: 'Ausflug zur Top-Tankstelle',
+          rightSub: 'Eigenen Ehrgeiz durch Anschauung wecken',
+        },
+        {
+          id: 'breakfast',
+          left: '3-jährige Tochter (S. 81)',
+          leftSub: 'Verweigert Frühstück',
+          right: 'Selbst zubereiten lassen',
+          rightSub: 'Selbstentfaltung → isst zwei Schüsseln',
         },
       ],
     },
