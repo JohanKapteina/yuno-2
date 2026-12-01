@@ -1,5 +1,5 @@
 import { CheckCircle2, Link2, RotateCcw, XCircle } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import type { QuizResult, VisualConnectQuizCard } from '../../types/yuno'
 
 interface Props {
@@ -9,20 +9,45 @@ interface Props {
 
 const PAIR_COLORS = ['#0071E3', '#0F766E', '#D97706', '#7C3AED', '#BE185D']
 
+function fisherYatesShuffle<T>(items: T[]): T[] {
+  const arr = [...items]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const tmp = arr[i]
+    arr[i] = arr[j]
+    arr[j] = tmp
+  }
+  return arr
+}
+
+/**
+ * Randomly shuffles both left and right columns independently on every session,
+ * guaranteeing that rightItems never ends up aligned 1:1 with leftItems.
+ */
+function buildRandomizedColumns(pairs: VisualConnectQuizCard['pairs']) {
+  const leftItems = fisherYatesShuffle(pairs)
+  if (pairs.length <= 1) {
+    return { leftItems, rightItems: [...leftItems] }
+  }
+
+  let rightItems = fisherYatesShuffle(pairs)
+  // Retry up to 12 times so no row sits straight across from its own match (true derangement)
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const hasDirectMatch = rightItems.some((item, idx) => item.id === leftItems[idx].id)
+    if (!hasDirectMatch) break
+    rightItems = fisherYatesShuffle(pairs)
+  }
+
+  // Fallback swap if still identical at any index
+  if (rightItems.every((item, idx) => item.id === leftItems[idx].id)) {
+    rightItems = [...rightItems.slice(1), rightItems[0]]
+  }
+
+  return { leftItems, rightItems }
+}
+
 export function VisualConnectQuiz({ card, onComplete }: Props) {
-  const rightItems = useMemo(() => {
-    const arr = [...card.pairs]
-    if (arr.length >= 2) {
-      const shifted = [...arr.slice(1), arr[0]]
-      if (shifted.length >= 4) {
-        const tmp = shifted[1]
-        shifted[1] = shifted[3]
-        shifted[3] = tmp
-      }
-      return shifted
-    }
-    return arr
-  }, [card.pairs])
+  const [{ leftItems, rightItems }] = useState(() => buildRandomizedColumns(card.pairs))
 
   const [activeLeftId, setActiveLeftId] = useState<string | null>(null)
   const [connections, setConnections] = useState<Record<string, string>>({})
@@ -46,25 +71,25 @@ export function VisualConnectQuiz({ card, onComplete }: Props) {
     setActiveLeftId(null)
   }
 
-  const allLinked = Object.keys(connections).length === card.pairs.length
+  const allLinked = Object.keys(connections).length === leftItems.length
 
   const handleConfirm = () => {
     if (!allLinked || submitted) return
-    const correctCount = card.pairs.filter((p) => connections[p.id] === p.id).length
-    const allCorrect = correctCount === card.pairs.length
+    const correctCount = leftItems.filter((p) => connections[p.id] === p.id).length
+    const allCorrect = correctCount === leftItems.length
     setSubmitted(true)
     onComplete({
       correct: allCorrect,
-      score: correctCount / card.pairs.length,
-      summary: `${correctCount} von ${card.pairs.length} Paaren korrekt verbunden`,
+      score: correctCount / leftItems.length,
+      summary: `${correctCount} von ${leftItems.length} Paaren korrekt verbunden`,
     })
   }
 
-  const allCorrect = submitted && card.pairs.every((p) => connections[p.id] === p.id)
+  const allCorrect = submitted && leftItems.every((p) => connections[p.id] === p.id)
 
   const getColorForLeft = (leftId: string) => {
-    const idx = card.pairs.findIndex((p) => p.id === leftId)
-    return PAIR_COLORS[idx % PAIR_COLORS.length]
+    const idx = leftItems.findIndex((p) => p.id === leftId)
+    return PAIR_COLORS[Math.max(0, idx) % PAIR_COLORS.length]
   }
 
   const getLinkedLeftForRight = (rightId: string): string | undefined => {
@@ -98,7 +123,7 @@ export function VisualConnectQuiz({ card, onComplete }: Props) {
           <p className="text-[11px] font-bold tracking-wider text-[#86868B] uppercase">
             {card.leftColumnTitle}
           </p>
-          {card.pairs.map((pair, idx) => {
+          {leftItems.map((pair, idx) => {
             const isSelected = activeLeftId === pair.id
             const linkedRight = connections[pair.id]
             const color = getColorForLeft(pair.id)
@@ -144,11 +169,11 @@ export function VisualConnectQuiz({ card, onComplete }: Props) {
 
         <div className="hidden h-full md:block">
           <svg
-            viewBox={`0 0 72 ${card.pairs.length * 76}`}
+            viewBox={`0 0 72 ${leftItems.length * 76}`}
             className="h-full w-full overflow-visible"
             aria-hidden="true"
           >
-            {card.pairs.map((leftPair, leftIdx) => {
+            {leftItems.map((leftPair, leftIdx) => {
               const targetRightId = connections[leftPair.id]
               if (!targetRightId) return null
               const rightIdx = rightItems.findIndex((r) => r.id === targetRightId)
@@ -180,7 +205,7 @@ export function VisualConnectQuiz({ card, onComplete }: Props) {
           </p>
           {rightItems.map((pair) => {
             const linkedLeftId = getLinkedLeftForRight(pair.id)
-            const linkedIdx = linkedLeftId ? card.pairs.findIndex((p) => p.id === linkedLeftId) : -1
+            const linkedIdx = linkedLeftId ? leftItems.findIndex((p) => p.id === linkedLeftId) : -1
             const color = linkedLeftId ? getColorForLeft(linkedLeftId) : undefined
             const isPairCorrect = submitted && linkedLeftId === pair.id
             const isPairWrong = submitted && linkedLeftId !== pair.id
@@ -231,7 +256,7 @@ export function VisualConnectQuiz({ card, onComplete }: Props) {
             onClick={handleConfirm}
             className="rounded-full bg-[#0071E3] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#0077ED] disabled:opacity-40"
           >
-            Verbindungen prüfen ({Object.keys(connections).length}/{card.pairs.length})
+            Verbindungen prüfen ({Object.keys(connections).length}/{leftItems.length})
           </button>
         </div>
       ) : (

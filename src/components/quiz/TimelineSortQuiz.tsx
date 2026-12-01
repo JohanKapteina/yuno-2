@@ -9,20 +9,28 @@ interface Props {
   onComplete: (result: QuizResult) => void
 }
 
-function deterministicShuffle<T>(items: T[]): T[] {
-  if (items.length <= 1) return items
-  const copy = [...items]
-  const rotated = [...copy.slice(1), copy[0]]
-  if (rotated.length >= 4) {
-    const tmp = rotated[0]
-    rotated[0] = rotated[2]
-    rotated[2] = tmp
+function randomNonSolvedShuffle<T extends { order: number }>(items: T[]): T[] {
+  if (items.length <= 1) return [...items]
+  const shuffleOnce = () => {
+    const arr = [...items]
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const tmp = arr[i]
+      arr[i] = arr[j]
+      arr[j] = tmp
+    }
+    return arr
   }
-  return rotated
+  let candidate = shuffleOnce()
+  for (let attempt = 0; attempt < 10; attempt++) {
+    if (!candidate.every((item, idx) => item.order === idx)) return candidate
+    candidate = shuffleOnce()
+  }
+  return [...candidate.slice(1), candidate[0]]
 }
 
 export function TimelineSortQuiz({ card, onComplete }: Props) {
-  const [ordered, setOrdered] = useState(() => deterministicShuffle(card.items))
+  const [ordered, setOrdered] = useState(() => randomNonSolvedShuffle(card.items))
   const [draggedIdx, setDraggedIdx] = useState<number | null>(null)
   const [overIdx, setOverIdx] = useState<number | null>(null)
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null)
