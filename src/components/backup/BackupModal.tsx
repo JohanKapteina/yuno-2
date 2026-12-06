@@ -270,32 +270,18 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#1D1D1F]">
-              <span>2 Streak-Freezes auffüllen am</span>
-              <span className="text-[#0284C7]">
-                jeden {WEEKDAY_FULL_DE[streakSettings.freezeRefillDay]}
+          <div className="space-y-1.5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3">
+            <div className="flex items-center justify-between text-xs font-extrabold text-[#14532D]">
+              <span>Versiegelte Streak-Regeln (unveränderlich)</span>
+              <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] text-[#15803D] ring-1 ring-[#86EFAC]">
+                GESCHÜTZT ✓
               </span>
             </div>
-            <div className="grid grid-cols-7 gap-1">
-              {ALL_WEEKDAYS.map((day) => {
-                const active = streakSettings.freezeRefillDay === day
-                return (
-                  <button
-                    key={`refill-${day}`}
-                    type="button"
-                    onClick={() => updateStreakSettings({ freezeRefillDay: day })}
-                    className={`rounded-xl py-1.5 text-xs font-extrabold transition ${
-                      active
-                        ? 'bg-[#0284C7] text-white'
-                        : 'bg-white text-[#515154] ring-1 ring-black/[0.06] hover:bg-[#EFEFF4]'
-                    }`}
-                  >
-                    {WEEKDAY_SHORT_DE[day]}
-                  </button>
-                )
-              })}
-            </div>
+            <p className="text-[11px] leading-relaxed font-medium text-[#166534]">
+              • <strong>2 Streak-Freezes</strong> werden jeden <strong>Samstag</strong> aufgefüllt.
+              <br />• Nach 2 verbrauchten Freezes erfolgt ein <strong>sofortiger Streak-Reset</strong>.
+              <br />• Ein Tag zählt <strong>nur nach echtem Abschluss</strong> (Lektion, Wiederholung, Buch-Baustein oder neues Buch).
+            </p>
           </div>
         </div>
 

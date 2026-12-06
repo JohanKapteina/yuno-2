@@ -332,12 +332,28 @@ export interface BookProgress {
 
 export type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
+export type DailyActivityKind =
+  | 'lesson-completed'
+  | 'review-completed'
+  | 'book-node-completed'
+  | 'book-status-completed'
+  | 'book-added'
+
+export interface DailyActivityEntry {
+  id: string
+  timestamp: string
+  kind: DailyActivityKind
+  title: string
+  detail?: string
+  xp: number
+}
+
 export interface StreakSettings {
   /** 0 = Sonntag (default), 1 = Montag, ..., 6 = Samstag */
   weekStartDay: WeekdayIndex
-  /** 6 = Samstag (default) — day when 2 weekly streak freezes refill */
+  /** 6 = Samstag (sealed immutable rule) — day when 2 weekly streak freezes refill */
   freezeRefillDay: WeekdayIndex
-  /** Default: 2 freezes per week */
+  /** Sealed immutable rule: 2 freezes per week */
   weeklyFreezesMax: number
   /** Target cards per focused Daily Dose (default: 5) */
   dailyDoseTarget?: number
@@ -351,6 +367,12 @@ export interface YunoPersistedState {
   lastActivityDate: string | null
   activeDates?: string[]
   frozenDates?: string[]
+  /** Calendar date keys where streak reset to 0 after exhausting both freezes */
+  streakResetDates?: string[]
+  /** Per-day chronological log of every completed activity (key = YYYY-MM-DD) */
+  activityLog?: Record<string, DailyActivityEntry[]>
+  /** Book IDs already known on this account (so newly added books credit once) */
+  knownBookIds?: string[]
   streakFreezesRemaining?: number
   lastFreezeRefillDate?: string | null
   streakSettings?: StreakSettings

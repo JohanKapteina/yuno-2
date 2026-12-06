@@ -52,6 +52,7 @@ export function ReviewFolderView({
     updateStreakSettings,
     enrollBookQuizzes,
     recordReviewAttempt,
+    completeReviewSession,
   } = useYunoStore()
 
   const [scope, setScope] = useState<'all' | 'lessons' | 'books' | 'book'>(preset?.scope ?? 'all')
@@ -156,11 +157,13 @@ export function ReviewFolderView({
   const handleRate = (quality: ReviewQuality) => {
     if (!activeCardId || !sessionQueue) return
     recordReviewAttempt(activeCardId, quality)
-    setReviewedInSession((c) => c + 1)
+    const finishedCount = reviewedInSession + 1
+    setReviewedInSession(finishedCount)
     setLastResult(null)
     if (currentIdx < sessionQueue.length - 1) {
       setCurrentIdx((i) => i + 1)
     } else {
+      completeReviewSession(sessionLabel ?? 'Wiederholungs-Sitzung', finishedCount)
       setSessionQueue(null)
       setSessionLabel(null)
     }

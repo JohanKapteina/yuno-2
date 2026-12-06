@@ -8,6 +8,7 @@ import { LessonPlayerView } from './components/lesson/LessonPlayerView'
 import { BookDetailView } from './components/library/BookDetailView'
 import { BookshelfView } from './components/library/BookshelfView'
 import { ReviewFolderView } from './components/review/ReviewFolderView'
+import { StreakCalendarModal } from './components/ui/StreakCalendarModal'
 import { StreakCelebration } from './components/ui/StreakCelebration'
 import { getLessonById } from './lessons/registry'
 import { YunoStoreProvider } from './store/useYunoStore'
@@ -86,6 +87,7 @@ function YunoShell() {
       </footer>
 
       <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />
+      <StreakCalendarModal />
       <StreakCelebration />
     </div>
   )

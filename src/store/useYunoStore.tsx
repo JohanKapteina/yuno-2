@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { BOOKS } from '../books/registry'
+import { BOOKS, getBookById } from '../books/registry'
 import { LESSONS } from '../lessons/registry'
 import {
   mergeYunoStates,
@@ -15,15 +15,18 @@ import { calculateNextReview, createInitialReviewCard, isCardDue } from '../lib/
 import type { ReviewQuality } from '../lib/sm2'
 import {
   DEFAULT_STREAK_SETTINGS,
-  applyUnifiedActivity,
+  applyVerifiedCompletion,
   getLocalDateKey,
   getMostRecentWeekdayKey,
   reconcileStreakWithFreezes,
 } from '../lib/streak'
+import { SEALED_STREAK_RULES } from '../lib/streakIntegrity'
 import type {
   BookDefinition,
   BookProgress,
   BookReadingStatus,
+  DailyActivityEntry,
+  DailyActivityKind,
   LessonDefinition,
   ReviewCardState,
   StreakSettings,
@@ -72,17 +75,37 @@ function createInitialCatalogCards(
   return nextCards
 }
 
+function appendActivityLog(
+  existingLog: Record<string, DailyActivityEntry[]> | undefined,
+  dateKey: string,
+  entry: Omit<DailyActivityEntry, 'id' | 'timestamp'>,
+): Record<string, DailyActivityEntry[]> {
+  const nextLog: Record<string, DailyActivityEntry[]> = { ...(existingLog ?? {}) }
+  const dayEntries = [...(nextLog[dateKey] ?? [])]
+  const nowIso = new Date().toISOString()
+  dayEntries.push({
+    id: `${dateKey}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    timestamp: nowIso,
+    ...entry,
+  })
+  nextLog[dateKey] = dayEntries
+  return nextLog
+}
+
 function buildDefaultState(): YunoPersistedState {
   return {
-    version: 3,
+    version: 4,
     updatedAt: new Date(0).toISOString(),
     xp: 0,
     streakDays: 0,
     lastActivityDate: null,
     activeDates: [],
     frozenDates: [],
-    streakFreezesRemaining: DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
-    lastFreezeRefillDate: getMostRecentWeekdayKey(DEFAULT_STREAK_SETTINGS.freezeRefillDay),
+    streakResetDates: [],
+    activityLog: {},
+    knownBookIds: BOOKS.map((b) => b.id),
+    streakFreezesRemaining: SEALED_STREAK_RULES.weeklyFreezesMax,
+    lastFreezeRefillDate: getMostRecentWeekdayKey(SEALED_STREAK_RULES.freezeRefillWeekday),
     streakSettings: { ...DEFAULT_STREAK_SETTINGS },
     lessonProgress: {},
     bookProgress: {},
@@ -92,6 +115,26 @@ function buildDefaultState(): YunoPersistedState {
 
 function isWeekday(v: unknown): v is WeekdayIndex {
   return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6
+}
+
+function sanitizeActivityLog(raw: unknown): Record<string, DailyActivityEntry[]> {
+  if (!raw || typeof raw !== 'object') return {}
+  const result: Record<string, DailyActivityEntry[]> = {}
+  for (const [dateKey, list] of Object.entries(raw as Record<string, unknown>)) {
+    if (!Array.isArray(list)) continue
+    const valid = list.filter(
+      (item): item is DailyActivityEntry =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as DailyActivityEntry).id === 'string' &&
+        typeof (item as DailyActivityEntry).title === 'string' &&
+        typeof (item as DailyActivityEntry).kind === 'string',
+    )
+    if (valid.length > 0) {
+      result[dateKey] = valid
+    }
+  }
+  return result
 }
 
 function sanitizePersistedState(raw: unknown): YunoPersistedState {
@@ -126,19 +169,17 @@ function sanitizePersistedState(raw: unknown): YunoPersistedState {
     ? parsed.frozenDates.filter((d): d is string => typeof d === 'string')
     : []
 
+  const streakResetDates = Array.isArray(parsed.streakResetDates)
+    ? parsed.streakResetDates.filter((d): d is string => typeof d === 'string')
+    : []
+
+  // Sealed rules unconditionally lock freezeRefillDay = Samstag (6) and weeklyFreezesMax = 2
   const streakSettings: StreakSettings = {
     weekStartDay: isWeekday(parsed.streakSettings?.weekStartDay)
       ? parsed.streakSettings.weekStartDay
       : DEFAULT_STREAK_SETTINGS.weekStartDay,
-    freezeRefillDay: isWeekday(parsed.streakSettings?.freezeRefillDay)
-      ? parsed.streakSettings.freezeRefillDay
-      : DEFAULT_STREAK_SETTINGS.freezeRefillDay,
-    weeklyFreezesMax:
-      typeof parsed.streakSettings?.weeklyFreezesMax === 'number' &&
-      parsed.streakSettings.weeklyFreezesMax >= 0 &&
-      parsed.streakSettings.weeklyFreezesMax <= 7
-        ? parsed.streakSettings.weeklyFreezesMax
-        : DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
+    freezeRefillDay: SEALED_STREAK_RULES.freezeRefillWeekday,
+    weeklyFreezesMax: SEALED_STREAK_RULES.weeklyFreezesMax,
     dailyDoseTarget:
       typeof parsed.streakSettings?.dailyDoseTarget === 'number' &&
       parsed.streakSettings.dailyDoseTarget >= 3 &&
@@ -152,10 +193,11 @@ function sanitizePersistedState(raw: unknown): YunoPersistedState {
     lastActivityDate: typeof parsed.lastActivityDate === 'string' ? parsed.lastActivityDate : null,
     activeDates,
     frozenDates,
+    streakResetDates,
     streakFreezesRemaining:
       typeof parsed.streakFreezesRemaining === 'number'
         ? parsed.streakFreezesRemaining
-        : streakSettings.weeklyFreezesMax,
+        : SEALED_STREAK_RULES.weeklyFreezesMax,
     lastFreezeRefillDate:
       typeof parsed.lastFreezeRefillDate === 'string' ? parsed.lastFreezeRefillDate : null,
     streakSettings,
@@ -177,14 +219,21 @@ function sanitizePersistedState(raw: unknown): YunoPersistedState {
     }
   }
 
+  const knownBookIds = Array.isArray(parsed.knownBookIds)
+    ? parsed.knownBookIds.filter((id): id is string => typeof id === 'string')
+    : BOOKS.map((b) => b.id)
+
   return {
-    version: 3,
+    version: 4,
     updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date(0).toISOString(),
     xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
     streakDays: reconciled.streakDays,
     lastActivityDate: reconciled.lastActivityDate,
     activeDates: reconciled.activeDates,
     frozenDates: reconciled.frozenDates,
+    streakResetDates: reconciled.streakResetDates,
+    activityLog: sanitizeActivityLog(parsed.activityLog),
+    knownBookIds,
     streakFreezesRemaining: reconciled.streakFreezesRemaining,
     lastFreezeRefillDate: reconciled.lastFreezeRefillDate,
     streakSettings: reconciled.streakSettings,
@@ -207,7 +256,9 @@ function loadLocalStorageState(): YunoPersistedState {
 
 export interface StreakCelebrationEvent {
   nonce: number
+  previousStreakDays: number
   streakDays: number
+  isNewDay: boolean
   earnedXp: number
   reason: string
 }
@@ -219,6 +270,7 @@ interface YunoStoreContextValue {
   dailyDose: DailyDosePlan
   streakSettings: StreakSettings
   freezesRemaining: number
+  isTodayCompleted: boolean
   isDesktopApp: boolean
   desktopDataPath: string | null
   cloudStatus: CloudSyncStatus
@@ -228,6 +280,9 @@ interface YunoStoreContextValue {
   celebration: StreakCelebrationEvent | null
   dismissCelebration: () => void
   triggerStreakPreview: () => void
+  streakCalendarOpen: boolean
+  openStreakCalendar: () => void
+  closeStreakCalendar: () => void
   updateStreakSettings: (patch: Partial<StreakSettings>) => void
   updateScreenProgress: (lessonId: string, screenIndex: number) => void
   completeLessonWithQuizzes: (
@@ -238,6 +293,7 @@ interface YunoStoreContextValue {
   setBookReadingStatus: (bookId: string, status: BookReadingStatus) => void
   enrollBookQuizzes: (book: BookDefinition) => number
   recordReviewAttempt: (cardId: string, quality: ReviewQuality) => void
+  completeReviewSession: (sessionLabel: string, reviewedCount: number) => void
   exportBackupJson: () => string
   importBackupJson: (jsonText: string) => { ok: boolean; error?: string }
   resetAllProgress: () => void
@@ -248,6 +304,7 @@ const YunoStoreContext = createContext<YunoStoreContextValue | null>(null)
 export function YunoStoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<YunoPersistedState>(loadLocalStorageState)
   const [celebration, setCelebration] = useState<StreakCelebrationEvent | null>(null)
+  const [streakCalendarOpen, setStreakCalendarOpen] = useState(false)
   const [desktopDataPath, setDesktopDataPath] = useState<string | null>(null)
   const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>('syncing')
   const [cloudLastSyncedAt, setCloudLastSyncedAt] = useState<string | null>(null)
@@ -291,6 +348,81 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       cancelled = true
     }
   }, [])
+
+  // Detect newly added books in the catalog -> credit verified 'book-added' completion once
+  useEffect(() => {
+    const known = new Set(state.knownBookIds ?? [])
+    const newlyAddedBooks = BOOKS.filter((b) => !known.has(b.id))
+    if (newlyAddedBooks.length === 0) return
+
+    const todayKey = getLocalDateKey()
+    let celebratedInfo: { prev: number; next: number; isNewDay: boolean; titles: string } | null = null
+
+    setState((prev) => {
+      const prevKnown = new Set(prev.knownBookIds ?? [])
+      const fresh = BOOKS.filter((b) => !prevKnown.has(b.id))
+      if (fresh.length === 0) return prev
+
+      const streakUpdate = applyVerifiedCompletion(
+        {
+          streakDays: prev.streakDays,
+          lastActivityDate: prev.lastActivityDate,
+          activeDates: prev.activeDates ?? [],
+          frozenDates: prev.frozenDates ?? [],
+          streakResetDates: prev.streakResetDates ?? [],
+          streakFreezesRemaining:
+            prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+          lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+          streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+        },
+        'book-added',
+      )
+
+      let nextLog = prev.activityLog
+      for (const b of fresh) {
+        nextLog = appendActivityLog(nextLog, todayKey, {
+          kind: 'book-added',
+          title: `Buch hinzugefügt: ${b.title}`,
+          detail: b.author,
+          xp: 40,
+        })
+      }
+
+      celebratedInfo = {
+        prev: streakUpdate.previousStreakDays,
+        next: streakUpdate.streakDays,
+        isNewDay: streakUpdate.increased,
+        titles: fresh.map((b) => `„${b.title}“`).join(', '),
+      }
+
+      return {
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        xp: prev.xp + fresh.length * 40,
+        streakDays: streakUpdate.streakDays,
+        lastActivityDate: streakUpdate.lastActivityDate,
+        activeDates: streakUpdate.activeDates,
+        frozenDates: streakUpdate.frozenDates,
+        streakResetDates: streakUpdate.streakResetDates,
+        activityLog: nextLog,
+        knownBookIds: Array.from(new Set([...(prev.knownBookIds ?? []), ...fresh.map((b) => b.id)])),
+        streakFreezesRemaining: streakUpdate.streakFreezesRemaining,
+        lastFreezeRefillDate: streakUpdate.lastFreezeRefillDate,
+      }
+    })
+
+    if (celebratedInfo && (celebratedInfo as { isNewDay: boolean }).isNewDay) {
+      const info = celebratedInfo as { prev: number; next: number; isNewDay: boolean; titles: string }
+      setCelebration({
+        nonce: Date.now(),
+        previousStreakDays: info.prev,
+        streakDays: info.next,
+        isNewDay: true,
+        earnedXp: newlyAddedBooks.length * 40,
+        reason: `Neues Buch hinzugefügt: ${info.titles}`,
+      })
+    }
+  }, [state.knownBookIds])
 
   // Automatic Pull -> Merge -> Push cycle against Vercel /api/sync
   const runCloudSync = useCallback(async () => {
@@ -404,69 +536,55 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
   const freezesRemaining =
     typeof state.streakFreezesRemaining === 'number'
       ? state.streakFreezesRemaining
-      : streakSettings.weeklyFreezesMax
+      : SEALED_STREAK_RULES.weeklyFreezesMax
+
+  const todayKey = getLocalDateKey()
+  const isTodayCompleted = (state.activeDates ?? []).includes(todayKey)
 
   const dismissCelebration = useCallback(() => setCelebration(null), [])
+  const openStreakCalendar = useCallback(() => setStreakCalendarOpen(true), [])
+  const closeStreakCalendar = useCallback(() => setStreakCalendarOpen(false), [])
 
   const triggerStreakPreview = useCallback(() => {
-    setCelebration({
-      nonce: Date.now(),
-      streakDays: Math.max(1, state.streakDays),
-      earnedXp: state.xp,
-      reason:
-        state.streakDays > 0
-          ? 'Deine gemeinsame Lernserie für Lektionen & Bibliothek — bleib dran!'
-          : 'Lerne eine Lektion oder ein Buch-Kapitel für deinen ersten Streak-Tag!',
-    })
-  }, [state.streakDays, state.xp])
+    setStreakCalendarOpen(true)
+  }, [])
 
   const updateStreakSettings = useCallback((patch: Partial<StreakSettings>) => {
     setState((prev) => {
+      // Sealed rules: freezeRefillDay (Samstag = 6) and weeklyFreezesMax (2) cannot be altered
       const nextSettings: StreakSettings = {
         ...(prev.streakSettings ?? DEFAULT_STREAK_SETTINGS),
-        ...patch,
+        weekStartDay: patch.weekStartDay ?? prev.streakSettings?.weekStartDay ?? DEFAULT_STREAK_SETTINGS.weekStartDay,
+        dailyDoseTarget:
+          patch.dailyDoseTarget ??
+          prev.streakSettings?.dailyDoseTarget ??
+          DEFAULT_STREAK_SETTINGS.dailyDoseTarget,
+        freezeRefillDay: SEALED_STREAK_RULES.freezeRefillWeekday,
+        weeklyFreezesMax: SEALED_STREAK_RULES.weeklyFreezesMax,
       }
-      const nextFreezes = Math.min(
-        nextSettings.weeklyFreezesMax,
-        prev.streakFreezesRemaining ?? nextSettings.weeklyFreezesMax,
-      )
       return {
         ...prev,
         updatedAt: new Date().toISOString(),
         streakSettings: nextSettings,
-        streakFreezesRemaining: nextFreezes,
       }
     })
   }, [])
 
+  /**
+   * SEALED RULE: Viewing/opening screens tracks reading position & small XP,
+   * NEVER credits a streak day. Only real completions credit a streak day!
+   */
   const updateScreenProgress = useCallback((lessonId: string, screenIndex: number) => {
     setState((prev) => {
       const existing = prev.lessonProgress[lessonId]
       const nextScreen = Math.max(existing?.currentScreenIndex ?? 0, screenIndex)
-      const streakNext = applyUnifiedActivity({
-        streakDays: prev.streakDays,
-        lastActivityDate: prev.lastActivityDate,
-        activeDates: prev.activeDates ?? [],
-        frozenDates: prev.frozenDates ?? [],
-        streakFreezesRemaining:
-          prev.streakFreezesRemaining ?? DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
-        lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
-        streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
-      })
-
       const progressed = !existing || existing.currentScreenIndex !== nextScreen
-      if (!progressed && !streakNext.increased) return prev
+      if (!progressed) return prev
 
       return {
         ...prev,
         updatedAt: new Date().toISOString(),
-        xp: progressed ? prev.xp + 5 : prev.xp,
-        streakDays: streakNext.streakDays,
-        lastActivityDate: streakNext.lastActivityDate,
-        activeDates: streakNext.activeDates,
-        frozenDates: streakNext.frozenDates,
-        streakFreezesRemaining: streakNext.streakFreezesRemaining,
-        lastFreezeRefillDate: streakNext.lastFreezeRefillDate,
+        xp: prev.xp + 5,
         lessonProgress: {
           ...prev.lessonProgress,
           [lessonId]: {
@@ -488,26 +606,34 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       const ratio = total > 0 ? correctCount / total : 1
       let earnedXp = Math.round(lesson.xpReward * (0.5 + 0.5 * ratio))
       let newlyAddedCards = 0
-      let celebratedStreak = 1
+      let prevStreak = 0
+      let nextStreak = 1
+      let didIncreaseDay = false
 
       setState((prev) => {
         const alreadyCompleted = Boolean(prev.lessonProgress[lesson.id]?.completed)
         if (alreadyCompleted) {
           earnedXp = Math.round(earnedXp * 0.35)
         }
-        const streakUpdate = applyUnifiedActivity({
-          streakDays: prev.streakDays,
-          lastActivityDate: prev.lastActivityDate,
-          activeDates: prev.activeDates ?? [],
-          frozenDates: prev.frozenDates ?? [],
-          streakFreezesRemaining:
-            prev.streakFreezesRemaining ?? DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
-          lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
-          streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
-        })
-        celebratedStreak = streakUpdate.streakDays
-        const updatedReviewCards = { ...prev.reviewCards }
+        const streakUpdate = applyVerifiedCompletion(
+          {
+            streakDays: prev.streakDays,
+            lastActivityDate: prev.lastActivityDate,
+            activeDates: prev.activeDates ?? [],
+            frozenDates: prev.frozenDates ?? [],
+            streakResetDates: prev.streakResetDates ?? [],
+            streakFreezesRemaining:
+              prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+            lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+            streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+          },
+          'lesson-completed',
+        )
+        prevStreak = streakUpdate.previousStreakDays
+        nextStreak = streakUpdate.streakDays
+        didIncreaseDay = streakUpdate.increased
 
+        const updatedReviewCards = { ...prev.reviewCards }
         for (const quiz of lesson.quizzes) {
           const wasCorrect = Boolean(results[quiz.id])
           const existingCard = updatedReviewCards[quiz.id]
@@ -523,6 +649,13 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         }
 
         const prevBest = prev.lessonProgress[lesson.id]?.bestQuizScore ?? 0
+        const dateKey = getLocalDateKey()
+        const nextLog = appendActivityLog(prev.activityLog, dateKey, {
+          kind: 'lesson-completed',
+          title: `Lektion abgeschlossen: ${lesson.title}`,
+          detail: `${correctCount}/${total} Quizze richtig (${Math.round(ratio * 100)} %)`,
+          xp: earnedXp,
+        })
 
         return {
           ...prev,
@@ -532,6 +665,8 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
           lastActivityDate: streakUpdate.lastActivityDate,
           activeDates: streakUpdate.activeDates,
           frozenDates: streakUpdate.frozenDates,
+          streakResetDates: streakUpdate.streakResetDates,
+          activityLog: nextLog,
           streakFreezesRemaining: streakUpdate.streakFreezesRemaining,
           lastFreezeRefillDate: streakUpdate.lastFreezeRefillDate,
           lessonProgress: {
@@ -550,9 +685,11 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
 
       setCelebration({
         nonce: Date.now(),
-        streakDays: celebratedStreak,
+        previousStreakDays: prevStreak,
+        streakDays: nextStreak,
+        isNewDay: didIncreaseDay,
         earnedXp,
-        reason: `Lektion „${lesson.title}“ abgeschlossen`,
+        reason: `Lektion „${lesson.title}“ vollständig abgeschlossen`,
       })
 
       return { earnedXp, newlyAddedCards }
@@ -562,7 +699,17 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
 
   const toggleBookNodeMastered = useCallback((bookId: string, nodeId: string) => {
     let didCelebrate = false
-    let celebratedStreak = 1
+    let prevStreak = 0
+    let nextStreak = 1
+    let nodeLabel = 'Buch-Baustein'
+
+    const book = getBookById(bookId)
+    if (book) {
+      const ch = book.chapters.find((c) => c.id === nodeId)
+      const sys = book.systems.find((s) => s.id === nodeId)
+      if (ch) nodeLabel = `${book.title} · ${ch.title}`
+      else if (sys) nodeLabel = `${book.title} · ${sys.title}`
+    }
 
     setState((prev) => {
       const current = prev.bookProgress?.[bookId] ?? {
@@ -575,22 +722,37 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         : [...current.masteredNodeIds, nodeId]
 
       const streakUpdate = !exists
-        ? applyUnifiedActivity({
-            streakDays: prev.streakDays,
-            lastActivityDate: prev.lastActivityDate,
-            activeDates: prev.activeDates ?? [],
-            frozenDates: prev.frozenDates ?? [],
-            streakFreezesRemaining:
-              prev.streakFreezesRemaining ?? DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
-            lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
-            streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
-          })
+        ? applyVerifiedCompletion(
+            {
+              streakDays: prev.streakDays,
+              lastActivityDate: prev.lastActivityDate,
+              activeDates: prev.activeDates ?? [],
+              frozenDates: prev.frozenDates ?? [],
+              streakResetDates: prev.streakResetDates ?? [],
+              streakFreezesRemaining:
+                prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+              lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+              streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+            },
+            'book-node-completed',
+          )
         : null
 
       if (streakUpdate?.increased) {
         didCelebrate = true
-        celebratedStreak = streakUpdate.streakDays
+        prevStreak = streakUpdate.previousStreakDays
+        nextStreak = streakUpdate.streakDays
       }
+
+      const dateKey = getLocalDateKey()
+      const nextLog = !exists
+        ? appendActivityLog(prev.activityLog, dateKey, {
+            kind: 'book-node-completed',
+            title: `Buch-Baustein durchgegangen`,
+            detail: nodeLabel,
+            xp: 25,
+          })
+        : prev.activityLog
 
       return {
         ...prev,
@@ -600,6 +762,8 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         lastActivityDate: streakUpdate ? streakUpdate.lastActivityDate : prev.lastActivityDate,
         activeDates: streakUpdate ? streakUpdate.activeDates : prev.activeDates,
         frozenDates: streakUpdate ? streakUpdate.frozenDates : prev.frozenDates,
+        streakResetDates: streakUpdate ? streakUpdate.streakResetDates : prev.streakResetDates,
+        activityLog: nextLog,
         streakFreezesRemaining: streakUpdate
           ? streakUpdate.streakFreezesRemaining
           : prev.streakFreezesRemaining,
@@ -620,22 +784,77 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
     if (didCelebrate) {
       setCelebration({
         nonce: Date.now(),
-        streakDays: celebratedStreak,
+        previousStreakDays: prevStreak,
+        streakDays: nextStreak,
+        isNewDay: true,
         earnedXp: 25,
-        reason: 'Buch-Baustein verinnerlicht · Lernserie gesichert!',
+        reason: `${nodeLabel} verinnerlicht`,
       })
     }
   }, [])
 
   const setBookReadingStatus = useCallback((bookId: string, status: BookReadingStatus) => {
+    let didCelebrate = false
+    let prevStreak = 0
+    let nextStreak = 1
+    const book = getBookById(bookId)
+
     setState((prev) => {
       const current = prev.bookProgress?.[bookId] ?? {
         bookId,
         masteredNodeIds: [],
       }
+
+      const becameCompleted = status === 'completed' && current.status !== 'completed'
+      const streakUpdate = becameCompleted
+        ? applyVerifiedCompletion(
+            {
+              streakDays: prev.streakDays,
+              lastActivityDate: prev.lastActivityDate,
+              activeDates: prev.activeDates ?? [],
+              frozenDates: prev.frozenDates ?? [],
+              streakResetDates: prev.streakResetDates ?? [],
+              streakFreezesRemaining:
+                prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+              lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+              streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+            },
+            'book-status-completed',
+          )
+        : null
+
+      if (streakUpdate?.increased) {
+        didCelebrate = true
+        prevStreak = streakUpdate.previousStreakDays
+        nextStreak = streakUpdate.streakDays
+      }
+
+      const dateKey = getLocalDateKey()
+      const nextLog = becameCompleted
+        ? appendActivityLog(prev.activityLog, dateKey, {
+            kind: 'book-status-completed',
+            title: `Buch abgeschlossen: ${book?.title ?? bookId}`,
+            detail: book?.author,
+            xp: 60,
+          })
+        : prev.activityLog
+
       return {
         ...prev,
         updatedAt: new Date().toISOString(),
+        xp: becameCompleted ? prev.xp + 60 : prev.xp,
+        streakDays: streakUpdate ? streakUpdate.streakDays : prev.streakDays,
+        lastActivityDate: streakUpdate ? streakUpdate.lastActivityDate : prev.lastActivityDate,
+        activeDates: streakUpdate ? streakUpdate.activeDates : prev.activeDates,
+        frozenDates: streakUpdate ? streakUpdate.frozenDates : prev.frozenDates,
+        streakResetDates: streakUpdate ? streakUpdate.streakResetDates : prev.streakResetDates,
+        activityLog: nextLog,
+        streakFreezesRemaining: streakUpdate
+          ? streakUpdate.streakFreezesRemaining
+          : prev.streakFreezesRemaining,
+        lastFreezeRefillDate: streakUpdate
+          ? streakUpdate.lastFreezeRefillDate
+          : prev.lastFreezeRefillDate,
         bookProgress: {
           ...(prev.bookProgress ?? {}),
           [bookId]: {
@@ -646,6 +865,17 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         },
       }
     })
+
+    if (didCelebrate) {
+      setCelebration({
+        nonce: Date.now(),
+        previousStreakDays: prevStreak,
+        streakDays: nextStreak,
+        isNewDay: true,
+        earnedXp: 60,
+        reason: `Buch „${book?.title ?? bookId}“ vollständig gelesen`,
+      })
+    }
   }, [])
 
   const enrollBookQuizzes = useCallback((book: BookDefinition) => {
@@ -676,6 +906,11 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
     return added
   }, [])
 
+  /**
+   * Records SM-2 progress for a single rated card inside a review session.
+   * SEALED RULE: Streak credit happens only when the review session finishes
+   * (`completeReviewSession`), NOT when merely starting a session!
+   */
   const recordReviewAttempt = useCallback((cardId: string, quality: ReviewQuality) => {
     setState((prev) => {
       let existing = prev.reviewCards[cardId]
@@ -697,32 +932,74 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
           correctReviews: 0,
         }
       }
-      const streakUpdate = applyUnifiedActivity({
-        streakDays: prev.streakDays,
-        lastActivityDate: prev.lastActivityDate,
-        activeDates: prev.activeDates ?? [],
-        frozenDates: prev.frozenDates ?? [],
-        streakFreezesRemaining:
-          prev.streakFreezesRemaining ?? DEFAULT_STREAK_SETTINGS.weeklyFreezesMax,
-        lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
-        streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
-      })
       const xpBonus = quality >= 4 ? 20 : quality === 3 ? 12 : 5
       return {
         ...prev,
         updatedAt: new Date().toISOString(),
         xp: prev.xp + xpBonus,
-        streakDays: streakUpdate.streakDays,
-        lastActivityDate: streakUpdate.lastActivityDate,
-        activeDates: streakUpdate.activeDates,
-        frozenDates: streakUpdate.frozenDates,
-        streakFreezesRemaining: streakUpdate.streakFreezesRemaining,
-        lastFreezeRefillDate: streakUpdate.lastFreezeRefillDate,
         reviewCards: {
           ...prev.reviewCards,
           [cardId]: calculateNextReview(existing, quality),
         },
       }
+    })
+  }, [])
+
+  const completeReviewSession = useCallback((sessionLabel: string, reviewedCount: number) => {
+    if (reviewedCount <= 0) return
+    let prevStreak = 0
+    let nextStreak = 1
+    let didIncreaseDay = false
+
+    setState((prev) => {
+      const streakUpdate = applyVerifiedCompletion(
+        {
+          streakDays: prev.streakDays,
+          lastActivityDate: prev.lastActivityDate,
+          activeDates: prev.activeDates ?? [],
+          frozenDates: prev.frozenDates ?? [],
+          streakResetDates: prev.streakResetDates ?? [],
+          streakFreezesRemaining:
+            prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+          lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+          streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+        },
+        'review-completed',
+      )
+      prevStreak = streakUpdate.previousStreakDays
+      nextStreak = streakUpdate.streakDays
+      didIncreaseDay = streakUpdate.increased
+
+      const dateKey = getLocalDateKey()
+      const kind: DailyActivityKind = 'review-completed'
+      const nextLog = appendActivityLog(prev.activityLog, dateKey, {
+        kind,
+        title: `Wiederholung beendet: ${sessionLabel}`,
+        detail: `${reviewedCount} ${reviewedCount === 1 ? 'Karte' : 'Karten'} abgeschlossen`,
+        xp: reviewedCount * 15,
+      })
+
+      return {
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        streakDays: streakUpdate.streakDays,
+        lastActivityDate: streakUpdate.lastActivityDate,
+        activeDates: streakUpdate.activeDates,
+        frozenDates: streakUpdate.frozenDates,
+        streakResetDates: streakUpdate.streakResetDates,
+        activityLog: nextLog,
+        streakFreezesRemaining: streakUpdate.streakFreezesRemaining,
+        lastFreezeRefillDate: streakUpdate.lastFreezeRefillDate,
+      }
+    })
+
+    setCelebration({
+      nonce: Date.now(),
+      previousStreakDays: prevStreak,
+      streakDays: nextStreak,
+      isNewDay: didIncreaseDay,
+      earnedXp: reviewedCount * 15,
+      reason: `Wiederholung „${sessionLabel}“ (${reviewedCount} Karten) abgeschlossen`,
     })
   }, [])
 
@@ -773,6 +1050,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       dailyDose,
       streakSettings,
       freezesRemaining,
+      isTodayCompleted,
       isDesktopApp,
       desktopDataPath,
       cloudStatus,
@@ -782,6 +1060,9 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       celebration,
       dismissCelebration,
       triggerStreakPreview,
+      streakCalendarOpen,
+      openStreakCalendar,
+      closeStreakCalendar,
       updateStreakSettings,
       updateScreenProgress,
       completeLessonWithQuizzes,
@@ -789,6 +1070,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       setBookReadingStatus,
       enrollBookQuizzes,
       recordReviewAttempt,
+      completeReviewSession,
       exportBackupJson,
       importBackupJson,
       resetAllProgress,
@@ -800,6 +1082,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       dailyDose,
       streakSettings,
       freezesRemaining,
+      isTodayCompleted,
       isDesktopApp,
       desktopDataPath,
       cloudStatus,
@@ -809,6 +1092,9 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       celebration,
       dismissCelebration,
       triggerStreakPreview,
+      streakCalendarOpen,
+      openStreakCalendar,
+      closeStreakCalendar,
       updateStreakSettings,
       updateScreenProgress,
       completeLessonWithQuizzes,
@@ -816,6 +1102,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       setBookReadingStatus,
       enrollBookQuizzes,
       recordReviewAttempt,
+      completeReviewSession,
       exportBackupJson,
       importBackupJson,
       resetAllProgress,

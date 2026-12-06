@@ -37,8 +37,15 @@ interface TopNavProps {
 }
 
 export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
-  const { state, dailyDose, streakSettings, freezesRemaining, cloudStatus, triggerStreakPreview } =
-    useYunoStore()
+  const {
+    state,
+    dailyDose,
+    streakSettings,
+    freezesRemaining,
+    isTodayCompleted,
+    cloudStatus,
+    openStreakCalendar,
+  } = useYunoStore()
   const isMacElectron =
     typeof window !== 'undefined' &&
     Boolean(window.yunoDesktop?.isElectron && window.yunoDesktop?.platform === 'darwin')
@@ -80,9 +87,13 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
         <div className="electron-no-drag flex items-center gap-1.5 sm:order-3">
           <button
             type="button"
-            onClick={triggerStreakPreview}
-            className="inline-flex items-center gap-1 rounded-full bg-[#FFF3E6] px-2.5 py-1.5 text-xs font-extrabold text-[#D95300] transition hover:bg-[#FFE6CC]"
-            title="Gemeinsame Lernserie (Lektionen & Bibliothek)"
+            onClick={openStreakCalendar}
+            className="relative inline-flex items-center gap-1 rounded-full bg-[#FFF3E6] px-2.5 py-1.5 text-xs font-extrabold text-[#D95300] transition hover:bg-[#FFE6CC]"
+            title={
+              isTodayCompleted
+                ? 'Streak-Kalender öffnen (heute erledigt ✓)'
+                : 'Streak-Kalender öffnen (heute +1 Tag bereit!)'
+            }
           >
             <motion.span
               animate={
@@ -100,6 +111,12 @@ export function TopNav({ route, onNavigate, onOpenBackup }: TopNavProps) {
               />
             </motion.span>
             <span className="tabular-nums">{state.streakDays}d</span>
+            {!isTodayCompleted && (
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[#FF6B00] ring-2 ring-white"
+                title="Heute noch offen"
+              />
+            )}
           </button>
 
           <button

@@ -1,5 +1,11 @@
 import { DEFAULT_STREAK_SETTINGS, reconcileStreakWithFreezes } from './streak'
-import type { BookProgress, LessonProgress, ReviewCardState, YunoPersistedState } from '../types/yuno'
+import type {
+  BookProgress,
+  DailyActivityEntry,
+  LessonProgress,
+  ReviewCardState,
+  YunoPersistedState,
+} from '../types/yuno'
 
 export const VERCEL_APP_URL = 'https://yuno-2.vercel.app'
 
@@ -89,8 +95,33 @@ export function mergeYunoStates(
   const frozenSet = new Set([...(local.frozenDates ?? []), ...(remote.frozenDates ?? [])])
   for (const a of activeSet) frozenSet.delete(a)
 
-  const activeDates = Array.from(activeSet).sort().slice(-45)
-  const frozenDates = Array.from(frozenSet).sort().slice(-45)
+  const activeDates = Array.from(activeSet).sort()
+  const frozenDates = Array.from(frozenSet).sort()
+  const streakResetDates = Array.from(
+    new Set([...(local.streakResetDates ?? []), ...(remote.streakResetDates ?? [])]),
+  ).sort()
+  const knownBookIds = Array.from(
+    new Set([...(local.knownBookIds ?? []), ...(remote.knownBookIds ?? [])]),
+  )
+
+  // Merge per-day activity logs conflict-free (deduplicated by entry id)
+  const activityLog: Record<string, DailyActivityEntry[]> = {}
+  const allLogDates = new Set([
+    ...Object.keys(local.activityLog ?? {}),
+    ...Object.keys(remote.activityLog ?? {}),
+  ])
+  for (const dateKey of allLogDates) {
+    const byId = new Map<string, DailyActivityEntry>()
+    for (const entry of local.activityLog?.[dateKey] ?? []) {
+      byId.set(entry.id, entry)
+    }
+    for (const entry of remote.activityLog?.[dateKey] ?? []) {
+      if (!byId.has(entry.id)) byId.set(entry.id, entry)
+    }
+    activityLog[dateKey] = Array.from(byId.values()).sort((a, b) =>
+      a.timestamp.localeCompare(b.timestamp),
+    )
+  }
 
   // Merge lesson progress
   const lessonProgress: Record<string, LessonProgress> = { ...local.lessonProgress }
@@ -165,6 +196,7 @@ export function mergeYunoStates(
     lastActivityDate: latestActivity,
     activeDates,
     frozenDates,
+    streakResetDates,
     streakFreezesRemaining: preferRemote
       ? (remote.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax)
       : (local.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax),
@@ -175,13 +207,16 @@ export function mergeYunoStates(
   })
 
   return {
-    version: 3,
+    version: 4,
     updatedAt: new Date(Math.max(localTime, remoteTime, Date.now())).toISOString(),
     xp: Math.max(local.xp, remote.xp),
     streakDays: reconciled.streakDays,
     lastActivityDate: reconciled.lastActivityDate,
     activeDates: reconciled.activeDates,
     frozenDates: reconciled.frozenDates,
+    streakResetDates: reconciled.streakResetDates,
+    activityLog,
+    knownBookIds,
     streakFreezesRemaining: reconciled.streakFreezesRemaining,
     lastFreezeRefillDate: reconciled.lastFreezeRefillDate,
     streakSettings: reconciled.streakSettings,
