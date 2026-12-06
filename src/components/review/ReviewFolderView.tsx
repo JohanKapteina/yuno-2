@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
   BookMarked,
+  BookOpen,
   CalendarClock,
   CheckCircle2,
   Clock,
@@ -10,6 +11,7 @@ import {
   Layers,
   Play,
   Sparkles,
+  X,
   Zap,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -88,6 +90,8 @@ export function ReviewFolderView({
   const [currentIdx, setCurrentIdx] = useState(0)
   const [lastResult, setLastResult] = useState<QuizResult | null>(null)
   const [reviewedInSession, setReviewedInSession] = useState(0)
+  const [lookupOpen, setLookupOpen] = useState(false)
+  const [lookupScreenIdx, setLookupScreenIdx] = useState(0)
 
   useEffect(() => {
     if (scope === 'book' && selectedBookId) {
@@ -233,9 +237,24 @@ export function ReviewFolderView({
                     : activeEntry.sourceTitle}
                 </span>
               </div>
-              <span className="rounded-full bg-[#F2F2F7] px-3 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
-                {QUIZ_TYPE_LABELS[activeEntry.card.type]}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {activeEntry.sourceType === 'lesson' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLookupScreenIdx(0)
+                      setLookupOpen(true)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#E8F2FC] px-3 py-1 text-xs font-bold text-[#0071E3] transition hover:bg-[#D6E9FA]"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    Wissen nachschlagen
+                  </button>
+                )}
+                <span className="rounded-full bg-[#F2F2F7] px-3 py-0.5 font-mono text-[11px] font-bold text-[#515154]">
+                  {QUIZ_TYPE_LABELS[activeEntry.card.type]}
+                </span>
+              </div>
             </div>
 
             <h2 className="font-apple-black text-2xl text-[#1D1D1F] sm:text-3xl">
@@ -284,6 +303,77 @@ export function ReviewFolderView({
               </div>
             )}
           </motion.div>
+        </AnimatePresence>
+
+        {/* Quick-Lookup Drawer for Lesson Review Cards */}
+        <AnimatePresence>
+          {lookupOpen && activeEntry.sourceType === 'lesson' && (() => {
+            const lessonScreens = activeEntry.lesson.screens
+            const LookupComp = lessonScreens[lookupScreenIdx]?.component
+            return (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setLookupOpen(false)}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-3 backdrop-blur-md sm:p-5"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 16, scale: 0.96 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="apple-card flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[32px]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] bg-[#FAFAFC] px-6 py-4">
+                    <div className="flex items-center gap-2.5">
+                      <BookOpen className="h-4 w-4 text-[#0071E3]" />
+                      <h3 className="text-sm font-extrabold text-[#1D1D1F]">
+                        Vorbereitungsteil nachschlagen · {activeEntry.lesson.title}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setLookupOpen(false)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-bold text-white hover:bg-[#0077ED]"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      Zurück zur Wiederholung
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 border-b border-black/[0.06] bg-white px-6 py-3">
+                    {lessonScreens.map((sc, idx) => (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        onClick={() => setLookupScreenIdx(idx)}
+                        className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                          lookupScreenIdx === idx
+                            ? 'bg-[#1D1D1F] text-white'
+                            : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                        }`}
+                      >
+                        {idx + 1}. {sc.badge ?? sc.title}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex-1 space-y-4 overflow-y-auto bg-[#F5F5F7] p-6">
+                    <div>
+                      <h4 className="font-apple-display text-xl text-[#1D1D1F]">
+                        {lessonScreens[lookupScreenIdx]?.title}
+                      </h4>
+                      <p className="text-xs font-medium text-[#515154]">
+                        {lessonScreens[lookupScreenIdx]?.subtitle}
+                      </p>
+                    </div>
+                    {LookupComp && <LookupComp />}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )
+          })()}
         </AnimatePresence>
       </div>
     )

@@ -166,6 +166,43 @@ export interface ActiveRecallQuizCard extends BaseQuizCard {
   applicationTip?: string
 }
 
+export interface MultipleChoiceQuizCard extends BaseQuizCard {
+  type: 'multiple-choice'
+  /** Optional visual or quote context above the options */
+  contextLabel?: string
+  contextQuote?: string
+  options: Array<{
+    id: string
+    label: string
+    sublabel?: string
+  }>
+  correctOptionId: string
+}
+
+export interface FillBlankQuizCard extends BaseQuizCard {
+  type: 'fill-blank'
+  /** Sentence part before the blank */
+  sentenceBefore: string
+  /** Sentence part after the blank */
+  sentenceAfter: string
+  /** Canonical answer shown on reveal */
+  canonicalAnswer: string
+  /** Accepted answer variants (case-insensitive & typo-tolerant) */
+  acceptedAnswers: string[]
+  /** Optional word bank chips (shuffled) for optional hint support */
+  wordBank?: string[]
+  placeholder?: string
+}
+
+export interface TrueFalseQuizCard extends BaseQuizCard {
+  type: 'true-false'
+  /** Crisp statement to judge as Fakt or Mythos */
+  statement: string
+  /** Whether the statement is factually true */
+  isTrue: boolean
+  contextBadge?: string
+}
+
 export type QuizCard =
   | MapPinQuizCard
   | TimelineSortQuizCard
@@ -174,6 +211,9 @@ export type QuizCard =
   | SliderEstimateQuizCard
   | VisualConnectQuizCard
   | ActiveRecallQuizCard
+  | MultipleChoiceQuizCard
+  | FillBlankQuizCard
+  | TrueFalseQuizCard
 
 export interface LessonScreenMeta {
   id: string

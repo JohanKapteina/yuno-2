@@ -601,8 +601,12 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
 
   const completeLessonWithQuizzes = useCallback(
     (lesson: LessonDefinition, results: Record<string, boolean>) => {
-      const total = lesson.quizzes.length
-      const correctCount = lesson.quizzes.filter((q) => results[q.id]).length
+      const testedQuizzes = lesson.quizzes.filter((q) =>
+        Object.prototype.hasOwnProperty.call(results, q.id),
+      )
+      const activeQuizzes = testedQuizzes.length > 0 ? testedQuizzes : lesson.quizzes.slice(0, 5)
+      const total = activeQuizzes.length
+      const correctCount = activeQuizzes.filter((q) => results[q.id]).length
       const ratio = total > 0 ? correctCount / total : 1
       let earnedXp = Math.round(lesson.xpReward * (0.5 + 0.5 * ratio))
       let newlyAddedCards = 0
@@ -613,7 +617,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
       setState((prev) => {
         const alreadyCompleted = Boolean(prev.lessonProgress[lesson.id]?.completed)
         if (alreadyCompleted) {
-          earnedXp = Math.round(earnedXp * 0.35)
+          earnedXp = Math.round(earnedXp * 0.45)
         }
         const streakUpdate = applyVerifiedCompletion(
           {
@@ -634,7 +638,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         didIncreaseDay = streakUpdate.increased
 
         const updatedReviewCards = { ...prev.reviewCards }
-        for (const quiz of lesson.quizzes) {
+        for (const quiz of activeQuizzes) {
           const wasCorrect = Boolean(results[quiz.id])
           const existingCard = updatedReviewCards[quiz.id]
           if (!existingCard || existingCard.totalReviews === 0) {
@@ -653,7 +657,7 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
         const nextLog = appendActivityLog(prev.activityLog, dateKey, {
           kind: 'lesson-completed',
           title: `Lektion abgeschlossen: ${lesson.title}`,
-          detail: `${correctCount}/${total} Quizze richtig (${Math.round(ratio * 100)} %)`,
+          detail: `${correctCount}/${total} Fragen richtig (${Math.round(ratio * 100)} %)`,
           xp: earnedXp,
         })
 

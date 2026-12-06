@@ -127,9 +127,32 @@ export function buildDailyDosePlan(
 
   const options: FocusedDoseOption[] = []
   for (const [sourceKey, group] of groups.entries()) {
-    // Sort cards inside this single source by highest retention ROI first
+    // Sort cards inside this single source by highest retention ROI first,
+    // then select a format-diverse focused mini-batch so every Daily Dose feels fresh!
     const sorted = [...group.cards].sort((a, b) => b.roi - a.roi)
-    const picked = sorted.slice(0, desiredBatchSize)
+    const picked: Array<{ card: ReviewCardState; roi: number }> = []
+    const usedIds = new Set<string>()
+    const typeCounts = new Map<string, number>()
+
+    // Pass 1: prefer distinct quiz types first
+    for (const item of sorted) {
+      if (picked.length >= desiredBatchSize) break
+      const resolved = resolveQuizCardById(item.card.cardId)
+      const qType = resolved?.card.type ?? 'other'
+      if ((typeCounts.get(qType) ?? 0) === 0) {
+        picked.push(item)
+        usedIds.add(item.card.cardId)
+        typeCounts.set(qType, 1)
+      }
+    }
+    // Pass 2: fill remaining slots up to desiredBatchSize by ROI
+    for (const item of sorted) {
+      if (picked.length >= desiredBatchSize) break
+      if (usedIds.has(item.card.cardId)) continue
+      picked.push(item)
+      usedIds.add(item.card.cardId)
+    }
+
     const learnedCount = picked.filter((p) => p.card.totalReviews > 0).length
     const avgRoi = picked.reduce((s, p) => s + p.roi, 0) / Math.max(1, picked.length)
 

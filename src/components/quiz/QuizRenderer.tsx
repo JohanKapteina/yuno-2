@@ -1,10 +1,13 @@
 import type { QuizCard, QuizResult } from '../../types/yuno'
 import { ActiveRecallCard } from './ActiveRecallCard'
 import { AudioMatchQuiz } from './AudioMatchQuiz'
+import { FillBlankQuiz } from './FillBlankQuiz'
 import { ImageHotspotQuiz } from './ImageHotspotQuiz'
 import { MapPinQuiz } from './MapPinQuiz'
+import { MultipleChoiceQuiz } from './MultipleChoiceQuiz'
 import { SliderEstimateQuiz } from './SliderEstimateQuiz'
 import { TimelineSortQuiz } from './TimelineSortQuiz'
+import { TrueFalseQuiz } from './TrueFalseQuiz'
 import { VisualConnectQuiz } from './VisualConnectQuiz'
 
 export const QUIZ_TYPE_LABELS: Record<QuizCard['type'], string> = {
@@ -15,6 +18,9 @@ export const QUIZ_TYPE_LABELS: Record<QuizCard['type'], string> = {
   'slider-estimate': 'Schätz-Regler',
   'visual-connect': 'Visuelle Verknüpfung',
   'active-recall': 'Active Recall · System-Check',
+  'multiple-choice': 'Multiple Choice',
+  'fill-blank': 'Lückentext',
+  'true-false': 'Fakt oder Mythos?',
 }
 
 interface QuizRendererProps {
@@ -38,5 +44,11 @@ export function QuizRenderer({ card, onComplete }: QuizRendererProps) {
       return <VisualConnectQuiz key={card.id} card={card} onComplete={onComplete} />
     case 'active-recall':
       return <ActiveRecallCard key={card.id} card={card} onComplete={onComplete} />
+    case 'multiple-choice':
+      return <MultipleChoiceQuiz key={card.id} card={card} onComplete={onComplete} />
+    case 'fill-blank':
+      return <FillBlankQuiz key={card.id} card={card} onComplete={onComplete} />
+    case 'true-false':
+      return <TrueFalseQuiz key={card.id} card={card} onComplete={onComplete} />
   }
 }
