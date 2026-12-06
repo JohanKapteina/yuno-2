@@ -1006,3 +1006,586 @@ export function DesireAwakenerTree() {
     </div>
   )
 }
+
+/* ============================================================================
+ * 7. Der Namens- & Beziehungs-Tresor (Teil 2 · Kap. 1 & 3 · S. 87–91 & 106–114)
+ *    Napoleon III. 4-Schritte-Technik, Jim Farley (50.000) & Geburtstags-System
+ * ============================================================================ */
+const NAPOLEON_STEPS = [
+  {
+    step: 1,
+    title: 'Sofort klar nachfragen',
+    action: '„Entschuldigung, ich habe Ihren Namen akustisch nicht ganz verstanden — wie sprechen Sie ihn genau aus?“',
+    why: 'Schützt vor peinlichem Raten und signalisiert sofort aufrichtiges Interesse.',
+    anchor: 'Napoleon III. · S. 113',
+  },
+  {
+    step: 2,
+    title: 'Buchstabieren lassen',
+    action: 'Bei ungewöhnlichen Namen freundlich nach der Schreibweise fragen — wie Sid Levy bei „Nicodemus Papadopoulos“.',
+    why: 'Einen Namen falsch zu schreiben ist ein deutlicher Minuspunkt; ihn richtig zu merken ein subtiles Kompliment (S. 108).',
+    anchor: 'Napoleon III. & Sid Levy · S. 108–113',
+  },
+  {
+    step: 3,
+    title: 'Wiederholen & verknüpfen',
+    action: 'Namen im Gespräch mehrfach natürlich verwenden und mit Gesicht, Tätigkeit, Familie & Interessen verknüpfen.',
+    why: 'So merkte sich Jim Farley 50.000 Personen mit Vornamen — und fragte Jahre später gezielt nach Frau & Kindern!',
+    anchor: 'Jim Farley · S. 106–107',
+  },
+  {
+    step: 4,
+    title: 'Aufschreiben, einprägen, zerreißen',
+    action: 'Sobald du allein bist: Namen aufschreiben, konzentriert anschauen (Auge + Ohr nutzen) und den Zettel zerreißen.',
+    why: 'Doppelte Speicherung im Gedächtnis — der Name brennt sich dauerhaft ein.',
+    anchor: 'Napoleon III. · S. 113',
+  },
+] as const
+
+const NAME_PROOF_CASES = [
+  {
+    id: 'carnegie-steel',
+    label: 'Andrew Carnegie (Kaninchen & Stahlwerk)',
+    text: 'Schon als Junge benannte er Kaninchen nach Nachbarskindern — sofort sammelten alle begeistert Klee & Löwenzahn. Später taufte er sein riesiges Hüttenwerk „Edgar Thomson Stahlwerk“ nach dem Chef der Pennsylvania Railroad und gewann den Riesenauftrag (S. 109–110).',
+  },
+  {
+    id: 'eunice',
+    label: 'GM-Kantine („Hallo Eunice“)',
+    text: 'Ken Nottingham las das Namensschild einer mürrischen Kantinen-Mitarbeiterin, lächelte und sagte „Hallo Eunice“ — ab sofort strahlte sie und lud ihm eine riesige Portion auf den Teller (S. 113–114).',
+  },
+  {
+    id: 'fdr',
+    label: 'Franklin D. Roosevelt (Mechaniker)',
+    text: 'FDR merkte sich die Namen von Lieferanten, Kofferträgern und einem schüchternen Mechaniker — gab ihm die Hand, sprach ihn beim Namen an und schrieb ihm später sogar persönlich einen Dankesbrief (S. 111–112).',
+  },
+] as const
+
+const BIRTHDAY_STEPS = [
+  {
+    step: '01',
+    title: 'Im Gespräch erfragen',
+    detail: 'Interessiere dich aufrichtig und frage nebenbei nach dem Geburtstag (oder wichtigen Anlässen).',
+  },
+  {
+    step: '02',
+    title: 'Sofort notieren',
+    detail: 'Nach dem Treffen Namen + Geburtsdatum + 1 persönliches Detail (Familie, Hobby) festhalten.',
+  },
+  {
+    step: '03',
+    title: 'Januar-Übertrag',
+    detail: 'Jeden Januar alle Geburtstage geschlossen in den neuen Jahreskalender übertragen (S. 91).',
+  },
+  {
+    step: '04',
+    title: 'Pünktlich gratulieren',
+    detail: 'Kurze, persönliche Nachricht oder Anruf — „Häufig bin ich der einzige Mensch, der an diesen Geburtstag gedacht hat!“',
+  },
+] as const
+
+export function NameAndBirthdayVaultLab() {
+  const [tab, setTab] = useState<'names' | 'birthdays'>('names')
+  const [activeStep, setActiveStep] = useState<number>(1)
+  const [proofId, setProofId] = useState<string>(NAME_PROOF_CASES[0].id)
+
+  const currentStep = NAPOLEON_STEPS.find((s) => s.step === activeStep) ?? NAPOLEON_STEPS[0]
+  const currentProof = NAME_PROOF_CASES.find((p) => p.id === proofId) ?? NAME_PROOF_CASES[0]
+
+  return (
+    <div className="space-y-4">
+      {/* Main Tab Switch */}
+      <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-black/[0.08]">
+        <button
+          type="button"
+          onClick={() => setTab('names')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'names' ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          Namens-Tresor (Napoleon III. &amp; Farley)
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('birthdays')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'birthdays' ? 'bg-[#0071E3] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          Geburtstags-System (S. 91)
+        </button>
+      </div>
+
+      {tab === 'names' ? (
+        <div className="space-y-4">
+          {/* 4-Step Interactive Trainer */}
+          <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-extrabold text-[#1D1D1F]">
+                4-Schritte-Protokoll: Namen dauerhaft merken (Regel 3 · Teil 2)
+              </span>
+              <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#15803D]">
+                Schritt {currentStep.step} / 4
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {NAPOLEON_STEPS.map((s) => (
+                <button
+                  key={s.step}
+                  type="button"
+                  onClick={() => setActiveStep(s.step)}
+                  className={`rounded-xl border p-2.5 text-left transition ${
+                    activeStep === s.step
+                      ? 'border-[#15803D] bg-[#F0FDF4]'
+                      : 'border-black/[0.06] bg-[#FAFAFC] hover:bg-[#F2F2F7]'
+                  }`}
+                >
+                  <div className="font-mono text-[10px] font-extrabold text-[#15803D]">
+                    0{s.step}
+                  </div>
+                  <div className="mt-0.5 text-xs font-extrabold text-[#1D1D1F]">{s.title}</div>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3.5 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4">
+              <div className="text-[11px] font-extrabold tracking-wide text-[#15803D] uppercase">
+                {currentStep.anchor}
+              </div>
+              <p className="mt-1 text-sm leading-relaxed font-bold text-[#14532D]">
+                {currentStep.action}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed font-medium text-[#1D1D1F]">
+                <strong>Wirkung:</strong> {currentStep.why}
+              </p>
+            </div>
+          </div>
+
+          {/* Proof Cards */}
+          <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+            <div className="text-[11px] font-extrabold tracking-wide text-[#6E6E73] uppercase">
+              Beweise aus dem Buch — „Musik in den Ohren“
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {NAME_PROOF_CASES.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setProofId(p.id)}
+                  className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                    proofId === p.id
+                      ? 'bg-[#1D1D1F] text-white'
+                      : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 rounded-xl bg-[#F5F5F7] p-3.5 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+              {currentProof.text}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+            <div className="text-xs font-extrabold text-[#1D1D1F]">
+              Carnegies Jahres-Workflow für aufrichtiges Interesse (deine gelbe Markierung · S. 91)
+            </div>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {BIRTHDAY_STEPS.map((b) => (
+                <div
+                  key={b.step}
+                  className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3.5"
+                >
+                  <span className="font-mono text-[10px] font-extrabold text-[#0071E3]">
+                    SCHRITT {b.step}
+                  </span>
+                  <div className="mt-1 text-xs font-extrabold text-[#1D1D1F]">{b.title}</div>
+                  <p className="mt-1 text-[11px] leading-relaxed font-medium text-[#1E3A8A]">
+                    {b.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-xs">
+              <div className="font-extrabold text-[#15803D]">
+                Theodore Roosevelt &amp; die Virginiawachtel (S. 87–88)
+              </div>
+              <p className="mt-1 leading-relaxed font-medium text-[#14532D]">
+                Roosevelt rief persönlich beim Kammerdiener James Amos an, um dessen Frau auf eine
+                seltene Virginiawachtel vor dem Fenster hinzuweisen — und grüßte selbst Küchenmädchen
+                mit Namen. Kleine Aufmerksamkeiten machen überall willkommen!
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-xs">
+              <div className="font-extrabold text-[#B45309]">
+                Duke of Windsor &amp; Hund Tippy (S. 84 &amp; 90)
+              </div>
+              <p className="mt-1 leading-relaxed font-medium text-[#78350F]">
+                Der Herzog lernte monatelang Spanisch, um in der Landessprache zu reden — und ein
+                Hund schließt in 2 Monaten mehr Freundschaften als Menschen in 2 Jahren, weil er
+                aufrichtig an anderen interessiert ist statt an sich selbst.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 8. William James' „Handlung → Gefühl“-Schleife & Phone Power (Teil 2 · Kap. 2)
+ * ============================================================================ */
+export function SmileActionEmotionLab() {
+  const [loopMode, setLoopMode] = useState<'body-first' | 'wait-mood'>('body-first')
+  const isBodyFirst = loopMode === 'body-first'
+
+  return (
+    <div className="space-y-4">
+      {/* William James Body-First Control Loop */}
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-extrabold text-[#1D1D1F]">
+              William James' Regelkreis: Handlung reguliert Gefühl (S. 101–102)
+            </div>
+            <div className="text-[11px] font-medium text-[#6E6E73]">
+              Gefühle lassen sich nicht direkt befehlen — aber deine Handlung &amp; Haltung schon!
+            </div>
+          </div>
+          <div className="inline-flex rounded-full bg-[#EFEFF4] p-0.5">
+            <button
+              type="button"
+              onClick={() => setLoopMode('wait-mood')}
+              className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                !isBodyFirst ? 'bg-[#DC2626] text-white' : 'text-[#515154]'
+              }`}
+            >
+              × Auf Laune warten
+            </button>
+            <button
+              type="button"
+              onClick={() => setLoopMode('body-first')}
+              className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                isBodyFirst ? 'bg-[#15803D] text-white' : 'text-[#515154]'
+              }`}
+            >
+              ✓ Handlung zuerst (James)
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-3.5 grid gap-2.5 md:grid-cols-3">
+          <div
+            className={`rounded-xl border p-3.5 ${
+              isBodyFirst ? 'border-[#BBF7D0] bg-[#F0FDF4]' : 'border-[#FECACA] bg-[#FEF2F2]'
+            }`}
+          >
+            <span
+              className={`font-mono text-[10px] font-extrabold uppercase ${
+                isBodyFirst ? 'text-[#15803D]' : 'text-[#DC2626]'
+              }`}
+            >
+              1 · Willens-Hebel (Kontrollierbar)
+            </span>
+            <p className="mt-1 text-xs leading-relaxed font-bold text-[#1D1D1F]">
+              {isBodyFirst
+                ? 'Fröhlich aufrecht hinsetzen, bewusst lächeln, pfeifen oder so sprechen, als wärst du schon gut gelaunt.'
+                : 'Finster dreinschauen, zusammengesunken sitzen und denken: „Ich bin heute einfach schlecht drauf.“'}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-black/[0.07] bg-[#FAFAFC] p-3.5">
+            <span className="font-mono text-[10px] font-extrabold text-[#6E6E73] uppercase">
+              2 · Innere &amp; äußere Resonanz
+            </span>
+            <p className="mt-1 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+              {isBodyFirst
+                ? 'Körper & Stimme ziehen das Gefühl nach — und Menschen lächeln reflexartig zurück (Baby im Wartezimmer · S. 97–98).'
+                : 'Dein Umfeld spiegelt die Kälte zurück → Stress und Ablehnung bestätigen deine schlechte Stimmung.'}
+            </p>
+          </div>
+
+          <div
+            className={`rounded-xl border p-3.5 ${
+              isBodyFirst ? 'border-[#86EFAC] bg-white' : 'border-[#FCA5A5] bg-white'
+            }`}
+          >
+            <span
+              className={`font-mono text-[10px] font-extrabold uppercase ${
+                isBodyFirst ? 'text-[#15803D]' : 'text-[#B91C1C]'
+              }`}
+            >
+              3 · Ergebnis (Shakespeare · S. 102)
+            </span>
+            <p className="mt-1 text-xs leading-relaxed font-bold text-[#1D1D1F]">
+              {isBodyFirst
+                ? 'Echte gute Laune & spürbare Ausstrahlung — „Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu.“'
+                : 'Abwärtsspirale aus Frust — selbst hohe Qualifikation verliert gegen finstere Ausstrahlung.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Before/After Compare for Smile & Phone Power */}
+      <BeforeAfterCompare
+        sliderLabel="Erster Eindruck & Phone Power (S. 97–104)"
+        left={{
+          title: 'Finsterer Blick & Druck',
+          badge: 'Verschließt Türen',
+          accent: '#DC2626',
+          summary:
+            'Selbst fachliche Top-Qualifikation scheitert, wenn Ausstrahlung und Stimme Ablehnung senden.',
+          bullets: [
+            'Kaufhaus-Personalchefin (S. 98): Kein Job für den Philosophie-Doktor mit finsterer Miene',
+            'Börsenmakler Steinhardt: 18 Jahre Morgenmuffel → distanzierte Kunden & Ehe',
+            'Aufgesetztes Grinsen wird durchschaut — es braucht Wärme von innen',
+          ],
+          metrics: [
+            { label: 'Sympathie-Wirkung', value: 19 },
+            { label: 'Telefon-Resonanz', value: 24 },
+          ],
+        }}
+        right={{
+          title: 'Echtes Lächeln & Phone Power',
+          badge: 'Regel 2 · „Ich mag Sie“',
+          accent: '#15803D',
+          summary:
+            'Ein aufrichtiges Lächeln sagt ohne Worte: „Ich mag Sie. Ich freue mich, Sie zu sehen.“',
+          bullets: [
+            'Charles Schwab: Sein Lächeln war „eine Million Dollar wert“ (S. 97)',
+            'Phone Power (Robert Cryer, S. 98): Man hört ein Lächeln sofort in der Stimme am Telefon!',
+            'Steinhardts 1-Wochen-Experiment: Lächeln verwandelt Büro, Kunden und Zuhause',
+          ],
+          metrics: [
+            { label: 'Sympathie-Wirkung', value: 96 },
+            { label: 'Telefon-Resonanz', value: 94 },
+          ],
+        }}
+      />
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 9. Überraschungs-Visualisierung: Der „Ich-vs.-Du“-Gesprächs-Radar
+ *    3.900× „Ich“-Studie (S. 84), 100×-Prinzip (S. 125) & Zuhör-Deeskalation
+ * ============================================================================ */
+interface ListeningCase {
+  id: string
+  label: string
+  context: string
+  egoPath: {
+    action: string
+    iSharePct: number
+    sympathyPct: number
+    result: string
+  }
+  listenPath: {
+    action: string
+    iSharePct: number
+    sympathyPct: number
+    result: string
+  }
+}
+
+const LISTENING_CASES: ListeningCase[] = [
+  {
+    id: 'botanist',
+    label: 'Botaniker-Dinner (S. 115–116)',
+    context: 'Du triffst beim Abendessen einen berühmten Botaniker und weißt selbst fast nichts über Pflanzen.',
+    egoPath: {
+      action: 'Du versuchst mit eigenen Geschichten zu glänzen, wechselst das Thema oder unterbrichst ihn.',
+      iSharePct: 78,
+      sympathyPct: 22,
+      result: 'Er langweilt sich höflich — niemand merkt sich das Gespräch positiv.',
+    },
+    listenPath: {
+      action:
+        'Du hörst stundenlang gebannt zu, stellst neugierige Fragen zu seinen Experimenten und ermunterst ihn weiterzuerzählen.',
+      iSharePct: 12,
+      sympathyPct: 98,
+      result:
+        'Er lobt dich beim Gastgeber als „einen der interessantesten und gewandtesten Gesprächspartner“ — obwohl du fast nichts gesagt hast! (Jack Woodford: implizites Kompliment)',
+    },
+  },
+  {
+    id: 'detmer',
+    label: 'Wütender Kunde Detmer (S. 120–122)',
+    context: 'Ein großer Kunde stürmt kochend vor Wut ins Büro — es geht um eine strittige 15-Dollar-Rechnung.',
+    egoPath: {
+      action: 'Du rechtfertigst sofort deine Firma, beweist ihm seinen Fehler und unterbrichst seine Tirade.',
+      iSharePct: 68,
+      sympathyPct: 11,
+      result: 'Eskalation: Stolz verletzt, Kunde bricht die Geschäftsbeziehung ab.',
+    },
+    listenPath: {
+      action:
+        'Julian Detmer hört ohne ein einziges Gegenwort ruhig zu, lässt ihn komplett Dampf ablassen und fragt gelassen nach.',
+      iSharePct: 15,
+      sympathyPct: 96,
+      result:
+        'Der Zorn verpufft komplett — der Kunde gibt die größte Bestellung seiner Geschichte auf und benennt später sogar seinen Sohn nach Detmer!',
+    },
+  },
+  {
+    id: 'querulant',
+    label: 'NY-Telephone-Querulant & Lincoln (S. 119 & 123)',
+    context: 'Ein verbitterter Kunde beschimpft dein Unternehmen seit Monaten — oder ein Freund steckt in einer schweren Krise.',
+    egoPath: {
+      action: 'Du belehrst ihn mit Paragrafen, gibst vorschnelle Ratschläge und wehrst Beschwerden ab.',
+      iSharePct: 72,
+      sympathyPct: 16,
+      result: 'Er fühlt sich unverstanden und kämpft aus Prinzip immer verbissener weiter.',
+    },
+    listenPath: {
+      action:
+        'Vier Treffen lang einfach nur freundlich, wohlgesonnen und ungeteilt zuhören (wie Charles W. Eliot & Lincoln bei seinem Nachbarn).',
+      iSharePct: 10,
+      sympathyPct: 95,
+      result:
+        'Der Querulant zahlt freiwillig die gesamte Rechnung und entschuldigt sich! Denn in schwierigen Situationen will man sich vor allem aussprechen (S. 123–124).',
+    },
+  },
+]
+
+export function IvsYouConversationRadar() {
+  const [caseId, setCaseId] = useState(LISTENING_CASES[0].id)
+  const [mode, setMode] = useState<'ego' | 'listen'>('listen')
+
+  const active = LISTENING_CASES.find((c) => c.id === caseId) ?? LISTENING_CASES[0]
+  const isListen = mode === 'listen'
+  const view = isListen ? active.listenPath : active.egoPath
+
+  return (
+    <div className="space-y-4">
+      {/* Data Banner: 3.900x "Ich" + 100x-Prinzip */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[10px] font-extrabold text-[#DC2626] uppercase">
+              NY Telephone Studie · S. 84
+            </span>
+            <span className="font-mono text-lg font-black text-[#B91C1C]">3.900× „Ich“</span>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed font-semibold text-[#7F1D1D]">
+            In nur <strong>500 Telefonaten</strong> war „Ich“ das mit Abstand häufigste Wort (~8×
+            pro Anruf!). Auch auf einem Gruppenfoto suchen wir alle zuerst unser eigenes Gesicht.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[10px] font-extrabold text-[#15803D] uppercase">
+              Das 100×-Prinzip · S. 125
+            </span>
+            <span className="font-mono text-lg font-black text-[#14532D]">100× Fokus</span>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed font-semibold text-[#14532D]">
+            Dein Gegenüber interessiert sich <strong>hundertmal mehr</strong> für sich, seine
+            Wünsche &amp; Probleme (Zahnschmerzen) als für deine (Hungersnot in China).
+          </p>
+        </div>
+      </div>
+
+      {/* Interactive Listening Simulator */}
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {LISTENING_CASES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setCaseId(c.id)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                caseId === c.id
+                  ? 'bg-[#1D1D1F] text-white'
+                  : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-3 text-xs font-semibold text-[#515154]">{active.context}</p>
+
+        <div className="mt-3 inline-flex rounded-full bg-[#EFEFF4] p-1">
+          <button
+            type="button"
+            onClick={() => setMode('ego')}
+            className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+              !isListen ? 'bg-[#DC2626] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+            }`}
+          >
+            Ego-Modus (Selber reden)
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('listen')}
+            className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+              isListen ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+            }`}
+          >
+            Zuhör-Modus (Regel 4 · Eliot &amp; Freud)
+          </button>
+        </div>
+
+        <div
+          className={`mt-3.5 space-y-3 rounded-2xl border p-4 ${
+            isListen ? 'border-[#BBF7D0] bg-[#F0FDF4]' : 'border-[#FECACA] bg-[#FEF2F2]'
+          }`}
+        >
+          <p className="text-xs leading-relaxed font-bold text-[#1D1D1F]">
+            <span className={isListen ? 'text-[#15803D]' : 'text-[#DC2626]'}>Verhalten: </span>
+            {view.action}
+          </p>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+                <span>Eigener „Ich“-Redeanteil</span>
+                <span className="font-mono text-[#1D1D1F]">{view.iSharePct}%</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/80">
+                <div
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${view.iSharePct}%`,
+                    backgroundColor: isListen ? '#0071E3' : '#DC2626',
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+                <span>Sympathie &amp; Gesprächs-Erfolg</span>
+                <span className="font-mono text-[#1D1D1F]">{view.sympathyPct}%</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/80">
+                <div
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${view.sympathyPct}%`,
+                    backgroundColor: isListen ? '#15803D' : '#DC2626',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white/90 p-3 text-xs leading-relaxed font-bold text-[#1D1D1F]">
+            <span className="text-[#6E6E73]">Ergebnis im Buch: </span>
+            {view.result}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

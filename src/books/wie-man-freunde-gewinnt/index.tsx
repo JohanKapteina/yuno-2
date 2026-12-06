@@ -5,7 +5,10 @@ import {
   CriticismBoomerangLab,
   DesireAwakenerTree,
   DesiresAndImportanceRadar,
+  IvsYouConversationRadar,
   LincolnDrawerFilterLab,
+  NameAndBirthdayVaultLab,
+  SmileActionEmotionLab,
 } from './visuals'
 
 const wieManFreundeGewinntBook: BookDefinition = {
@@ -34,20 +37,32 @@ const wieManFreundeGewinntBook: BookDefinition = {
     {
       id: 'sys-deescalation-perspective',
       badge: 'SYS 02',
-      title: 'Schubladen-Filter & Perspektivwechsel',
-      tagline: 'Lincolns unabgeschickter Brief, Bob Hoovers Vertrauens-Reset & Franklins Regel.',
+      title: 'Schubladen-Filter, Perspektivwechsel & Zuhör-Deeskalation',
+      tagline: 'Lincolns Brief, Henry Fords Doppelblick & wütende Kunden durch Zuhören beruhigen.',
     },
     {
       id: 'sys-appreciation-engine',
       badge: 'SYS 03',
-      title: 'Geltungsdrang, Wertschätzung & Selbstentfaltung',
-      tagline: 'Die 8 Grundwünsche, Ziegfeld, Wertschätzung vs. Schmeichelei & Eigenverantwortung.',
+      title: 'Geltungsdrang, Wertschätzung & stille Komplimente',
+      tagline: '8 Grundwünsche, Wertschätzung vs. Schmeichelei, Namen merken & gebanntes Zuhören.',
     },
     {
       id: 'sys-bait-winwin',
       badge: 'SYS 04',
       title: 'Das Köder- & Win-Win-Prinzip (Regel 3)',
       tagline: 'Erdbeeren vs. Würmer, Wünsche wecken statt überreden & Brief-/Gesprächs-Umkehr.',
+    },
+    {
+      id: 'sys-sympathy-magnet',
+      badge: 'SYS 05',
+      title: 'Der Sympathie-Magnet: Interesse, Namen & Zuhören',
+      tagline: '3.900× „Ich“-Falle, Geburtstags-System, Napoleon-III.-Namens-Technik & 100×-Prinzip.',
+    },
+    {
+      id: 'sys-smile-mindset',
+      badge: 'SYS 06',
+      title: 'Ausstrahlung & Mentale Steuerung: Lächeln & Handlung → Gefühl',
+      tagline: 'William James’ Body-First-Regelkreis, Shakespeare, Phone Power & Wartezimmer-Effekt.',
     },
   ],
   chapters: [
@@ -317,6 +332,248 @@ const wieManFreundeGewinntBook: BookDefinition = {
         quizIds: ['wfg-q-anderson-vermylen', 'wfg-q-hotel-ford', 'wfg-q-ch3-connect'],
       },
     },
+    {
+      id: 'wfg-t2-ch-1-interesse',
+      number: 4,
+      title: 'Teil 2 · Kap. 1: So sind Sie überall willkommen',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Aufrichtiges Interesse (S. 83–96)',
+      oneLiner:
+        'Du gewinnst in zwei Monaten mehr echte Freunde, indem du dich aufrichtig für andere interessierst, als in zwei Jahren durch den Versuch, andere für dich zu interessieren.',
+      bullets: [
+        'System 5 (Sympathie-Magnet — Teil 1): Hund Tippy schließt ohne Verkaufsstrategie sofort Freundschaften; die NY-Telephone-Studie zählte in 500 Anrufen 3.900× das Wort „Ich“ — und auf jedem Gruppenfoto suchen wir zuerst unser eigenes Gesicht.',
+        'Alfred Adler („Wozu leben wir?“, S. 85): Der Mensch, dem seine Mitmenschen nichts bedeuten, hat die größten Schwierigkeiten und verursacht alle menschlichen Misserfolge — selbst Autoren & Magier (Howard Thurston: „Ich liebe mein Publikum“) brauchen echte Menschenliebe.',
+        'Kleine Gesten mit riesiger Wirkung: Theodore Roosevelt ruft bei seinem Kammerdiener wegen einer Virginiawachtel an; Duke of Windsor lernt Monate lang Spanisch; Charles Walters bringt Briefmarken für den Sohn des Bankdirektors mit.',
+        'Praxis-System (S. 91 · komplett markiert): Das Geburtstags-Kalender-System (Geburtstag erfragen → notieren → im Januar in den Jahreskalender übertragen → pünktlich gratulieren) → Regel 1 (Teil 2): Interessieren Sie sich aufrichtig für Menschen.',
+      ],
+      relatedSystemIds: ['sys-sympathy-magnet', 'sys-appreciation-engine'],
+      deepDive: {
+        visualization: IvsYouConversationRadar,
+        visualizationTitle: 'System 5 im Kapitel: Die 3.900×-„Ich“-Falle & Gesprächs-Radar',
+        visualizationHint:
+          'Vergleiche die NY-Telephone-Studie (3.900× „Ich“) mit aufrichtigem Interesse im Gespräch.',
+        extraVisualizations: [
+          {
+            title: 'Das Geburtstags-Kalender-System (S. 91) & Beziehungs-Tresor',
+            hint: 'Klicke oben auf „Geburtstags-System (S. 91)“ für den 4-Schritt-Jahres-Workflow.',
+            component: NameAndBirthdayVaultLab,
+          },
+        ],
+        practicalApplication: {
+          title: 'Regel 1 (Teil 2) in den Alltag einbauen — ohne dich zu verstellen',
+          steps: [
+            'Installiere Carnegies Geburtstags-System (S. 91): Frage neue Kontakte und Freunde nach ihrem Geburtstag, notiere ihn direkt und übertrage alle Daten jeden Januar in deinen Kalender.',
+            'Schalte beim Begrüßen auf volle Herzlichkeit (wie am Telefon mit „Hallo!“ voller Freude) — egal ob Geschäftsführung oder Verkaufspersonal (Edward Sykes Jr., Roosevelt).',
+            'Erinnere dich an die 3.900×-„Ich“-Studie: Starte Gespräche mit echtem Interesse an dem, was dein Gegenüber gerade bewegt (Familie, Hobbys, Erfolge).',
+            'Publilius Syrus (S. 96): Interesse ist keine Einbahnstraße — aufrichtiges Interesse nützt beiden Seiten und muss immer ehrlich gemeint sein.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Man kann mehr Freundschaften schließen, indem man sich für einen Menschen interessiert, als zu versuchen, sein Interesse für einen selbst zu wecken.',
+            pageOrContext: 'S. 84 · Hund Tippy (2 Monate vs. 2 Jahre · Markierung)',
+          },
+          {
+            quote:
+              'Die New York Telephone Company hat eine detaillierte Studie zu Telefongesprächen durchgeführt, um herauszufinden, welches Wort am häufigsten benutzt wird. Sie haben es sicher schon erraten: das Wort »Ich«. Es wurde in 500 Anrufen 3900-mal verwendet.',
+            pageOrContext: 'S. 84 · NY-Telephone-Studie & Gruppenfoto-Effekt (Markierung)',
+            note: 'Wenn du ein Gruppenfoto siehst, suchst du instinktiv zuerst dein eigenes Gesicht.',
+          },
+          {
+            quote:
+              'Der Mensch, dem seine Mitmenschen nichts bedeuten, hat im Leben die größten Schwierigkeiten und fügt anderen das größte Unrecht zu. Es sind solche Menschen, die alle menschlichen Misserfolge verursachen.',
+            pageOrContext: 'S. 85 · Alfred Adler, „Wozu leben wir?“ (doppelt markiert)',
+          },
+          {
+            quote:
+              'Roosevelt rief persönlich bei seinem Kammerdiener James Amos an, um dessen Frau auf eine Virginiawachtel direkt vor dem Haus hinzuweisen.',
+            pageOrContext: 'S. 87–88 · Theodore Roosevelt (Markierung)',
+            note: 'Wahre Sympathie zeigt sich in aufmerksamen Kleinigkeiten gegenüber jedem Menschen.',
+          },
+          {
+            quote:
+              'Der Duke of Windsor verbrachte Monate damit, Spanisch zu lernen, um seine Reden in Südamerika in der Landessprache halten zu können.',
+            pageOrContext: 'S. 90–91 · Wir alle mögen es, wenn Menschen uns bewundern (Markierung)',
+          },
+          {
+            quote:
+              'Jeden Januar übertrage ich die Geburtstage in meinen Jahreskalender und gratuliere pünktlich. Häufig bin ich der einzige Mensch, der an diesen Geburtstag gedacht hat.',
+            pageOrContext: 'S. 91 · Carnegies Geburtstags-System (komplett markiert)',
+          },
+        ],
+        quizIds: ['wfg-q-ich-slider', 'wfg-q-t2-rules-connect'],
+      },
+    },
+    {
+      id: 'wfg-t2-ch-2-laecheln',
+      number: 5,
+      title: 'Teil 2 · Kap. 2: Der erste Eindruck ist entscheidend',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Lächeln & William James (S. 97–105)',
+      oneLiner:
+        'Ein aufrichtiges Lächeln kostet nichts, öffnet Türen schneller als jeder Doktortitel — und laut William James regulierst du über bewusste Handlung & Haltung direkt dein Gefühl.',
+      bullets: [
+        'System 6 (Ausstrahlung & Mentale Steuerung): Charles Schwabs Lächeln war „eine Million Dollar wert“; ein Lächeln sagt ohne Worte: „Ich mag Sie. Sie machen mich glücklich. Ich freue mich, Sie zu sehen.“ (Dr. Sprouls Wartezimmer-Baby & Kaufhaus-Personalchefin: Lächeln schlägt Philosophie-Doktortitel).',
+        'Phone Power (S. 98): Man hört ein Lächeln sofort in deiner Stimme am Telefon (Robert Cryer gewinnt damit einen hochbegehrten Doktoranden).',
+        'William James’ Body-First-Prinzip (S. 101 · ausführlich markiert): Gefühle lassen sich nicht direkt per Willen befehlen, wohl aber Handlungen! Wer sich aufrecht hinsetzt, lächelt, summt und handelt, als wäre er gut gelaunt, steuert seine Stimmung indirekt um.',
+        'Shakespeare & innere Verfasstheit (S. 102): Glück hängt nicht von äußeren Umständen ab, sondern davon, wie wir über sie denken („Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu“) + Steinhardts 1-Wochen-Lächel-Experiment → Regel 2 (Teil 2): Lächeln Sie.',
+      ],
+      relatedSystemIds: ['sys-smile-mindset'],
+      deepDive: {
+        visualization: SmileActionEmotionLab,
+        visualizationTitle: 'System 6 im Kapitel: William James’ „Handlung → Gefühl“-Schleife & Phone Power',
+        visualizationHint:
+          'Schalte zwischen „Auf Laune warten“ und „Handlung zuerst“ um und vergleiche Finsterblick vs. Lächeln.',
+        practicalApplication: {
+          title: 'Regel 2 (Teil 2) als 7-Tage-Experiment (wie William B. Steinhardt, S. 99–100)',
+          steps: [
+            'Morgen-Reset nach William James: Setze dich bewusst aufrecht hin, lächle im Spiegel und handle so, als wärst du bereits gut gelaunt.',
+            'Phone Power aktivieren: Lächle jedes Mal kurz vor dem Abnehmen eines Telefonats oder vor dem Start eines Video-Calls — deine Stimme klingt sofort wärmer.',
+            'Wartezimmer-Effekt nutzen: Lächle heute 3 fremde Menschen (Kasse, Büro, Nachbarschaft) aufrichtig an und beobachte den Reflex.',
+            'Shakespeare-Check bei Frust (S. 102): Prüfe deine Gedanken — nicht die Lage selbst, sondern deine Bewertung macht sie gut oder schlecht.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Charles Schwab sagte einmal, sein Lächeln sei eine Million Dollar wert gewesen … denn seine Persönlichkeit, sein Charme und seine Fähigkeit, Sympathien zu gewinnen, waren vermutlich der wahre Grund für seinen Erfolg.',
+            pageOrContext: 'S. 97 · Charles Schwab (Markierung)',
+          },
+          {
+            quote:
+              'Mit einem Lächeln sagt man: »Ich mag Sie. Sie machen mich glücklich. Ich freue mich, Sie zu sehen.«',
+            pageOrContext: 'S. 97–98 · Signalwirkung, Hunde & Baby im Wartezimmer (Markierung)',
+          },
+          {
+            quote:
+              'Die Personalleiterin eines großen New Yorker Kaufhauses stellt lieber eine Verkaufsperson ohne Schulabschluss mit einem gewinnenden Lächeln ein als jemanden mit einem Philosophie-Doktortitel, der finster dreinschaut.',
+            pageOrContext: 'S. 98 · Lächeln schlägt finsteren Doktortitel (Markierung)',
+          },
+          {
+            quote:
+              '»Phone Power« — Lächeln Sie beim Telefonieren: Ihr Lächeln ist in Ihrer Stimme hörbar.',
+            pageOrContext: 'S. 98 · Robert Cryer & Telefon-Ausstrahlung (Markierung)',
+          },
+          {
+            quote:
+              'Indem wir die Handlung beeinflussen, die unmittelbarer von dem Willen kontrolliert wird, können wir indirekt das Gefühl regulieren, das nicht vom Willen kontrolliert werden kann. Um gute Laune zu provozieren, hilft es, sich fröhlich aufrecht hinzusetzen, und so zu handeln und zu sprechen, als seien wir bereits gut gelaunt.',
+            pageOrContext: 'S. 101 · William James (ausführlich markiert)',
+            note: 'Handlung zuerst → Gefühl folgt nach!',
+          },
+          {
+            quote:
+              'Glücklichsein hängt von unserer inneren Verfasstheit ab … »Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu.«',
+            pageOrContext: 'S. 102 · Mentale Grundhaltung & Shakespeare (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-william-james', 'wfg-q-t2-rules-connect'],
+      },
+    },
+    {
+      id: 'wfg-t2-ch-3-namen',
+      number: 6,
+      title: 'Teil 2 · Kap. 3: Merken Sie sich Namen',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Die Magie des eigenen Namens (S. 106–114)',
+      oneLiner:
+        'Der eigene Name ist für jeden Menschen der süßeste Klang der Welt: Ihn sich zu merken ist ein subtiles, hochwirksames Kompliment — ihn zu vergessen ein klarer Minuspunkt.',
+      bullets: [
+        'System 5 (Sympathie-Magnet — Teil 2): Jim Farley kannte 50.000 Personen mit Vornamen („sich anstrengen“: Name + Familie, Beruf & Interessen abspeichern) — und wurde dadurch Kampagnenmanager für Franklin D. Roosevelt.',
+        'Ergänzt System 3 (Stille Wertschätzung): Sich mit Leichtigkeit an einen Namen zu erinnern wirkt wie ein subtiles, aber sehr effektives Kompliment; ihn zu vergessen oder falsch zu schreiben ist ein deutlicher Minuspunkt (S. 108).',
+        'Andrew Carnegie & FDR: Schon als Kind benannte Carnegie Kaninchen nach Nachbarskindern (→ kostenloses Futter), später taufte er sein Hüttenwerk „Edgar Thomson Stahlwerk“; FDR merkte sich Namen von Lieferanten, Kofferträgern & einem schüchternen Mechaniker.',
+        'Praxis-Technik (S. 113–114): Napoleon III. 4-Schritte-Namens-System (nachfragen → buchstabieren → wiederholen & verknüpfen → aufschreiben, visuell einprägen, Zettel zerreißen) & Ken Nottingham („Hallo Eunice“) → Regel 3 (Teil 2): Denken Sie daran, dass der eigene Name für jeden Menschen Musik in seinen Ohren ist.',
+      ],
+      relatedSystemIds: ['sys-sympathy-magnet', 'sys-appreciation-engine'],
+      deepDive: {
+        visualization: NameAndBirthdayVaultLab,
+        visualizationTitle: 'System 5 im Kapitel: Der Namens-Tresor (Napoleon III. & Jim Farley)',
+        visualizationHint:
+          'Klicke alle 4 Schritte der Napoleon-III.-Technik durch und prüfe die 3 Buch-Beweise.',
+        practicalApplication: {
+          title: 'Napoleon III. & Jim Farleys 4-Schritte-Namens-Training',
+          steps: [
+            'Hör wirklich hin & frag sofort nach: „Entschuldigung, ich habe Ihren Namen nicht genau verstanden — wie sprechen Sie ihn aus?“',
+            'Bei ungewöhnlichen Namen freundlich buchstabieren lassen (Sid Levy bei „Nicodemus Papadopoulos“).',
+            'Wiederhole den Namen im Gespräch 2–3× natürlich und verknüpfe ihn mit Gesicht, Tätigkeit und 1 Detail (Farley-Methode).',
+            'Schreib den Namen danach kurz auf, präge dir das Schriftbild ein (Auge + Ohr) und nutze Namen bewusst im Alltag — vom Kellner bis zur Geschäftsführerin („Hallo Eunice“).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Jim Farley kannte 50.000 Personen mit ihrem Vornamen. Sein Geheimnis: »sich anstrengen« — vollständigen Namen sowie Fakten über Familie, Tätigkeit und Ansichten beim Kennenlernen merken.',
+            pageOrContext: 'S. 106–107 · Jim Farley (Markierung)',
+          },
+          {
+            quote:
+              'Wenn man sich mit Leichtigkeit an einen Namen erinnert, ist das für das Gegenüber wie ein subtiles aber sehr effektives Kompliment. Ihn zu vergessen oder falsch zu schreiben stellt hingegen einen deutlichen Minuspunkt dar.',
+            pageOrContext: 'S. 108 · Subtiles Kompliment vs. Minuspunkt (Markierung)',
+          },
+          {
+            quote:
+              'Andrew Carnegie begriff früh die Bedeutung, die Menschen ihrem eigenen Namen beimessen — erst bei Kaninchen für Nachbarskinder, später beim »Edgar Thomson Stahlwerk«.',
+            pageOrContext: 'S. 109–110 · Andrew Carnegie (Markierung)',
+          },
+          {
+            quote:
+              'Welche Magie in einem Namen steckt … Durch den Namen unterscheiden wir uns von anderen Personen, wir sind Individuen. Die Nennung des Namens kann Wunder wirken – ob wir es mit einem Kellner oder einer Geschäftsführerin zu tun haben.',
+            pageOrContext: 'S. 114 · Einzigartigkeit & Regel 3 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-farley-slider', 'wfg-q-napoleon-names', 'wfg-q-t2-rules-connect'],
+      },
+    },
+    {
+      id: 'wfg-t2-ch-4-zuhoeren',
+      number: 7,
+      title: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Ungeteilte Aufmerksamkeit & Deeskalation (S. 115–125)',
+      oneLiner:
+        'Um als brillanter Gesprächspartner zu gelten, musst du kaum selbst reden: Gebanntes, ungeteiltes Zuhören ist eines der schönsten Komplimente — und entwaffnet selbst die wütendsten Kritiker.',
+      bullets: [
+        'System 5 (Sympathie-Magnet — Teil 3) & System 3 (Stilles Kompliment): Beim Botaniker-Dinner redete Carnegie fast nichts, hörte aber stundenlang gebannt zu → der Botaniker nannte ihn „einen der gewandtesten Gesprächspartner“ (Jack Woodford: implizites Kompliment; Harvard-Präsident Eliot: Aufmerksamkeit ganz auf den Sprechenden richten).',
+        'Ergänzt System 2 (Zuhör-Deeskalation bei Konflikten): Abraham Lincoln brauchte bei seinem Nachbarn einfach einen wohlgesonnenen Zuhörer; Julian Detmer entwaffnete einen kochenden Kunden durch stilles Zuhören (→ größte Bestellung aller Zeiten); ein NY-Telephone-Querulant zahlte nach 4 Zuhör-Treffen freiwillig alles.',
+        'Sigmund Freud & Millie Esposito: Konzentrierte, warme Aufmerksamkeit ohne Unterbrechen („weil du alles aus der Hand legst“) ist heute extrem selten — Dauer-Redner über sich selbst gelten dagegen als hoffnungslose Langweiler (Dr. Nicholas Murray Butler).',
+        'Das 100×-Prinzip (S. 125 · markiert): Dein Gegenüber interessiert sich hundertmal mehr für sich, seine Wünsche und Probleme (Zahnschmerzen) als für deine (Hungersnot in China) → Regel 4 (Teil 2): Seien Sie ein guter Zuhörer oder eine gute Zuhörerin. Ermuntern Sie Ihr Gegenüber, von sich zu erzählen.',
+      ],
+      relatedSystemIds: ['sys-sympathy-magnet', 'sys-deescalation-perspective', 'sys-appreciation-engine'],
+      deepDive: {
+        visualization: IvsYouConversationRadar,
+        visualizationTitle: 'System 5 & 2 im Kapitel: Der „Ich-vs.-Du“-Gesprächs- & Deeskalations-Radar',
+        visualizationHint:
+          'Spiele alle 3 Fälle (Botaniker, wütender Kunde Detmer, NY-Telephone-Querulant) zwischen Ego- und Zuhör-Modus durch.',
+        practicalApplication: {
+          title: 'Regel 4 (Teil 2) in Gesprächen & Konflikten anwenden',
+          steps: [
+            'Alles aus der Hand legen (Millie Esposito & Sigmund Freud): Handy weg, Augenkontakt, volle Präsenz — zeige durch Körpersprache, dass dein Gegenüber gerade Nummer 1 ist.',
+            'Nie mitten im Satz unterbrechen: Wenn dir eine eigene Geschichte einfällt, schluck sie kurz herunter und frag stattdessen vertiefend nach.',
+            'Bei Wut oder Kummer zuerst Ventil öffnen (Lincoln, Detmer, NY-Telephone): Lass verärgerte Kunden, Kollegen oder Freunde komplett aussprechen, bevor du überhaupt antwortest.',
+            'Stelle Fragen, die der andere gern beantwortet: Ermuntere dein Gegenüber, über sich, seine Projekte und Erfolge zu erzählen (100×-Prinzip, S. 125).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Aufmerksames Zuhören ist eines der schönsten Komplimente, die man einem Menschen machen kann. Jack Woodford: »Nur wenige Menschen sind immun gegen das implizite Kompliment, wenn man ihnen gebannt zuhört.« … Er hielt mich für einen gewandten Gesprächspartner, dabei habe ich ihm eigentlich nur aufmerksam zugehört.',
+            pageOrContext: 'S. 116 · Botaniker-Dinner & Jack Woodford (Markierung)',
+          },
+          {
+            quote:
+              'Es gibt kein Geheimnis eines erfolgreichen geschäftlichen Gesprächs … Es ist extrem wichtig, die Aufmerksamkeit ganz und gar auf die oder den Sprechenden zu richten. Nichts ist schmeichelhafter.',
+            pageOrContext: 'S. 117 · Charles W. Eliot, Harvard-Präsident (Markierung)',
+          },
+          {
+            quote:
+              'Er brauchte eigentlich nur einen freundlichen, wohlgesonnenen Zuhörer, bei dem er sich aussprechen konnte. Wenn wir in einer schwierigen Situation sind, ist das alles, was wir uns wünschen. Meist ist es genau das, was eine verärgerte Kundin, ein unzufriedener Mitarbeiter oder eine Freundin mit Kummer braucht.',
+            pageOrContext: 'S. 123–124 · Lincoln & Deeskalation durch Zuhören (Markierung)',
+          },
+          {
+            quote:
+              'Denken Sie daran, dass die Person, mit der Sie sprechen, hundertmal mehr an ihrer eigenen Person, ihren Wünschen und Problemen interessiert ist als an Ihnen und Ihren Problemen.',
+            pageOrContext: 'S. 125 · Das 100×-Prinzip & Zahnschmerzen-Vergleich (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-listening-deescalation', 'wfg-q-ich-slider', 'wfg-q-t2-rules-connect'],
+      },
+    },
   ],
   systems: [
     {
@@ -382,9 +639,9 @@ const wieManFreundeGewinntBook: BookDefinition = {
     {
       id: 'sys-deescalation-perspective',
       badge: 'SYSTEM 02',
-      title: 'Schubladen-Filter, Selbstfokus & Perspektivwechsel',
-      tagline: 'Konflikte deeskalieren & die Welt durch die Augen des anderen sehen',
-      chapterNumbers: [1, 3],
+      title: 'Schubladen-Filter, Perspektivwechsel & Zuhör-Deeskalation',
+      tagline: 'Konflikte deeskalieren, Wut ausreden lassen & die Welt durch fremde Augen sehen',
+      chapterNumbers: [1, 3, 7],
       chapterContributions: [
         {
           chapterNumber: 1,
@@ -398,25 +655,39 @@ const wieManFreundeGewinntBook: BookDefinition = {
           contribution:
             'Henry Fords Erfolgsgeheimnis (eigene + fremde Warte zugleich sehen), Owen D. Young & Carnegies Ballsaal-Verhandlung.',
         },
+        {
+          chapterNumber: 7,
+          chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens — Regel 4',
+          contribution:
+            'Zuhör-Deeskalation: Lincoln bei seinem Nachbarn, Julian Detmers wütender Kunde (→ Rekord-Bestellung) & NY-Telephone-Querulant (zahlt nach 4 Zuhör-Treffen freiwillig alles).',
+        },
       ],
       oneLiner:
-        'Charakter und Einfluss entstehen durch echten Perspektivwechsel: erst Zorn zurückhalten (Kap. 1) und dann jede Situation konsequent durch die Augen des anderen betrachten (Kap. 3).',
+        'Konflikte lösen sich nicht durch Gegenangriff, sondern in drei Stufen: eigenen Zorn zurückhalten (Kap. 1), das Gegenüber komplett aussprechen lassen (Teil 2 Kap. 4) und die Lage durch seine Augen sehen (Kap. 3).',
       bullets: [
         'Lincolns Schubladen-Filter & Mark Twains Briefe (Kap. 1): Dampf ablassen, aber scharfe Nachrichten niemals abschicken.',
-        'Selbstfokus & Benjamin Franklin (Kap. 1): Vor der eigenen Tür kehren und über niemanden schlecht sprechen.',
         'Henry Fords Erfolgsgeheimnis (Kap. 3, S. 69): Die Dinge sowohl aus der Warte des anderen als auch aus der eigenen betrachten.',
-        'Owen D. Young (Kap. 3, S. 78): Wer sich selbstlos in andere hineinversetzen kann, ist praktisch konkurrenzlos.',
+        'Zuhör-Deeskalation (Teil 2 · Kap. 4, S. 119–124): Verärgerte Kunden, unzufriedene Mitarbeiter oder Freunde mit Kummer brauchen zuerst einen wohlgesonnenen Zuhörer (Detmer, NY-Telephone, Lincoln).',
+        'Selbstfokus & Benjamin Franklin (Kap. 1): Vor der eigenen Tür kehren und über niemanden schlecht sprechen.',
       ],
       deepDive: {
         visualization: LincolnDrawerFilterLab,
         visualizationTitle: 'Lincolns Schubladen-Filter (3-Stufen-Rewriter)',
         visualizationHint:
           'Schiebe den Regler von der Impuls-Reaktion über die Schubladen-Pause bis zum Carnegie-Move.',
+        extraVisualizations: [
+          {
+            title: 'Zuhör-Deeskalation bei wütenden Kunden & Konflikten (Teil 2 · Kap. 4)',
+            hint: 'Teste Detmer & den NY-Telephone-Querulanten im Ego-Modus vs. Zuhör-Modus.',
+            component: IvsYouConversationRadar,
+          },
+        ],
         practicalApplication: {
-          title: 'Das 3-Schritt-Perspektiv-Protokoll (Kap. 1 + 3)',
+          title: 'Das 4-Schritt-Deeskalations-Protokoll (Kap. 1 + 3 + Teil 2 Kap. 4)',
           steps: [
-            'Schubladen-Pause (Kap. 1): Bei Ärger Nachricht/Reaktion 24 Stunden zurückhalten (Lincoln-Meade-Prinzip).',
-            'Henry-Ford-Doppelblick (Kap. 3): Notiere vor jedem wichtigen Gespräch zuerst die Ziele, Ängste und Vor-/Nachteile deines Gegenübers.',
+            'Schubladen-Pause (Kap. 1): Bei Ärger Nachricht/Reaktion zurückhalten (Lincoln-Meade-Prinzip).',
+            'Ventil öffnen durch stilles Zuhören (Teil 2 · Kap. 4): Lass wütende Kunden oder gestresste Menschen ohne Unterbrechung komplett aussprechen (Detmer & NY-Telephone).',
+            'Henry-Ford-Doppelblick (Kap. 3): Notiere vor der Antwort die Ziele, Ängste und Vor-/Nachteile deines Gegenübers.',
             'Vertrauens-Reset (Bob Hoover): Schenke nach Fehlern Würde und Vertrauen statt Demütigung.',
           ],
         },
@@ -431,24 +702,25 @@ const wieManFreundeGewinntBook: BookDefinition = {
             pageOrContext: 'Kap. 1 · S. 43 · Benjamin Franklin (Markierung)',
           },
           {
-            quote: 'Ein großer Mensch zeigt seine Größe darin, wie er den kleinen Mann behandelt.',
-            pageOrContext: 'Kap. 1 · S. 43 · Carlyle (Markierung)',
-          },
-          {
             quote:
               'Wenn es ein Erfolgsgeheimnis gibt, dann liegt es in der Fähigkeit, die Perspektive der anderen Person einzunehmen und die Dinge sowohl aus ihrer Warte als auch aus der eigenen zu betrachten.',
             pageOrContext: 'Kap. 3 · S. 69 · Henry Ford (Markierung)',
           },
+          {
+            quote:
+              'Er brauchte eigentlich nur einen freundlichen, wohlgesonnenen Zuhörer, bei dem er sich aussprechen konnte. Meist ist es genau das, was eine verärgerte Kundin, ein unzufriedener Mitarbeiter oder eine Freundin mit Kummer braucht.',
+            pageOrContext: 'Teil 2 · Kap. 4 · S. 123–124 (Markierung)',
+          },
         ],
-        quizIds: ['wfg-q-hoover', 'wfg-q-verstehen-franklin', 'wfg-q-hotel-ford'],
+        quizIds: ['wfg-q-hoover', 'wfg-q-verstehen-franklin', 'wfg-q-hotel-ford', 'wfg-q-listening-deescalation'],
       },
     },
     {
       id: 'sys-appreciation-engine',
       badge: 'SYSTEM 03',
-      title: 'Der Motivations-Motor: Geltungsdrang, Wertschätzung & Selbstentfaltung',
-      tagline: 'Wie man Menschen durch Anerkennung & Eigenverantwortung innerlich begeistert',
-      chapterNumbers: [2, 3],
+      title: 'Der Motivations-Motor: Geltungsdrang, Wertschätzung & stille Komplimente',
+      tagline: 'Wie offene Anerkennung, Namen merken & gebanntes Zuhören Menschen begeistern',
+      chapterNumbers: [2, 3, 4, 6, 7],
       chapterContributions: [
         {
           chapterNumber: 2,
@@ -462,14 +734,32 @@ const wieManFreundeGewinntBook: BookDefinition = {
           contribution:
             'William Winters Prinzip „Selbstentfaltung ist ein grundlegendes Bedürfnis“ — Eigenverantwortung & eigene Ideen wecken intrinsische Begeisterung (2 Schüsseln Frühstück).',
         },
+        {
+          chapterNumber: 4,
+          chapterTitle: 'Teil 2 · Kap. 1: So sind Sie überall willkommen',
+          contribution:
+            '„Wir alle mögen es, wenn Menschen uns bewundern“ — kleine Aufmerksamkeiten wie Roosevelts Virginiawachtel & das Geburtstags-System.',
+        },
+        {
+          chapterNumber: 6,
+          chapterTitle: 'Teil 2 · Kap. 3: Merken Sie sich Namen',
+          contribution:
+            'Subtiles Kompliment: Sich leicht an den Namen eines Menschen zu erinnern bestätigt seine Einzigartigkeit (Kellner bis Geschäftsführerin).',
+        },
+        {
+          chapterNumber: 7,
+          chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens',
+          contribution:
+            'Implizites Kompliment (Jack Woodford & Harvard-Präsident Eliot): Gebanntes, ungeteiltes Zuhören ist eine der schmeichelhaftesten Formen von Anerkennung.',
+        },
       ],
       oneLiner:
-        'Menschen dürsten nach Bedeutung (Kap. 2) und Selbstentfaltung (Kap. 3): Wer sie ehrlich wertschätzt und ihnen Eigenverantwortung gibt, verwandelt Widerstand in freiwillige Begeisterung.',
+        'Menschen dürsten nach Bedeutung (Kap. 2) und Selbstentfaltung (Kap. 3) — und die stärkste Wertschätzung passiert oft lautlos: durch gemerkte Namen (Teil 2 Kap. 3), Geburtstage (Teil 2 Kap. 1) und gebanntes Zuhören (Teil 2 Kap. 4).',
       bullets: [
         '8 Grundwünsche (Kap. 2, S. 50–51): Fast alle werden im Alltag erfüllt, nur Nr. 8 („Das Gefühl, wichtig zu sein“) hungert chronisch.',
-        'Wechselwirkung (Ziegfeld, Kap. 2): Aufrichtige Anerkennung nährt das Selbstvertrauen und hebt Menschen über sich hinaus.',
         'Klare Grenze (Kap. 2): Wertschätzung (herzlich, uneigennützig, Emerson-Haltung) vs. Schmeichelei (eigennütziges Falschgeld).',
         'Selbstentfaltung (Kap. 3, S. 81): Lass andere selbst gestalten und spüren, es sei ihre eigene Idee — dann essen sie freiwillig „zwei Schüsseln“.',
+        'Die zwei stillen Komplimente (Teil 2 · Kap. 3 & 4): Einen Namen leicht zu erinnern (S. 108) und gebannt zuzuhören (Jack Woodford, S. 116) stillen das Bedürfnis nach Bedeutung ganz ohne großes Pathos.',
       ],
       deepDive: {
         visualization: DesiresAndImportanceRadar,
@@ -484,11 +774,11 @@ const wieManFreundeGewinntBook: BookDefinition = {
           },
         ],
         practicalApplication: {
-          title: 'Anerkennung + Selbstentfaltung kombinieren (Kap. 2 + 3)',
+          title: 'Offene + stille Anerkennung kombinieren (Teil 1 & Teil 2)',
           steps: [
-            'Schalte deine 95 % Selbstbeschäftigung ab und finde mit Emersons Brille 1 echte Stärke an deinem Gegenüber.',
-            'Lobe konkret und aufrichtig — niemals mit hohler Schmeichelei.',
-            'Übergib bei Projekten oder in der Familie bewusst Verantwortung & Gestaltungsspielraum, statt alles vorzukauen (Selbstentfaltung, S. 81).',
+            'Schalte deine 95 % Selbstbeschäftigung ab und finde mit Emersons Brille 1 echte Stärke an deinem Gegenüber (Kap. 2).',
+            'Sprich Menschen gezielt mit ihrem Namen an (Teil 2 · Kap. 3) und schenke ihnen beim Zuhören ungeteilte Aufmerksamkeit (Teil 2 · Kap. 4).',
+            'Übergib bei Projekten oder in der Familie bewusst Gestaltungsspielraum, statt alles vorzukauen (Selbstentfaltung, Kap. 3).',
           ],
         },
         highlights: [
@@ -497,20 +787,27 @@ const wieManFreundeGewinntBook: BookDefinition = {
             pageOrContext: 'Kap. 2 · S. 50 (John Dewey)',
           },
           {
-            quote: 'Ziegfeld wusste um die Wechselwirkung von Anerkennung und Selbstvertrauen.',
-            pageOrContext: 'Kap. 2 · S. 59',
-          },
-          {
             quote:
               'Jeder Mensch, dem ich begegne, ist mir auf irgendeine Weise überlegen. Und ich kann von ihm lernen.',
             pageOrContext: 'Kap. 2 · S. 63 (Ralph Waldo Emerson)',
           },
           {
-            quote: 'Selbstentfaltung ist ein grundlegendes Bedürfnis',
-            pageOrContext: 'Kap. 3 · S. 81 (William Winter)',
+            quote:
+              'Wenn man sich mit Leichtigkeit an einen Namen erinnert, ist das für das Gegenüber wie ein subtiles aber sehr effektives Kompliment.',
+            pageOrContext: 'Teil 2 · Kap. 3 · S. 108 (Markierung)',
+          },
+          {
+            quote:
+              'Nur wenige Menschen sind immun gegen das implizite Kompliment, wenn man ihnen gebannt zuhört.',
+            pageOrContext: 'Teil 2 · Kap. 4 · S. 116 (Jack Woodford · Markierung)',
           },
         ],
-        quizIds: ['wfg-q-schwab-rockefeller', 'wfg-q-appreciation-vs-flattery', 'wfg-q-ch2-connect'],
+        quizIds: [
+          'wfg-q-schwab-rockefeller',
+          'wfg-q-appreciation-vs-flattery',
+          'wfg-q-napoleon-names',
+          'wfg-q-ch2-connect',
+        ],
       },
     },
     {
@@ -573,6 +870,139 @@ const wieManFreundeGewinntBook: BookDefinition = {
           },
         ],
         quizIds: ['wfg-q-anderson-vermylen', 'wfg-q-hotel-ford', 'wfg-q-ch3-connect'],
+      },
+    },
+    {
+      id: 'sys-sympathy-magnet',
+      badge: 'SYSTEM 05',
+      title: 'Der Sympathie-Magnet: Aufrichtiges Interesse, Namen & Zuhören',
+      tagline: 'Wie du die „Ich“-Falle verlässt und in jedem Gespräch echte Verbundenheit schaffst',
+      chapterNumbers: [4, 6, 7],
+      chapterContributions: [
+        {
+          chapterNumber: 4,
+          chapterTitle: 'Teil 2 · Kap. 1: So sind Sie überall willkommen',
+          contribution:
+            'Hund Tippy (2 Monate vs. 2 Jahre), 3.900× „Ich“ in 500 Anrufen, Alfred Adler, Roosevelts Virginiawachtel & Carnegies Geburtstags-Kalender-System (S. 91).',
+        },
+        {
+          chapterNumber: 6,
+          chapterTitle: 'Teil 2 · Kap. 3: Merken Sie sich Namen',
+          contribution:
+            'Jim Farley (50.000 Vornamen), Andrew Carnegies Kaninchen & „Edgar Thomson Stahlwerk“, Napoleon III. 4-Schritte-System & „Hallo Eunice“.',
+        },
+        {
+          chapterNumber: 7,
+          chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens',
+          contribution:
+            'Botaniker-Dinner, Harvard-Präsident Eliot, Sigmund Freud & das 100×-Prinzip (eigene Zahnschmerzen vs. Hungersnot in China).',
+        },
+      ],
+      oneLiner:
+        'Drei Kapitel greifen wie Zahnräder ineinander: Wer statt „Ich“ aufrichtiges Interesse zeigt (Kap. 1), Namen & Geburtstage speichert (Kap. 1 & 3) und gebannt zuhört (Kap. 4), wird überall willkommen sein.',
+      bullets: [
+        'Die Ego-Falle (Teil 2 · Kap. 1 & 4): 3.900× „Ich“ in 500 Anrufen (S. 84) + Menschen sind 100× mehr an sich & ihren Problemen interessiert als an deinen (S. 125).',
+        'Alfred Adler (Teil 2 · Kap. 1, S. 85): Desinteresse an Mitmenschen ist die Wurzel der größten Lebensschwierigkeiten und aller menschlichen Misserfolge.',
+        'Namens- & Geburtstags-System (Teil 2 · Kap. 1 & 3): Geburtstage im Januar übertragen (S. 91) + Napoleon III. 4-Schritte-Technik (nachfragen, buchstabieren, wiederholen, aufschreiben) & Farleys 50.000 Vornamen.',
+        'Gebanntes Zuhören (Teil 2 · Kap. 4): Charles W. Eliot & Botaniker-Abendessen — ungeteilte Aufmerksamkeit lässt dich als brillanten Gesprächspartner wirken.',
+      ],
+      deepDive: {
+        visualization: IvsYouConversationRadar,
+        visualizationTitle: 'Der „Ich-vs.-Du“-Gesprächs-Radar (3.900× „Ich“ & 100×-Prinzip)',
+        visualizationHint:
+          'Wechsle zwischen Ego-Modus und Zuhör-Modus in 3 realen Carnegie-Szenarien.',
+        extraVisualizations: [
+          {
+            title: 'Der Namens- & Beziehungs-Tresor (Napoleon III. + Geburtstags-System)',
+            hint: 'Trainiere die 4-Schritte-Namens-Technik und das Jahres-Geburtstags-System.',
+            component: NameAndBirthdayVaultLab,
+          },
+        ],
+        practicalApplication: {
+          title: 'Das 3-Säulen-Sympathie-System für jede Begegnung',
+          steps: [
+            'Vor dem Gespräch: Schalte den „Ich“-Impuls (3.900×-Falle) aus und frage dich, was dein Gegenüber gerade bewegt (100×-Prinzip).',
+            'Beim Kennenlernen: Nutze Napoleon III. (nachfragen → buchstabieren → wiederholen → notieren) + notiere Geburtstag & 1 persönliches Detail.',
+            'Im Gespräch: Leg alles aus der Hand, unterbrich niemals und stelle Fragen, die der andere gern beantwortet (Eliot & Botaniker).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Man kann mehr Freundschaften schließen, indem man sich für einen Menschen interessiert, als zu versuchen, sein Interesse für einen selbst zu wecken.',
+            pageOrContext: 'Teil 2 · Kap. 1 · S. 84',
+          },
+          {
+            quote:
+              'Der Mensch, dem seine Mitmenschen nichts bedeuten, hat im Leben die größten Schwierigkeiten und fügt anderen das größte Unrecht zu.',
+            pageOrContext: 'Teil 2 · Kap. 1 · S. 85 (Alfred Adler)',
+          },
+          {
+            quote:
+              'Die Nennung des Namens kann Wunder wirken – ob wir es mit einem Kellner oder einer Geschäftsführerin zu tun haben.',
+            pageOrContext: 'Teil 2 · Kap. 3 · S. 114',
+          },
+          {
+            quote:
+              'Denken Sie daran, dass die Person, mit der Sie sprechen, hundertmal mehr an ihrer eigenen Person, ihren Wünschen und Problemen interessiert ist als an Ihnen und Ihren Problemen.',
+            pageOrContext: 'Teil 2 · Kap. 4 · S. 125',
+          },
+        ],
+        quizIds: ['wfg-q-ich-slider', 'wfg-q-farley-slider', 'wfg-q-napoleon-names', 'wfg-q-t2-rules-connect'],
+      },
+    },
+    {
+      id: 'sys-smile-mindset',
+      badge: 'SYSTEM 06',
+      title: 'Ausstrahlung & Mentale Steuerung: Lächeln & Handlung → Gefühl',
+      tagline: 'Wie Haltung, Lächeln & Denken deine Stimmung und deinen ersten Eindruck steuern',
+      chapterNumbers: [5],
+      chapterContributions: [
+        {
+          chapterNumber: 5,
+          chapterTitle: 'Teil 2 · Kap. 2: Der erste Eindruck ist entscheidend — Regel 2',
+          contribution:
+            'Charles Schwabs 1-Mio.-$-Lächeln, Dr. Sprouls Wartezimmer-Baby, Kaufhaus-Personalchefin, Phone Power, William James (Handlung reguliert Gefühl) & Shakespeares Denk-Prinzip.',
+        },
+      ],
+      oneLiner:
+        'Warte nicht auf gute Laune, um zu lächeln — nutze William James’ Body-First-Hebel: Kontrolliere deine Handlung, Haltung und Stimme („Phone Power“), und deine Stimmung sowie dein Umfeld ziehen nach.',
+      bullets: [
+        'Nonverbale Botschaft (S. 97–98): Ein echtes Lächeln sagt „Ich mag Sie, ich freue mich, Sie zu sehen“ — stärker als ein Doktortitel mit finsterer Miene.',
+        'Phone Power (S. 98): Ein Lächeln ist sogar am Telefon in der Stimme hörbar (Robert Cryer gewinnt seinen Wunschkandidaten).',
+        'William James (S. 101): Gefühle gehorchen dem Willen nicht direkt, Handlungen schon — aufrecht sitzen, lächeln, pfeifen und so sprechen, als wäre man gut gelaunt, reguliert das Gefühl indirekt.',
+        'Shakespeare & Steinhardt (S. 99–102): „Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu“ — Steinhardts 1-Wochen-Lächel-Experiment beendete 18 Jahre Morgenmuffel-Dasein.',
+      ],
+      deepDive: {
+        visualization: SmileActionEmotionLab,
+        visualizationTitle: 'William James’ Body-First-Regelkreis & Phone-Power-Vergleich',
+        visualizationHint:
+          'Vergleiche „Auf Laune warten“ vs. „Handlung zuerst“ und schiebe den Regler beim Eindrucks-Vergleich.',
+        practicalApplication: {
+          title: 'Stimmung & Ausstrahlung aktiv steuern (William James + Regel 2)',
+          steps: [
+            'Body-First-Reset: Wenn deine Laune im Keller ist, richte zuerst deinen Rücken auf, entspanne dein Gesicht und handle 2 Minuten so, als wärst du gut gelaunt.',
+            'Phone-Power-Routine: Vor jedem wichtigen Anruf oder Zoom-Call kurz lächeln, bevor du „Hallo“ sagst.',
+            'Gedanken-Check nach Shakespeare (S. 102): Trenne objektive Fakten von deiner Bewertung — deine innere Verfasstheit entscheidet über dein Glück.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Indem wir die Handlung beeinflussen, die unmittelbarer von dem Willen kontrolliert wird, können wir indirekt das Gefühl regulieren, das nicht vom Willen kontrolliert werden kann.',
+            pageOrContext: 'Teil 2 · Kap. 2 · S. 101 (William James)',
+          },
+          {
+            quote: 'Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu.',
+            pageOrContext: 'Teil 2 · Kap. 2 · S. 102 (William Shakespeare)',
+          },
+          {
+            quote:
+              'Mit einem Lächeln sagt man: »Ich mag Sie. Sie machen mich glücklich. Ich freue mich, Sie zu sehen.«',
+            pageOrContext: 'Teil 2 · Kap. 2 · S. 97',
+          },
+        ],
+        quizIds: ['wfg-q-william-james', 'wfg-q-t2-rules-connect'],
       },
     },
   ],
@@ -897,6 +1327,175 @@ const wieManFreundeGewinntBook: BookDefinition = {
           leftSub: 'Verweigert Frühstück',
           right: 'Selbst zubereiten lassen',
           rightSub: 'Selbstentfaltung → isst zwei Schüsseln',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-ich-slider',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-1-interesse',
+      systemId: 'sys-sympathy-magnet',
+      categoryId: 'philosophie',
+      type: 'slider-estimate',
+      prompt:
+        'In einer berühmten Studie der New York Telephone Company wurden 500 Telefongespräche ausgewertet. Wie oft fiel dabei allein das Wort „Ich“?',
+      hint: 'Im Schnitt fast 8-mal pro Telefonat — ein eindrucksvoller Beweis dafür, wie stark Menschen um sich selbst kreisen (S. 84).',
+      min: 500,
+      max: 6000,
+      step: 100,
+      unit: '× „Ich“',
+      targetValue: 3900,
+      tolerance: 500,
+      explanation:
+        '3.900-mal in nur 500 Anrufen! Zusammen mit dem Gruppenfoto-Effekt (man sucht zuerst sich selbst) und dem 100×-Prinzip (S. 125) beweist das: Wer das „Ich“ zurücknimmt und sich aufrichtig für andere interessiert, gewinnt sofort Sympathien.',
+    },
+    {
+      id: 'wfg-q-farley-slider',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-3-namen',
+      systemId: 'sys-sympathy-magnet',
+      categoryId: 'philosophie',
+      type: 'slider-estimate',
+      prompt:
+        'Jim Farley, legendärer Kampagnenmanager von Franklin D. Roosevelt, schwor auf eine einzige Methode: „sich anstrengen“. Wie viele Personen konnte er mit ihrem Vornamen ansprechen?',
+      hint: 'Er fragte beim Kennenlernen nach vollständigem Namen, Familie und Beruf — und baute sich ein gigantisches Gedächtnis-Netzwerk auf (S. 106–107).',
+      min: 5000,
+      max: 100000,
+      step: 1000,
+      unit: 'Vornamen',
+      targetValue: 50000,
+      tolerance: 8000,
+      explanation:
+        'Jim Farley kannte rund 50.000 Personen beim Vornamen! Sich leicht an einen Namen zu erinnern wirkt wie ein subtiles, hochwirksames Kompliment — ihn zu vergessen ist ein deutlicher Minuspunkt (S. 108).',
+    },
+    {
+      id: 'wfg-q-william-james',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-2-laecheln',
+      systemId: 'sys-smile-mindset',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie erklärt Psychologe William James den Zusammenhang zwischen Handlung und Gefühl — und wie verbindet Carnegie das mit Lächeln, „Phone Power“ und Shakespeare?',
+      scenario:
+        'Du bist gestresst, genervt und hast eigentlich überhaupt keine Lust zu lächeln — gleich beginnt aber ein wichtiges Gespräch oder Telefonat.',
+      hint: 'Denke an S. 101–102: Was lässt sich direkt vom Willen kontrollieren, und was nur indirekt?',
+      answerSummary:
+        'William James zeigt: Gefühle lassen sich nicht direkt per Willen befehlen, wohl aber Handlungen. Indem wir bewusst aufrecht sitzen, lächeln und so sprechen, als wären wir gut gelaunt (auch am Telefon via „Phone Power“), regulieren wir unser Gefühl indirekt — unterstützt von Shakespeares Prinzip, dass unser Denken eine Lage erst gut oder schlecht macht.',
+      keyPoints: [
+        'William James (S. 101): Handlung wird unmittelbar vom Willen kontrolliert → über sie regulieren wir indirekt das Gefühl.',
+        'Konkreter Reset: Aufrecht hinsetzen, bewusst lächeln, pfeifen/summen und so handeln & sprechen, als wäre man bereits gut gelaunt.',
+        'Phone Power (S. 98): Ein Lächeln ist selbst am Telefon in der Stimme hörbar (Robert Cryer).',
+        'Shakespeare & innere Verfasstheit (S. 102): „Denn an sich ist nichts gut oder schlecht, das Denken macht es erst dazu.“',
+      ],
+      applicationTip:
+        'Lächle vor dem nächsten Anruf oder Meeting 10 Sekunden bewusst und richte deine Schultern auf — teste die sofortige Wirkung auf deine Stimme und Stimmung.',
+      explanation:
+        'Warte nicht auf gute Laune, um freundlich zu sein: Handle zuerst freundlich, und deine Stimmung sowie die Reaktion deines Gegenübers ziehen nach.',
+    },
+    {
+      id: 'wfg-q-napoleon-names',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-3-namen',
+      systemId: 'sys-sympathy-magnet',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie funktioniert Napoleon III. 4-Schritte-Technik zum Merken von Namen — und warum vergleicht Carnegie den eigenen Namen mit „Musik in den Ohren“?',
+      scenario:
+        'Du lernst auf einer Veranstaltung oder im Job jemanden mit einem ungewohnten Namen kennen und merkst sonst nach 5 Sekunden: „Schon wieder vergessen!“',
+      hint: 'Denke an S. 108–114: Nachfragen, buchstabieren, verknüpfen, Auge + Ohr — plus Andrew Carnegie & „Hallo Eunice“.',
+      answerSummary:
+        'Napoleon III. nutzte 4 Schritte: (1) bei Unklarheit sofort nachfragen, (2) buchstabieren lassen, (3) Namen im Gespräch wiederholen & mit Gesicht/Fakten verknüpfen, (4) danach allein aufschreiben, visuell einprägen und den Zettel zerreißen. Denn der eigene Name steht für unsere Einzigartigkeit — ihn zu nutzen wirkt wie ein subtiles Kompliment.',
+      keyPoints: [
+        '4 Schritte (Napoleon III., S. 113): Nachfragen → Buchstabieren lassen → im Gespräch wiederholen & verknüpfen → aufschreiben (Auge + Ohr) & einprägen.',
+        'Subtiles Kompliment vs. Minuspunkt (S. 108): Namen erinnern = effektives Kompliment; vergessen oder falsch schreiben = deutlicher Minuspunkt.',
+        'Andrew Carnegie (S. 109): Kaninchen nach Nachbarskindern & „Edgar Thomson Stahlwerk“ bewiesen die Macht von Namen.',
+        'Alltags-Magie (S. 114): Funktioniert vom Kellner („Hallo Eunice“) bis zur Geschäftsführerin.',
+      ],
+      applicationTip:
+        'Wiederhole heute bei der nächsten neuen Begegnung den Namen direkt in der Antwort („Freut mich sehr, Frau/Herr …“) und notiere ihn dir danach kurz mit 1 Detail.',
+      explanation:
+        'Die meisten Menschen vergessen Namen nicht wegen schlechten Gedächtnisses, sondern weil sie sich nicht die Mühe machen, genau hinzuhören und den Namen aktiv zu verankern.',
+    },
+    {
+      id: 'wfg-q-listening-deescalation',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-4-zuhoeren',
+      systemId: 'sys-deescalation-perspective',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Warum hielt ein berühmter Botaniker Dale Carnegie für einen brillanten Gesprächspartner — und warum löst ungeteiltes Zuhören selbst schwerste Kundenkonflikte (Detmer, NY Telephone, Lincoln)?',
+      scenario:
+        'Ein wütender Kunde oder eine gestresste Freundin macht dir oder deinem Team heftige Vorwürfe — dein erster Reflex ist sofortige Rechtfertigung.',
+      hint: 'Denke an Jack Woodfords „implizites Kompliment“ (S. 116), Charles W. Eliot (S. 117), Lincoln (S. 123–124) und das 100×-Prinzip (S. 125).',
+      answerSummary:
+        'Carnegie sagte beim Botaniker-Dinner fast nichts, sondern hörte stundenlang gebannt zu (implizites Kompliment). Bei Konflikten (Detmer, NY-Telephone-Querulant, Lincoln) verpufft Wut, sobald Menschen sich bei einem wohlgesonnenen Zuhörer komplett aussprechen dürfen — denn jeder ist 100× mehr an seinen eigenen Problemen interessiert als an unseren.',
+      keyPoints: [
+        'Implizites Kompliment (Jack Woodford & Charles W. Eliot, S. 116–117): Ungeteilte Aufmerksamkeit auf den Sprechenden ist das schmeichelhafteste Kompliment.',
+        'Zuhör-Deeskalation (Detmer & NY-Telephone, S. 119–122): Ohne Gegenargumente ausreden lassen verwandelt wütende Kritiker in loyale Partner.',
+        'Lincoln & schwierige Situationen (S. 123–124): Verärgerte Kunden, unzufriedene Mitarbeiter oder Freunde mit Kummer brauchen meist schlicht jemanden, bei dem sie sich aussprechen können.',
+        '100×-Prinzip (S. 125): Die eigenen Zahnschmerzen wiegen für das Gegenüber hundertmal schwerer als eine Hungersnot in China.',
+      ],
+      applicationTip:
+        'Wenn dich jemand kritisiert oder Kummer hat: Leg alles aus der Hand, unterbrich kein einziges Mal und fasse am Ende kurz zusammen, was du gehört hast.',
+      explanation:
+        'Regel 4 verbindet Sympathie-Gewinn mit Deeskalation: Wer wirklich zuhört, stillt den Hunger nach Bedeutung und nimmt Konflikten den gesamten Druck.',
+    },
+    {
+      id: 'wfg-q-t2-rules-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-4-zuhoeren',
+      systemId: 'sys-sympathy-magnet',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe die vier neuen Regeln aus Teil Zwei (Kap. 1–4) mit dem jeweils passenden Schlüsselbeispiel aus dem Buch:',
+      explanation:
+        'Diese vier Anker fassen die ersten vier Wege, Sympathien zu gewinnen, auf einen Blick zusammen: echtes Interesse (Geburtstags-Kalender & Tippy), Lächeln & William James, Namen merken (Farley & Carnegie) und gebanntes Zuhören (Botaniker & Detmer).',
+      leftColumnTitle: 'Regel (Teil 2 · Kap. 1–4)',
+      rightColumnTitle: 'Schlüsselbeispiel im Buch',
+      pairs: [
+        {
+          id: 't2-r1',
+          left: 'Regel 1: Aufrichtig interessieren',
+          leftSub: 'Kap. 1 · S. 83–96',
+          right: 'Hund Tippy & Geburtstags-Kalender',
+          rightSub: 'Roosevelts Virginiawachtel & Alfred Adler',
+        },
+        {
+          id: 't2-r2',
+          left: 'Regel 2: Lächeln Sie',
+          leftSub: 'Kap. 2 · S. 97–105',
+          right: 'William James & Phone Power',
+          rightSub: 'Handlung steuert Gefühl · Wartezimmer-Baby',
+        },
+        {
+          id: 't2-r3',
+          left: 'Regel 3: Namen als Musik',
+          leftSub: 'Kap. 3 · S. 106–114',
+          right: 'Jim Farley & Napoleon III.',
+          rightSub: '50.000 Vornamen · „Edgar Thomson Stahlwerk“',
+        },
+        {
+          id: 't2-r4',
+          left: 'Regel 4: Gut zuhören',
+          leftSub: 'Kap. 4 · S. 115–125',
+          right: 'Botaniker-Dinner & Julian Detmer',
+          rightSub: 'Implizites Kompliment & 100×-Prinzip',
         },
       ],
     },
