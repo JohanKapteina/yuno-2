@@ -2,13 +2,17 @@ import type { BookDefinition } from '../../types/yuno'
 import {
   AppreciationVsFlatteryLab,
   BaitRewriterLab,
+  ConflictDeescalationWhiteMagicLab,
   CriticismBoomerangLab,
   DesireAwakenerTree,
   DesiresAndImportanceRadar,
+  DramatizationAndChallengeLab,
   IvsYouConversationRadar,
+  LeadershipCritiqueTransformerLab,
   LincolnDrawerFilterLab,
   NameAndBirthdayVaultLab,
   SmileActionEmotionLab,
+  YesChainAndOwnershipLab,
 } from './visuals'
 
 const wieManFreundeGewinntBook: BookDefinition = {
@@ -63,6 +67,30 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYS 06',
       title: 'Ausstrahlung & Mentale Steuerung: Lächeln & Handlung → Gefühl',
       tagline: 'William James’ Body-First-Regelkreis, Shakespeare, Phone Power & Wartezimmer-Effekt.',
+    },
+    {
+      id: 'sys-conflict-disarm',
+      badge: 'SYS 07',
+      title: 'Streit-Immunsystem & Diplomatisches Entwaffnen',
+      tagline: 'Streit vermeiden, 9-Punkte-Notfallplan, Weiße Magie, sofortige Selbstkritik & Sonne vs. Wind.',
+    },
+    {
+      id: 'sys-persuasion-yes-empathy',
+      badge: 'SYS 08',
+      title: 'Überzeugung: Ja-Kette, Ideen-Eigentum & Verständnis',
+      tagline: 'Billardkugel-Ja-Kette, Reden lassen, fremde Ideen zu eigenen machen, Goode & der Zauberspruch.',
+    },
+    {
+      id: 'sys-motives-stage-challenge',
+      badge: 'SYS 09',
+      title: 'Wirkung & Antrieb: Edlere Motive, Inszenierung & Wettbewerb',
+      tagline: 'J.P. Morgans 2 Motive, Autohaus-Methode, 32 Creme-Dosen & Schwabs Kreide-„6 → 7 → 10“.',
+    },
+    {
+      id: 'sys-leadership-tactful-critique',
+      badge: 'SYS 10',
+      title: 'Souveräne Führung & Taktvolle Kritik ohne Groll',
+      tagline: 'Zahnärztin-Lob, „Aber“-Killer, eigene Fehler zuerst, Fragen statt Befehle, Gesicht wahren & Roper-Lob.',
     },
   ],
   chapters: [
@@ -574,6 +602,933 @@ const wieManFreundeGewinntBook: BookDefinition = {
         quizIds: ['wfg-q-listening-deescalation', 'wfg-q-ich-slider', 'wfg-q-t2-rules-connect'],
       },
     },
+    {
+      id: 'wfg-t2-ch-5-interessen',
+      number: 8,
+      title: 'Teil 2 · Kap. 5: Interesse wecken',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Über die Interessen des Gegenübers sprechen (S. 126–131)',
+      oneLiner:
+        'Der sicherste Weg ins Herz eines Menschen führt über die Themen, die ihm am meisten am Herzen liegen — bereite dich vor und sprich über seine Welt statt über deine.',
+      bullets: [
+        'Theodore Roosevelts Geheimnis (S. 126): Vor jedem Besuch blieb er bis spät in die Nacht wach, um sich genau in das Thema einzulesen, das seinen Gast begeisterte.',
+        'William Lyon Phelps & der 8-jährige Junge (S. 126): Ein berühmter New Yorker Anwalt redete beim Essen begeistert über Schiffe — der Junge war fasziniert, weil der Mann in seiner Welt blieb.',
+        'Edward L. Chalif & Henry G. Duvernoy (S. 127–129): Chalif bewunderte erst den eingerahmten 1-Mio.-$-Scheck statt um Spenden zu bitten (→ 5 Pfadfinder finanziert); Duvernoy sprach einen Hotelmanager auf die „Hotel Greeters of America“ an und gewann nach 4 Jahren vergeblichen Versuchen sofort den Backwaren-Vertrag.',
+        'Win-Win-Effekt (Edward H. Harriman & R.J. Funkhouser, S. 130): Sich mit den Interessen des Gegenübers zu beschäftigen nützt beiden Seiten → Regel 5 (Teil 2): Sprechen Sie über die Interessen Ihres Gegenübers.',
+      ],
+      relatedSystemIds: ['sys-sympathy-magnet', 'sys-bait-winwin'],
+      deepDive: {
+        visualization: IvsYouConversationRadar,
+        visualizationTitle: 'System 5 im Kapitel: Vom Ego-Fokus zur Interessen-Welt des Gegenübers',
+        visualizationHint:
+          'Wechsle zwischen Ich-Modus und Du-Fokus und vergleiche, wie stark Sympathie und Gesprächserfolg steigen.',
+        practicalApplication: {
+          title: 'Regel 5 (Teil 2) vor jedem wichtigen Gespräch anwenden',
+          steps: [
+            'Roosevelt-Vorbereitung (5 Minuten): Recherchiere vor wichtigen Treffen kurz, welche Projekte, Hobbys oder Leidenschaften dein Gegenüber antreiben.',
+            'Augen offen halten (Chalif-Prinzip): Achte im Büro oder Gespräch auf sichtbare Hinweise (Fotos, Urkunden, Bücher) und knüpfe aufrichtig daran an.',
+            'Erst seine Welt, dann dein Anliegen (Duvernoy): Rede erst dann über dein eigenes Thema, wenn echte Resonanz entstanden ist.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Immer wenn Roosevelt wusste, dass er am nächsten Tag Besuch bekommen würde, blieb er bis spät in die Nacht wach, um sich über das Thema zu informieren, das seinen Gast besonders interessierte.',
+            pageOrContext: 'S. 126 · Theodore Roosevelt (Markierung)',
+          },
+          {
+            quote:
+              'Edward L. Chalif bewunderte zuerst aufrichtig den eingerahmten 1-Million-Dollar-Scheck im Büro des Präsidenten — statt über Pfadfinder zu reden. Kurz darauf finanzierte der Präsident fünf Jungen.',
+            pageOrContext: 'S. 127 · Chalif & die Macht fremder Interessen (Markierung)',
+          },
+          {
+            quote:
+              'Sich mit den Interessen des Gegenübers zu beschäftigen, nützt beiden Seiten — Regel 5: Sprechen Sie über die Interessen Ihres Gegenübers.',
+            pageOrContext: 'S. 130–131 · Harriman, Funkhouser & Regel 5 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t2-ch5-mc', 'wfg-q-ich-slider'],
+      },
+    },
+    {
+      id: 'wfg-t2-ch-6-sympathie-wichtig',
+      number: 9,
+      title: 'Teil 2 · Kap. 6: Wie man auf den ersten Blick Sympathien gewinnt',
+      subtitle: 'Sechs Wege, Sympathien zu gewinnen · Goldene Regel & aufrichtige Wichtigkeit (S. 132–144)',
+      oneLiner:
+        'Es gibt ein allumfassendes Gesetz menschlichen Verhaltens: Sorge aufrichtig dafür, dass sich dein Gegenüber wichtig und geschätzt fühlt — vom Postschalter bis zur Chefetage.',
+      bullets: [
+        'William James & die Goldene Regel (S. 133–134): Die Sehnsucht nach Wertschätzung ist das grundlegendste Prinzip des menschlichen Wesens; Zarathustra, Konfuzius, Laotse, Buddha und Jesus lehren alle dasselbe: „Behandle andere so, wie du selbst behandelt werden möchtest.“',
+        'Alltags-Höflichkeiten als Schmieröl (S. 135): Kleine Sätze wie „Wenn es keine Umstände macht“, „Wären Sie so freundlich“ und „Danke“ schmieren die Rädchen des täglichen Hamsterrads.',
+        'Emerson & echte Praxis-Beweise (S. 132–142): Der gelangweilte Postbeamte („Ich wünschte, ich hätte solche Haare“), die alte Tante mit dem Packard, der Richter mit dem teuren Welpen für Donald McMahon & James Adamson bei Kodak-Gründer George Eastman (englische Eiche → 90.000-$-Auftrag).',
+        'Disraeli & Abschluss von Teil Zwei (S. 143–144): „Sprechen Sie mit einem Mann über ihn selbst, und er wird stundenlang zuhören“ → Regel 6 (Teil 2): Sorgen Sie dafür, dass Ihr Gegenüber sich wichtig fühlt, und seien Sie dabei aufrichtig.',
+      ],
+      relatedSystemIds: ['sys-appreciation-engine', 'sys-sympathy-magnet'],
+      deepDive: {
+        visualization: DesiresAndImportanceRadar,
+        visualizationTitle: 'System 3 im Kapitel: Das Bedürfnis nach Wichtigkeit (Regel 6)',
+        visualizationHint:
+          'Sieh dir Punkt 8 im 8-Wünsche-Radar an und prüfe den Unterschied zwischen echter Wertschätzung und hohler Schmeichelei.',
+        extraVisualizations: [
+          {
+            title: 'Wertschätzung vs. Schmeichelei — Detektor für Regel 6',
+            hint: 'Schiebe den Regler und prüfe, wie aufrichtiges Lob im Alltag wirkt.',
+            component: AppreciationVsFlatteryLab,
+          },
+        ],
+        practicalApplication: {
+          title: 'Regel 6 (Teil 2) in Sekunden im Alltag leben',
+          steps: [
+            'Postschalter-Übung (S. 132): Finde heute bei einem alltäglichen Dienstleister (Bäcker, Post, Hotline) ein ehrlich gemeintes Detail und sprich es freundlich aus.',
+            'Schmieröl-Formeln nutzen (S. 135): Baue „Wenn es keine Umstände macht“, „Wären Sie so freundlich“ und konkretes „Danke“ bewusst in Bitten ein.',
+            'Eastman-Blick (S. 140–142): Würdige ehrlich die Leidenschaft, den Geschmack oder die Lebensleistung deines Gegenübers — ohne Schmeichelei.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Das grundlegendste Prinzip des menschlichen Wesens ist die Sehnsucht nach Wertschätzung.',
+            pageOrContext: 'S. 133 · William James (Markierung)',
+          },
+          {
+            quote:
+              'Kleine Höflichkeiten wie »Wenn es keine Umstände macht«, »Wären Sie so freundlich« und »Danke« schmieren die Rädchen des täglichen Hamsterrads.',
+            pageOrContext: 'S. 135 · Alltags-Höflichkeiten & Goldene Regel (Markierung)',
+          },
+          {
+            quote:
+              'Sprechen Sie mit einem Mann über ihn selbst, und er wird stundenlang zuhören.',
+            pageOrContext: 'S. 143 · Benjamin Disraeli (Markierung)',
+          },
+          {
+            quote:
+              'Regel 6: Sorgen Sie dafür, dass Ihr Gegenüber sich wichtig fühlt, und seien Sie dabei aufrichtig.',
+            pageOrContext: 'S. 144 · Zusammenfassung Teil Zwei (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t2-ch6-tf', 'wfg-q-t2-ch6-fill'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-1-streit',
+      number: 10,
+      title: 'Teil 3 · Kap. 1: Ein Streit lässt sich nicht gewinnen',
+      subtitle: 'Wie Sie Menschen überzeugen · Streit vermeiden & 9-Punkte-Notfallplan (S. 145–153)',
+      oneLiner:
+        'Einen Streit kannst du niemals gewinnen: Verlierst du, hast du verloren — gewinnst du, verletzt du den Stolz des anderen und erntest nur einen hohlen Sieg ohne Wohlwollen.',
+      bullets: [
+        'Shakespeare vs. Bibel (S. 146–147): Frank Gammonds Frage „Warum darauf bestehen, dass sich jemand irrt?“ — denn „Ein Mensch, der überzeugt wird gegen seinen Willen, bleibt seiner Meinung treu im Stillen.“',
+        'Benjamin Franklin & Patrick O’Haire (S. 148–149): Durch Streiten erreichst du vielleicht einen hohlen Sieg, gewinnst aber niemals das Wohlwollen deines Gegenübers; auch Steuerberater Parsons gewann erst, als er den Streit um einen 9.000-$-Steuerfall abbrach.',
+        'Deine komplett markierte 9-Punkte-Deeskalations-Checkliste aus „Economic Press“ (S. 151–152): Widerspruch positiv bewerten · spontaner Reaktion misstrauen · sich beherrschen · zuerst zuhören · Übereinstimmungen suchen · ehrlich Irrtum zugeben · eingehend prüfen versprechen · aufrichtig danken · nicht sofort reagieren & Reflexionsfragen stellen.',
+        'Jan Peerces Ehe-Pakt (S. 152) → Regel 1 (Teil 3): Der einzige Weg, das Beste aus einer Auseinandersetzung zu machen, ist, sie zu vermeiden.',
+      ],
+      relatedSystemIds: ['sys-conflict-disarm', 'sys-deescalation-perspective'],
+      deepDive: {
+        visualization: ConflictDeescalationWhiteMagicLab,
+        visualizationTitle: 'System 7 im Kapitel: Der 9-Punkte-Deeskalations-Notfallplan (S. 151–152)',
+        visualizationHint:
+          'Klicke alle 9 Schritte der Economic-Press-Checkliste ab und senke die Konflikt-Temperatur von 96 °C auf 18 °C.',
+        practicalApplication: {
+          title: 'Das 9-Punkte-Notfallprotokoll bei drohendem Streit (S. 151–152)',
+          steps: [
+            'Misstraue deinem allerersten Abwehr-Reflex und bewerte den Widerspruch bewusst als Chance gegen blinde Flecken.',
+            'Höre zuerst vollständig zu, hebe gemeinsame Punkte hervor und gib jeden eigenen Teil-Irrtum ehrlich zu.',
+            'Versprich, die Idee des anderen in Ruhe zu prüfen, danke für sein Interesse und vertage die finale Antwort, statt aus dem Affekt zu schießen.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Ein Mensch, der überzeugt wird gegen seinen Willen, bleibt seiner Meinung treu im Stillen.',
+            pageOrContext: 'S. 147 · Warum man Streit nie gewinnt (Markierung)',
+          },
+          {
+            quote:
+              'Durch Streiten gewinnen Sie vielleicht einmal einen hohlen Sieg, doch niemals das Wohlwollen Ihres Gegners.',
+            pageOrContext: 'S. 148–149 · Benjamin Franklin (Markierung)',
+          },
+          {
+            quote:
+              '9-Punkte-Checkliste (Economic Press): 1. Widerspruch positiv bewerten · 2. Spontaner Reaktion misstrauen · 3. Beherrschen · 4. Zuerst zuhören · 5. Übereinstimmungen suchen · 6. Irrtum zugeben · 7. Eingehende Prüfung versprechen · 8. Aufrichtig danken · 9. Nicht sofort reagieren.',
+            pageOrContext: 'S. 151–152 · Komplett gelb markiert',
+          },
+          {
+            quote:
+              'Regel 1: Der einzige Weg, das Beste aus einer Auseinandersetzung zu machen, ist, sie zu vermeiden.',
+            pageOrContext: 'S. 153 · Regel 1 (Teil Drei · Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch1-mc', 'wfg-q-t3-ch1-tf', 'wfg-q-t3-sys7-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-2-nicht-falsch',
+      number: 11,
+      title: 'Teil 3 · Kap. 2: So macht man sich Feinde – oder auch nicht',
+      subtitle: 'Wie Sie Menschen überzeugen · Weiße Magie statt „Das ist falsch“ (S. 154–165)',
+      oneLiner:
+        'Wer jemandem direkt „Das ist falsch“ sagt (selbst per Blick oder Geste), greift dessen Intellekt und Stolz an — „Weiße Magie“ und demütige Sprache öffnen dagegen jede Tür.',
+      bullets: [
+        'Roosevelt (75/100) & Wall Street (55/100) (S. 154): Selbst Spitzenleute liegen oft falsch — ein Blick oder Tonfall, der „Sie irren sich“ signalisiert, löst sofort das Bedürfnis zurückzuschlagen aus.',
+        'Weiße Magie (S. 155 · markiert): „Vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns die Tatsachen an.“ Gegen diesen Satz kann niemand kämpfen (Pope, Galileo, Lord Chesterfield, Sokrates).',
+        'James Harvey Robinson & Carl Rogers (S. 156–159): „Der Mensch denkt nicht logisch“ — wir verteidigen unsere Meinungen, weil unser „Mein“ daran hängt (Vorhänge-Beispiel).',
+        'Benjamin Franklins Sprach-Verbot (S. 160) & Holzinspektor R.V. Crowley / Katherine Allred (S. 162–165): Streiche dogmatische Wörter wie „sicherlich / zweifelsohne“ und sage stattdessen „zurzeit stellt es sich mir so dar“ → Regel 2: Respektieren Sie die Meinung Ihres Gegenübers und sagen Sie nie „Das ist falsch“.',
+      ],
+      relatedSystemIds: ['sys-conflict-disarm'],
+      deepDive: {
+        visualization: ConflictDeescalationWhiteMagicLab,
+        visualizationTitle: 'System 7 im Kapitel: „Das ist falsch!“ → Weiße Magie (Umschalter)',
+        visualizationHint:
+          'Wechsle auf den Tab „Weiße Magie, Rex & Sonne vs. Wind“ und vergleiche Rechthaberei mit Franklins Diplomatie.',
+        practicalApplication: {
+          title: 'Weiße Magie & Franklins Sprach-Update im Alltag',
+          steps: [
+            'Streiche dogmatische Reizwörter („sicherlich“, „zweifelsohne“, „offensichtlich falsch“) aus Debatten.',
+            'Nutze bei Meinungsverschiedenheiten Carnegies Weiße Magie: „Vielleicht liege ich falsch — ich irre mich häufig. Schauen wir uns gemeinsam die Fakten an.“',
+            'Bleib bei Fehlern anderer (wie Crowley bei der Holzladung) ruhig und lasse dein Gegenüber die Lösung selbst entdecken.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Ein Blick, eine Geste oder ein Tonfall, der dem anderen sagt »Sie irren sich«, trifft seinen Intellekt, seinen Stolz und seinen Selbstrespekt — und löst sofort das Bedürfnis aus zurückzuschlagen.',
+            pageOrContext: 'S. 154 · Psychologie des Widerspruchs (Markierung)',
+          },
+          {
+            quote:
+              '»Vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns die Tatsachen an.« — In diesem Satz steckt Weiße Magie.',
+            pageOrContext: 'S. 155 · Weiße Magie (Markierung)',
+          },
+          {
+            quote:
+              'Benjamin Franklin verbot sich dogmatische Ausdrücke wie »sicherlich« oder »zweifelsohne« und ersetzte sie durch »zurzeit stellt es sich mir so dar«.',
+            pageOrContext: 'S. 160 · Franklins Sprach-Regel (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch2-fill', 'wfg-q-t3-ch2-mc', 'wfg-q-t3-sys7-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-3-irrtum-zugeben',
+      number: 12,
+      title: 'Teil 3 · Kap. 3: Geben Sie zu, wenn Sie sich geirrt haben',
+      subtitle: 'Wie Sie Menschen überzeugen · Sofortige & vehemente Selbstkritik (S. 166–173)',
+      oneLiner:
+        'Wenn du merkst, dass du im Unrecht bist, nimm deinem Kritiker sofort den Wind aus den Segeln: Durch schnelle, vehemente Selbstkritik verwandelst du Vorwürfe in Großherzigkeit.',
+      bullets: [
+        'Hund Rex & der Polizist im Forest Park (S. 166–167): Statt sich herauszureden, verurteilte Carnegie sich selbst schärfer als der Polizist — dadurch konnte der Polizist seine Wichtigkeit nur noch über Großherzigkeit zeigen.',
+        'Werbegrafiker Ferdinand E. Warren & Bruce Harvey (S. 168–170): Schnelle, offene Selbstkritik „nimmt dem Gegenüber den Wind aus den Segeln und macht jede Defensive überflüssig“ — der strenge Art Director verteidigte Warren plötzlich selbst!',
+        'Michael Cheung & Elbert Hubbard (S. 172–173): Jeder Narr versucht Fehler zu vertuschen — wer sie umgehend und vehement einräumt, beweist echte Größe und gewinnt Respekt.',
+        'Regel 3 (Teil 3): Wenn Sie sich irren, geben Sie es umgehend und vehement zu.',
+      ],
+      relatedSystemIds: ['sys-conflict-disarm'],
+      deepDive: {
+        visualization: ConflictDeescalationWhiteMagicLab,
+        visualizationTitle: 'System 7 im Kapitel: Hund Rex & Grafiker Warren (Selbstkritik-Umschalter)',
+        visualizationHint:
+          'Wähle im Tab „Weiße Magie, Rex & Sonne vs. Wind“ die Fälle „Hund Rex“ und „Grafiker Warren“ aus.',
+        practicalApplication: {
+          title: 'Regel 3 bei eigenen Fehlern sofort anwenden',
+          steps: [
+            'Sobald du erkennst, dass dir ein Fehler unterlaufen ist: Stoppe jede Ausrede und jedes „Aber eigentlich …“.',
+            'Sprich alles aus, was dein Gegenüber dir vorwerfen wollte — klar, direkt und bevor er es sagt.',
+            'Beobachte den psychologischen Kipp-Moment: Statt anzugreifen, wird dein Gegenüber fast immer nachsichtig und lösungsorientiert.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Indem ich mich selbst verurteilte, konnte der Polizist sein Bedürfnis nach Wichtigkeit nur noch auf eine einzige Weise befriedigen: indem er Großherzigkeit zeigte.',
+            pageOrContext: 'S. 166–167 · Hund Rex im Forest Park (Markierung)',
+          },
+          {
+            quote:
+              'Ein sofortiges Eingeständnis nimmt dem anderen den Wind aus den Segeln und macht jede Defensive überflüssig.',
+            pageOrContext: 'S. 168–170 · Ferdinand E. Warren & Bruce Harvey (Markierung)',
+          },
+          {
+            quote:
+              'Regel 3: Wenn Sie sich irren, geben Sie es umgehend und vehement zu.',
+            pageOrContext: 'S. 173 · Regel 3 (Teil Drei · Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch3-ar', 'wfg-q-t3-ch3-tf', 'wfg-q-t3-sys7-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-4-freundlichkeit',
+      number: 13,
+      title: 'Teil 3 · Kap. 4: Mit Freundlichkeit ans Ziel',
+      subtitle: 'Wie Sie Menschen überzeugen · Honig statt Galle & Sonne vs. Wind (S. 174–181)',
+      oneLiner:
+        'Mit geballten Fäusten und Zorn lässt sich niemand überzeugen — Geduld, Sanftmut und ein Tropfen Honig sind stets mächtiger als Wut und Gewalt.',
+      bullets: [
+        'Woodrow Wilson & Abraham Lincoln (S. 174–175): „Wenn Sie mit geballten Fäusten zu mir kommen, verdoppeln sich meine Fäuste“ — Lincoln: „Ein Tropfen Honig fängt mehr Fliegen als ein Eimer Galle.“',
+        'Robert F. Black & 2.500 Streikende (S. 175): Statt Drohungen kaufte der Chef den Streikenden Baseballschläger und mietete Bowlingbahnen — sie fegten freiwillig den Werkshof und beendeten den Streik in einer Woche.',
+        'Praxis-Beweise (S. 176–178): Daniel Webster, O.L. Straubs Mietminderung, Dean Woodcock, Gerald H. Winn & F. Gale Connor gewannen harte Verhandlungen durch ruhige Freundlichkeit.',
+        'Äsops Fabel „Sonne vs. Wind“ (S. 179–180 · markiert): Je heftiger der Wind bläst, desto fester hält der Wanderer seinen Mantel; die sanfte Sonne lässt ihn freiwillig ablegen → Regel 4: Bringen Sie Ihr Anliegen freundlich vor.',
+      ],
+      relatedSystemIds: ['sys-conflict-disarm'],
+      deepDive: {
+        visualization: ConflictDeescalationWhiteMagicLab,
+        visualizationTitle: 'System 7 im Kapitel: Sonne vs. Wind & Robert F. Blacks Streik-Wende',
+        visualizationHint:
+          'Wähle im Tab „Weiße Magie, Rex & Sonne vs. Wind“ den Fall „Sonne vs. Wind & Streik“.',
+        practicalApplication: {
+          title: 'Die „Tropfen-Honig“-Regel in angespannten Gesprächen',
+          steps: [
+            'Prüfe vor jedem heiklen Gespräch deinen Tonfall: Kommst du mit „geballten Fäusten“ oder als Freund?',
+            'Starte mit einem ehrlichen, freundlichen Satz — selbst wenn du im Recht bist (Straubs Mietverhandlung).',
+            'Erinnere dich an Äsops Sonne: Druck schließt den Mantel; Wärme und Geduld öffnen ihn freiwillig.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Ein Tropfen Honig fängt mehr Fliegen als ein Eimer Galle.',
+            pageOrContext: 'S. 175 · Abraham Lincoln (Markierung)',
+          },
+          {
+            quote:
+              'Zorn und Logik überzeugen niemanden gegen seinen Willen — Geduld und Freundlichkeit dagegen bringen Menschen dazu, ihre Meinung zu ändern.',
+            pageOrContext: 'S. 174 · Woodrow Wilson & Grundprinzip (Markierung)',
+          },
+          {
+            quote:
+              'Äsops Fabel von Sonne und Wind: Sanftmut und Freundlichkeit sind immer mächtiger als Wut und Stärke.',
+            pageOrContext: 'S. 179–180 · Sonne vs. Wind & Regel 4 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch4-mc', 'wfg-q-t3-sys7-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-5-zustimmung',
+      number: 14,
+      title: 'Teil 3 · Kap. 5: Wie Sie sofort Zustimmung bekommen',
+      subtitle: 'Wie Sie Menschen überzeugen · Billardkugel-Prinzip & Sokratische Ja-Kette (S. 182–188)',
+      oneLiner:
+        'Starte niemals mit dem strittigen Punkt: Ein frühes „Nein“ versetzt den gesamten Organismus in Ablehnung — hol dir stattdessen sofort mehrere leichte „Ja, ja“-Antworten.',
+      bullets: [
+        'Gemeinsames Ziel zuerst (S. 182): Betone von Beginn an die Punkte, in denen ihr euch einig seid — ihr verfolgt meist dasselbe Ziel und unterscheidet euch nur im Weg.',
+        'Harry Overstreets Billardkugel-Prinzip (S. 182): Sobald jemand „Nein“ sagt, gehen Drüsen, Nerven, Muskeln und Stolz in Abwehrstellung — er muss bei seinem Nein bleiben, um das Gesicht zu wahren.',
+        'Buch-Beweise für die „Ja, ja“-Kette (S. 183–187): James Eberson (Bankkonto-Formular), Joseph Allison (Westinghouse-Motoren mit 47 °C statt 40 °C Übertemperatur) & Eddie Snow (Bogenverleih).',
+        'Die Sokratische Methode (S. 187): Stelle Fragen, auf die dein Gegenüber gar nicht anders kann als „Ja“ zu sagen, bis er selbst zur Schlussfolgerung gelangt → Regel 5: Versuchen Sie, sofort die Zustimmung Ihres Gegenübers zu bekommen.',
+      ],
+      relatedSystemIds: ['sys-persuasion-yes-empathy'],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'System 8 im Kapitel: Billardkugel-Simulator („Nein“ vs. Sokratische „Ja“-Kette)',
+        visualizationHint:
+          'Teste Westinghouse-Motoren & Bankkonto im Start-mit-Nein-Modus gegen die 3-stufige „Ja, ja“-Kette.',
+        practicalApplication: {
+          title: 'Die Sokratische „Ja, ja“-Eröffnung in 3 Schritten',
+          steps: [
+            'Formuliere vor einem schwierigen Gespräch 2–3 unstrittige Fragen, bei denen dein Gegenüber garantiert zustimmt.',
+            'Benenne zuerst euer gemeinsames Oberziel (z. B. Sicherheit, Qualität, Zufriedenheit), bevor du Details ansprichst.',
+            'Vermeide Formulierungen, die ein reflexartiges „Nein“ provozieren — lass die Billardkugel von Anfang an in Richtung Zustimmung rollen.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Beginnen Sie ein Gespräch nicht mit Themen, über die Sie sich uneinig sind. Heben Sie stattdessen die Punkte hervor, in denen Sie übereinstimmen.',
+            pageOrContext: 'S. 182 · Gemeinsames Ziel zuerst (Markierung)',
+          },
+          {
+            quote:
+              'Harry Overstreet: Sobald eine Person »Nein« gesagt hat, versetzt das ihren ganzen Organismus — Drüsen, Nerven, Muskeln und Stolz — in einen Zustand der Ablehnung.',
+            pageOrContext: 'S. 182 · Billardkugel-Prinzip (Markierung)',
+          },
+          {
+            quote:
+              'Regel 5: Versuchen Sie, sofort die Zustimmung Ihres Gegenübers zu bekommen (Sokratische Methode).',
+            pageOrContext: 'S. 187–188 · Regel 5 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch5-mc', 'wfg-q-t3-ch5-tf', 'wfg-q-t3-sys8-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-6-beschwerden-reden',
+      number: 15,
+      title: 'Teil 3 · Kap. 6: Geschickt mit Beschwerden umgehen',
+      subtitle: 'Wie Sie Menschen überzeugen · Gegenüber reden lassen statt unterbrechen (S. 189–195)',
+      oneLiner:
+        'Die meisten Menschen reden im Gespräch viel zu viel: Wer stattdessen Fragen stellt, nicht unterbricht und den anderen reden lässt, löst Beschwerden und schließt Rekord-Aufträge ab.',
+      bullets: [
+        'Gefahr des Unterbrechens (S. 189 · markiert): „Stellen Sie lieber Fragen. Lassen Sie den anderen erzählen — ihn zu unterbrechen ist gefährlich.“',
+        'Kehlkopfentzündung als Glücksfall (S. 189–190): Ein Vertriebsleiter (G.B.R.) verlor vor einem 1,5-Mio.-$-Gespräch komplett die Stimme, schrieb nur Fragen auf Zettel — und der Kunde redete sich selbst zum größten Abschluss.',
+        'Mrs. Druckenbrods Hühner (Joseph S. Webb, S. 191–192): „Menschen lassen sich nicht kaufen, sie müssen selbst kaufen“ — auch Barbara Wilson gewann ihre Tochter Laurie erst, als sie still zuhörte; ebenso Charles T. Cubellis im Bewerbungsgespräch.',
+        'La Rochefoucauld (S. 194): „Wenn du Feinde haben willst, übertriff deine Freunde; wenn du Freunde willst, lass deine Freunde dich übertreffen“ → Regel 6: Überlassen Sie es Ihrem Gegenüber, viel zu reden.',
+      ],
+      relatedSystemIds: ['sys-persuasion-yes-empathy', 'sys-sympathy-magnet'],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'System 8 im Kapitel: Der „Reden-lassen“-Hebel (Kehlkopf & Hühner)',
+        visualizationHint:
+          'Wähle oben „Reden lassen (Kehlkopf & Hühner)“ und vergleiche Dauer-Pitch vs. gezieltes Fragenstellen.',
+        practicalApplication: {
+          title: 'Die „Kehlkopfentzündungs-Übung“ für Gespräche & Beschwerden',
+          steps: [
+            'Stell dir vor, deine Stimme wäre heiser: Rede maximal 20–30 % der Zeit und überlasse 70 % deinem Gegenüber.',
+            'Bei Beschwerden niemals unterbrechen — lass die Person ihre Geschichte restlos erzählen, denn erst dann ist sie aufnahmefähig.',
+            'Lass Freunde und Kollegen auch einmal glänzen, statt jede Geschichte sofort mit einer eigenen zu übertrumpfen (La Rochefoucauld).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Stellen Sie lieber Fragen. Lassen Sie den anderen erzählen — ihn zu unterbrechen ist gefährlich, denn er hört Ihnen ohnehin nicht zu, solange er seine eigenen Gedanken noch nicht ausgesprochen hat.',
+            pageOrContext: 'S. 189 · Kernprinzip von Kapitel 6 (Markierung)',
+          },
+          {
+            quote:
+              'Menschen lassen sich nicht kaufen — sie müssen selbst kaufen.',
+            pageOrContext: 'S. 191–192 · Joseph S. Webb & Mrs. Druckenbrods Hühner (Markierung)',
+          },
+          {
+            quote:
+              'Wenn du Feinde haben willst, übertriff deine Freunde; wenn du Freunde haben willst, lass deine Freunde dich übertreffen.',
+            pageOrContext: 'S. 194 · La Rochefoucauld & Regel 6 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch6-mc', 'wfg-q-t3-sys8-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-7-eigene-idee',
+      number: 16,
+      title: 'Teil 3 · Kap. 7: Unterstützung gewinnen',
+      subtitle: 'Wie Sie Menschen überzeugen · Eine Idee zur Idee des Gegenübers machen (S. 196–202)',
+      oneLiner:
+        'Niemand mag das Gefühl, überredet oder belehrt zu werden — Menschen unterstützen mit voller Leidenschaft genau die Ideen, die sie für ihre eigenen halten.',
+      bullets: [
+        'Adolph Seltz & Eugene Wesson (S. 196–197): „Niemand mag das Gefühl, überredet zu werden … Man möchte nach eigenen Wünschen, Bedürfnissen und Gedanken befragt werden.“ Wesson knackte 3 Jahre Ablehnung erst, als er absichtlich unfertige Skizzen mitbrachte und um Rat fragte!',
+        'Politik & Vertrieb (S. 198–201): Theodore Roosevelt ließ Parteifreunde aus 4 Vorschlägen wählen; ein Röntgengeräte-Hersteller bat Dr. L. um Feedback zum Prototyp; Colonel Edward M. House streute Präsident Woodrow Wilson beiläufig Gedanken ein, bis Wilson sie selbst als seine Idee verkündete.',
+        'Ferienhaus in New Brunswick (S. 201): Indirekte Fragen weckten beim Vater die eigene Abenteuer-Idee.',
+        'Laotses Weisheit (S. 202): Flüsse und Meere huldigen den Bergbächen, weil diese sich unter sie stellen → Regel 7: Lassen Sie Ihr Gegenüber glauben, eine Idee stamme von ihm.',
+      ],
+      relatedSystemIds: ['sys-persuasion-yes-empathy'],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'System 8 im Kapitel: Ideen-Eigentum (Wessons unfertige Skizzen)',
+        visualizationHint:
+          'Wechsle auf den Tab „Ideen-Eigentum & Zauberspruch“ und klicke auf „Wessons unfertige Skizzen (Kap. 7)“.',
+        practicalApplication: {
+          title: 'Regel 7 in Team-Meetings & Projekten nutzen',
+          steps: [
+            'Präsentiere Entwürfe bewusst als „Zwischenstand“ statt als fertiges Dogma und frage: „Was fehlt hier aus deiner Sicht noch?“',
+            'Schenke die Lorbeeren großzügig weiter (Colonel House): Wichtig ist das Ergebnis, nicht wer die Idee zuerst hatte.',
+            'Stelle offene Impulse statt fertiger Anweisungen — sobald dein Gegenüber mitgestaltet, verteidigt er den Plan als seinen eigenen.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Niemand mag das Gefühl, überredet zu werden oder etwas aufgeschwatzt zu bekommen. Man möchte vielmehr nach den eigenen Wünschen, Bedürfnissen und Gedanken befragt werden.',
+            pageOrContext: 'S. 196–197 · Eugene Wesson & unfertige Skizzen (Markierung)',
+          },
+          {
+            quote:
+              'Colonel Edward M. House machte nie einen direkten Vorschlag, sondern streute beiläufig einen Gedanken ein — Tage später trug Präsident Wilson ihn überzeugt als eigene Idee vor.',
+            pageOrContext: 'S. 199–200 · Colonel House & Woodrow Wilson (Markierung)',
+          },
+          {
+            quote:
+              'Regel 7: Lassen Sie Ihr Gegenüber glauben, eine Idee stamme von ihm (Laotse: Sich unter den anderen stellen).',
+            pageOrContext: 'S. 202 · Laotse & Regel 7 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch7-mc', 'wfg-q-t3-sys8-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-8-zauberformel',
+      number: 17,
+      title: 'Teil 3 · Kap. 8: Die Zauberformel',
+      subtitle: 'Wie Sie Menschen überzeugen · Die Betrachtungsweise des Gegenübers einnehmen (S. 203–206)',
+      oneLiner:
+        'Selbst wenn dein Gegenüber völlig falsch liegt, hält er sich selbst nicht für falsch — Erfolg entsteht durch die aufrichtige, wohlwollende Einnahme seines Standpunkts.',
+      bullets: [
+        'Kenneth M. Goode (S. 203 · markiert): „Erfolg im Umgang mit anderen hängt von der wohlwollenden Betrachtung des Standpunkts der anderen Person ab.“',
+        'Alltags-Beispiele (S. 203–205): Ehepaar Douglas (warum Jugendliche über den Rasen abkürzen), Dr. Gerald S. Nirenberg (Verhandlung aus Sicht des anderen) & Elizabeth Novak (Verständnis bei der verzögerten Autorate).',
+        'Harvard-Business-School-Dekan Donham (S. 206 · markiert): „Lieber laufe ich zwei Stunden vor seinem Büro auf und ab, um mir klarzumachen, was ich sagen werde und wie er es aus seiner Sicht aufnehmen wird, als unvorbereitet hineinzugehen.“',
+        'Regel 8 (Teil 3): Bemühen Sie sich, die Betrachtungsweise Ihres Gegenübers einzunehmen.',
+      ],
+      relatedSystemIds: ['sys-persuasion-yes-empathy', 'sys-deescalation-perspective'],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'System 8 im Kapitel: Goodes Zauberformel & Donhams Perspektiv-Check',
+        visualizationHint:
+          'Wechsle auf den Tab „Ideen-Eigentum & Zauberspruch“ und trainiere den bewussten Perspektivwechsel.',
+        practicalApplication: {
+          title: 'Die „5-Minuten-Donham-Pause“ vor wichtigen Gesprächen',
+          steps: [
+            'Frage dich vor jedem heiklen Gespräch: „Warum denkt und handelt diese Person aus ihrer Sicht völlig nachvollziehbar?“',
+            'Geh das Gespräch wie Dekan Donham (S. 206) einmal komplett aus den Augen und Ohren deines Gegenübers durch.',
+            'Verurteile nie vorschnell — versuche ehrlich herauszufinden, welches Bedürfnis hinter dem Verhalten steckt.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Erfolg im Umgang mit anderen hängt von der wohlwollenden Betrachtung des Standpunkts der anderen Person ab.',
+            pageOrContext: 'S. 203 · Kenneth M. Goode (Markierung)',
+          },
+          {
+            quote:
+              'Dekan Donham (Harvard Business School): Lieber laufe ich vor einem wichtigen Gespräch zwei Stunden auf und ab, um mir aus der Sicht des anderen klarzumachen, wie er reagieren wird.',
+            pageOrContext: 'S. 206 · Vorbereitung durch Perspektivwechsel (Markierung)',
+          },
+          {
+            quote:
+              'Regel 8: Bemühen Sie sich, die Betrachtungsweise Ihres Gegenübers einzunehmen.',
+            pageOrContext: 'S. 206 · Regel 8 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch8-fill', 'wfg-q-t3-sys8-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-9-verstaendnis',
+      number: 18,
+      title: 'Teil 3 · Kap. 9: Zeigen Sie Verständnis',
+      subtitle: 'Wie Sie Menschen überzeugen · Der Zauberspruch gegen Streit & Groll (S. 207–214)',
+      oneLiner:
+        'Drei Viertel aller Menschen dürsten nach Mitgefühl: Ein einziger aufrichtiger Satz echten Verständnisses schmilzt selbst lodernde Wut binnen Sekunden weg.',
+      bullets: [
+        'Carnegies Zauberspruch (S. 207 · markiert): „Ich kann es Ihnen kein bisschen verdenken, dass Sie dieser Meinung sind. Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.“',
+        'Carnegies Anruf bei der wütenden Alcott-Hörerin aus Philadelphia (S. 208–210): Statt sich über ihren empörten Brief zu ärgern, entschuldigte er sich aufrichtig mit dem Zauberspruch — sie wurde sofort zu einer warmherzigen Unterstützerin.',
+        'Präsident Tafts Schubladenbrief & Jay Mangum beim defekten Hotel-Aufzug (S. 210–211): Verständnis beruhigt aufgewühlte Menschen sofort, noch bevor das technische Problem behoben ist.',
+        'Sol Hurok, Opernstar Schaljapin & Dr. Arthur I. Gates (S. 212–213): „Nichts gehe über die Anteilnahme an ihren Befindlichkeiten“; Dr. Gates betont das universelle „große Bedürfnis nach Mitgefühl“ → Regel 9: Zeigen Sie für die Gedanken und Wünsche Ihres Gegenübers Verständnis.',
+      ],
+      relatedSystemIds: ['sys-persuasion-yes-empathy', 'sys-deescalation-perspective'],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'System 8 im Kapitel: Carnegies Zauberspruch-Generator (S. 207)',
+        visualizationHint:
+          'Wechsle auf „Ideen-Eigentum & Zauberspruch“ und teste Alcott-Hörerin & Opernstar Schaljapin.',
+        practicalApplication: {
+          title: 'Den Zauberspruch in hitzigen Momenten anwenden',
+          steps: [
+            'Lerne den Kern-Satz auswendig: „Ich kann es Ihnen kein bisschen verdenken … Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen.“',
+            'Sag ihn nur dann, wenn du ihn wirklich fühlst — denk kurz an all die Faktoren (Umfeld, Stress, Vorgeschichte), die den anderen prägen.',
+            'Löse zuerst die Emotion mit Mitgefühl (wie Sol Hurok & Jay Mangum), und kläre erst danach die Sachebene.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Ich kann es Ihnen kein bisschen verdenken, dass Sie dieser Meinung sind. Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.',
+            pageOrContext: 'S. 207 · Carnegies Zauberspruch (Markierung)',
+          },
+          {
+            quote:
+              'Sol Hurok über Künstler wie Opernstar Schaljapin: Nichts gehe über die Anteilnahme an ihren Befindlichkeiten.',
+            pageOrContext: 'S. 212 · Mitgefühl in Extremsituationen (Markierung)',
+          },
+          {
+            quote:
+              'Dr. Arthur I. Gates: Der Mensch hat ein großes Bedürfnis nach Mitgefühl — Regel 9: Zeigen Sie für die Gedanken und Wünsche Ihres Gegenübers Verständnis.',
+            pageOrContext: 'S. 213–214 · Dr. Gates & Regel 9 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch9-ar', 'wfg-q-t3-sys8-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-10-edlere-motive',
+      number: 19,
+      title: 'Teil 3 · Kap. 10: Ein Appell an das bessere Ich',
+      subtitle: 'Wie Sie Menschen überzeugen · An die edleren Motive appellieren (S. 215–220)',
+      oneLiner:
+        'Jeder Mensch möchte sich selbst als ehrlich, fair und edelmütig sehen: Wer an dieses bessere Ich appelliert, verwandelt selbst strittige Gegner in faire Partner.',
+      bullets: [
+        'J.P. Morgans Erkenntnis (S. 215): Ein Mensch hat meist zwei Beweggründe — den einen, der gut klingt, und den wahren. Weil jeder gern idealistisch über sich denkt, wirkt der Appell an das edlere Motiv enorm stark.',
+        'Hamilton J. Farrell & Mieter Mr. Miller (S. 216): „Entweder wir verhalten uns wie anständige Menschen oder wie Affen — die Wahl liegt bei uns.“',
+        'Medien & Prominente (S. 216–218): Lord Northcliffe („Meiner Mutter gefällt das Foto nicht“), John D. Rockefeller („Ihre Kinder schützen“) & Cyrus H.K. Curtis bei Louisa May Alcott (Honorar für wohltätigen Zweck).',
+        'James L. Thomas’ 5-Schritte-Autohaus-Methode (S. 218–220 · markiert): „Personen, die mogeln wollen, bleiben meist fair, wenn man ihnen das Gefühl gibt, sie für ehrlich, aufrichtig und fair zu halten“ → 5 von 6 strittigen Kunden zahlten den vollen Betrag, 6 von 6 kauften später einen Neuwagen → Regel 10: Appellieren Sie an die edleren Motive.',
+      ],
+      relatedSystemIds: ['sys-motives-stage-challenge'],
+      deepDive: {
+        visualization: DramatizationAndChallengeLab,
+        visualizationTitle: 'System 9 im Kapitel: Edlere Motive & die Autohaus-Methode (5/6 & 6/6)',
+        visualizationHint:
+          'Klicke oben auf „Edlere Motive: Autohaus (5/6)“ und vergleiche Mahnungs-Druck mit dem Appell an Fairness.',
+        practicalApplication: {
+          title: 'Regel 10 in strittigen Verhandlungen & Reklamationen',
+          steps: [
+            'Unterstelle deinem Gegenüber nie zuerst Betrug oder Böswilligkeit — behandle ihn sichtbar als fairen, ehrlichen Menschen.',
+            'Übergib in festgefahrenen Streitfällen (wie James L. Thomas) bewusst Vertrauen: „Sie sind ein fairer Mensch — was halten Sie für die gerechte Lösung?“',
+            'Verknüpfe Bitten mit einem größeren, edleren Sinn (Fairness, Verantwortung, Schutz anderer), statt bloß Druck auszuüben.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'J.P. Morgan: Ein Mensch hat für gewöhnlich zwei Beweggründe für sein Handeln: den einen, der gut klingt, und den wahren.',
+            pageOrContext: 'S. 215 · J.P. Morgan (Markierung)',
+          },
+          {
+            quote:
+              'Selbst Personen, die eigentlich mogeln wollen, bleiben meist fair, wenn man ihnen das Gefühl gibt, sie für ehrlich, aufrichtig und fair zu halten.',
+            pageOrContext: 'S. 218–220 · James L. Thomas & die Autohaus-Methode (Markierung)',
+            note: 'Ergebnis bei 6 harten Streitfällen: 5 von 6 zahlten voll, alle 6 kauften später einen Neuwagen!',
+          },
+          {
+            quote:
+              'Regel 10: Appellieren Sie an die edleren Motive.',
+            pageOrContext: 'S. 220 · Regel 10 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch10-mc', 'wfg-q-t3-sys9-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-11-inszenierung',
+      number: 20,
+      title: 'Teil 3 · Kap. 11: Filme und Werbung machen es vor',
+      subtitle: 'Wie Sie Menschen überzeugen · Ideen lebendig & dramatisch inszenieren (S. 221–225)',
+      oneLiner:
+        'Die bloße Wahrheit reicht heute oft nicht aus: Fakten müssen lebendig, sichtbar, interessant und dramatisch inszeniert werden, damit sie sofort zünden.',
+      bullets: [
+        'Zeitalter der Inszenierung (S. 221 · markiert): „Fakten müssen lebendig, interessant und dramatisch aufbereitet werden“ — das „Evening Bulletin“ widerlegte Werbe-Kritik, indem es den Inhalt einer einzigen Ausgabe als 307-Seiten-Buch („One Day“) druckte.',
+        'Schaufenster & Verkauf (S. 222–223): Rattengift mit 2 lebenden Ratten im Schaufenster verfünffachte den Umsatz; NCR nutzte Bühnen-Sketche, und Jim Yeamans warf im Laden klirrend Münzen auf den Boden, um Geldverlust spürbar zu machen.',
+        'Kreativer Termin-Zugang (S. 223–224): Mary Catherine Wolf legte ein charmantes „Termin-Formular“ zum Ankreuzen vor statt bloß anzurufen.',
+        'James B. Boynton & die 32 Hautcreme-Dosen (S. 224–225): Statt trockener Statistiken stellte er 32 echte Cremedosen mit Umfrage-Stickern auf den Tisch und gewann sofort den Auftrag → Regel 11: Inszenieren Sie Ihre Ideen.',
+      ],
+      relatedSystemIds: ['sys-motives-stage-challenge'],
+      deepDive: {
+        visualization: DramatizationAndChallengeLab,
+        visualizationTitle: 'System 9 im Kapitel: Trockene Fakten vs. Inszenierung (4 Buch-Fälle)',
+        visualizationHint:
+          'Klicke durch die 32 Creme-Dosen, klirrende Münzen und 2 lebende Ratten und sieh den Effekt von Regel 11.',
+        practicalApplication: {
+          title: 'Regel 11 für Präsentationen, Pitches & Erklärungen',
+          steps: [
+            'Frage dich vor jedem wichtigen Vortrag: „Welches greifbare Bild, Objekt oder Mini-Experiment macht meinen Kernpunkt in 10 Sekunden sichtbar?“',
+            'Ersetze abstrakte Zahlen-Tabellen durch ein konkretes Anschauungsbeispiel (wie „One Day“ oder Boyntons 32 Dosen).',
+            'Sprich möglichst mehrere Sinne an (Sehen, Hören, Anfassen) — Inszenierung bleibt zehnmal besser hängen als reine Logik.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Wir leben im Zeitalter der Inszenierung. Die bloße Wahrheit reicht nicht mehr aus — Fakten müssen lebendig, interessant und dramatisch aufbereitet werden.',
+            pageOrContext: 'S. 221 · Grundprinzip & „One Day“ (Markierung)',
+          },
+          {
+            quote:
+              'James B. Boynton stellte 32 echte Hautcreme-Dosen mit aufgeklebten Umfrage-Antworten direkt auf den Schreibtisch — nach wenigen Minuten war der Auftrag sicher.',
+            pageOrContext: 'S. 224–225 · 32 Hautcreme-Dosen & Regel 11 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch11-mc', 'wfg-q-t3-ch11-slider', 'wfg-q-t3-sys9-connect'],
+      },
+    },
+    {
+      id: 'wfg-t3-ch-12-herausforderung',
+      number: 21,
+      title: 'Teil 3 · Kap. 12: Die Herausforderung als letztes Mittel',
+      subtitle: 'Wie Sie Menschen überzeugen · Ehrgeiz, Wettbewerb & Schwabs Kreide-„6“ (S. 226–230)',
+      oneLiner:
+        'Wenn nichts anderes wirkt, wecke den sportlichen Wettbewerbsgeist: Erfolgreiche Menschen lieben faire Herausforderungen, die ihren Ehrgeiz und ihr Bedürfnis nach Wichtigkeit entfachen.',
+      bullets: [
+        'Charles Schwabs legendäre Kreide-„6“ (S. 226–227 · markiert): Statt Druck im schwächsten Stahlwerk malte Schwab eine große „6“ auf den Hallenboden → Nachtschicht antwortete mit „7“ → nächste Tagesschicht konterte mit „10“! Das Schlusslicht wurde zum Top-Werk.',
+        'Warum Wettbewerb wirkt (S. 226–229): „Das Bedürfnis, sich selbst zu übertreffen … Eine Konkurrenzsituation packt Menschen am Ehrgeiz“ — und befriedigt zugleich das tiefe Bedürfnis, wichtig zu sein.',
+        'Führung & Motivation (S. 227–229): Theodore Roosevelt (San Juan Hill), Al Smith & Sing-Sing-Gefängnisdirektor Lewis E. Lawes (bewusst als unlösbare Aufgabe gerahmt!), Harvey S. Firestone & Arbeitspsychologe Frederick Herzberg (die Arbeit selbst als Herausforderung).',
+        'Abschluss von Teil Drei (S. 229–230): Zusammenfassung aller 12 Überzeugungsregeln → Regel 12: Fordern Sie Ihr Gegenüber heraus.',
+      ],
+      relatedSystemIds: ['sys-motives-stage-challenge', 'sys-appreciation-engine'],
+      deepDive: {
+        visualization: DramatizationAndChallengeLab,
+        visualizationTitle: 'System 9 im Kapitel: Charles Schwabs Kreide-Tafel-Simulator (6 → 7 → 10)',
+        visualizationHint:
+          'Klicke unten auf der dunklen Kreide-Tafel durch die drei Schichten („6“ → „7“ → „10“).',
+        practicalApplication: {
+          title: 'Gesunde Herausforderungen statt Druck einsetzen',
+          steps: [
+            'Mache Fortschritt und Bestmarken spielerisch sichtbar (wie Schwabs Kreidezahl), statt mit Drohungen zu arbeiten.',
+            'Rahme knifflige Aufgaben als echte Bewährungsprobe für Profis (wie Al Smith bei Sing Sing): „Das packt kaum jemand — aber ich traue es genau dir zu.“',
+            'Achte auf Fairness und Freude am Spiel (Herzberg): Guter Wettbewerb inspiriert, statt Menschen gegeneinander auszuspielen.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Charles Schwab malte wortlos eine große »6« auf den Hallenboden — die Nachtschicht machte eine »7« daraus, die nächste Tagesschicht eine »10«. Eine Konkurrenzsituation packt Menschen am Ehrgeiz.',
+            pageOrContext: 'S. 226–227 · Schwabs Kreide-Trick (Markierung)',
+          },
+          {
+            quote:
+              'Jeder erfolgreiche Mensch schätzt den Wettbewerb — die Chance, sich selbst zu beweisen und zu übertreffen, befriedigt das Bedürfnis, wichtig zu sein.',
+            pageOrContext: 'S. 229 · Herzberg, Wettbewerb & Regel 12 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t3-ch12-slider', 'wfg-q-t3-sys9-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-1-erst-lob',
+      number: 22,
+      title: 'Teil 4 · Kap. 1: So formulieren Sie Kritik am besten',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Erst ehrliches Lob (Zahnärztin-Prinzip, S. 231–237)',
+      oneLiner:
+        'Wer korrigieren muss, startet wie eine Zahnärztin mit lokaler Betäubung: Ehrliches Lob und Wertschätzung zu Beginn öffnen die Ohren für anschließendes Feedback.',
+      bullets: [
+        'William McKinley & Präsident Calvin Coolidge (S. 231): Selbst bei einer schwachen Wahlkampfrede startete McKinley mit herzlicher Anerkennung, bevor er Verbesserungsvorschläge machte.',
+        'Abraham Lincolns Brief an General Joseph Hooker (S. 232–233 · markiert): Lincoln lobte zuerst Hookers Mut und Fähigkeiten, bevor er vorsichtig mahnte — „Es ist immer einfacher, Kritik anzuhören, nachdem man Positives gehört hat … Takt und Diplomatie.“',
+        'Praxis im Betrieb (S. 234–236): W.P. Gaw beim stolzen Bronzekönig in Brooklyn & Dorothy Wrublewski bei einer neuen Bank-Auszubildenden — ehrliche Anerkennung löste Blockaden sofort auf.',
+        'Die Zahnärztin-Metapher (S. 236 · markiert): Erst Betäubung (Lob), dann der Bohrer (Kritik) → Regel 1 (Teil 4): Äußern Sie zuerst ehrliches Lob und Wertschätzung.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique'],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Der Führungs-Kritik-Transformer (Regel 1 · Zahnärztin-Lob)',
+        visualizationHint:
+          'Aktiviere Regel 1 („Erst Lob“) und beobachte, wie sich Tonfall, Gesichtsschutz und Kooperations-Energie verändern.',
+        practicalApplication: {
+          title: 'Das Zahnärztin-Prinzip in jedem Kritikgespräch',
+          steps: [
+            'Notiere vor jedem Korrekturgespräch 1–2 konkret wahre Stärken der Person oder ihrer bisherigen Arbeit.',
+            'Starte ruhig und ehrlich mit dieser Wertschätzung — keine aufgesetzte Floskel, sondern präzise Beobachtung.',
+            'Kombiniere Regel 1 sofort mit Regel 2 (kein „Aber“!), damit dein Lob echt bleibt.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Es ist immer einfacher, Kritik anzuhören, nachdem man zuerst etwas Positives über sich gehört hat — Takt und Diplomatie öffnen das Ohr.',
+            pageOrContext: 'S. 232–233 · Abraham Lincoln an General Hooker (Markierung)',
+          },
+          {
+            quote:
+              'Eine Zahnärztin beginnt ihre Behandlung auch mit einer Betäubung — erst ehrliches Lob und Wertschätzung, bevor man zur Kritik übergeht.',
+            pageOrContext: 'S. 236–237 · Zahnärztin-Metapher & Regel 1 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch1-mc', 'wfg-q-t4-sys10-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-2-indirekt-aber',
+      number: 23,
+      title: 'Teil 4 · Kap. 2: Kritisieren – ohne sich unbeliebt zu machen',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Indirekt korrigieren & das toxische „Aber“ (S. 238–239)',
+      oneLiner:
+        'Ein einziges „Aber“ nach einem Lob entwertet das gesamte Kompliment — ersetze es durch „Und“ und weise taktvoll indirekt auf Fehler hin.',
+      bullets: [
+        'Charles Schwabs Zigarren-Trick (S. 238): Als er Arbeiter direkt unter einem „Rauchen verboten“-Schild beim Rauchen erwischte, schimpfte er nicht — er schenkte jedem eine Zigarre und sagte freundlich: „Ich würde mich freuen, wenn Sie die draußen rauchen.“',
+        'John Wanamaker & Lyman Abbotts Frau (S. 238–239): Wanamaker bediente einfach still eine wartende Kundin selbst, während das Personal tratschend danebenstand; Abbotts Frau sagte zu einer zu langen Predigt: „Die wäre hervorragend in der North American Review.“',
+        'Das toxische Wort „Aber“ (S. 238–239 · markiert): „Sobald ein »Aber« auftaucht, erweist sich ein Lob als bloßes Vorgeplänkel … es verdirbt das Kompliment.“ Lösung: „Aber“ durch „Und“ ersetzen!',
+        'Regel 2 (Teil 4): Weisen Sie indirekt auf einen Fehler hin.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique'],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Der „Aber“-Killer (Live-Detektor)',
+        visualizationHint:
+          'Schalte Regel 2 („Aber → Und“) ein und aus und sieh, wie der „ABER“-Alarm sofort verschwindet!',
+        practicalApplication: {
+          title: 'Den „Aber“-Killer sofort in deinen Sprachgebrauch einbauen',
+          steps: [
+            'Streiche die Kombination „Lob + ABER + Kritik“ komplett — dein Gegenüber vergisst alles vor dem „Aber“.',
+            'Ersetze „Aber“ durch „Und“: „Deine Struktur ist richtig klar — UND wenn wir die Grafik ergänzen, wird es perfekt.“',
+            'Wo möglich, korrigiere indirekt durch Vorbild oder eine sanfte Andeutung (Schwabs Zigarren-Trick).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Sobald ein »Aber« auftaucht, erweist sich ein Lob als bloßes Vorgeplänkel und verdirbt das Kompliment. Ersetzt man »aber« durch »und«, bleibt die Anerkennung ehrlich und wirksam.',
+            pageOrContext: 'S. 238–239 · Das toxische „Aber“ (Markierung)',
+          },
+          {
+            quote:
+              'Regel 2: Weisen Sie indirekt auf einen Fehler hin (Charles Schwabs Zigarren-Trick).',
+            pageOrContext: 'S. 238–239 · Regel 2 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch2-fill', 'wfg-q-t4-sys10-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-3-eigene-fehler',
+      number: 24,
+      title: 'Teil 4 · Kap. 3: Erzählen Sie zunächst von Ihren Fehlern',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Eigene Schwächen voranstellen (S. 241–244)',
+      oneLiner:
+        'Eine Standpauke ist zehnmal leichter zu verkraften, wenn der Kritiker zuerst demütig eigene Fehler zugibt — denn niemand ist unfehlbar.',
+      bullets: [
+        'Nichte Josephine Carnegie (S. 241): Bevor Dale Carnegie seine 19-jährige Sekretärin korrigierte, erinnerte er sich und sie daran, wie viele Fehler er selbst in ihrem Alter gemacht hatte — statt Vorwürfe entstand Lernfreude.',
+        'Fürst Bernhard von Bülow bei Kaiser Wilhelm II. (S. 242 · markiert): Bülow begann seine Kritik an einem gefährlichen Kaiser-Interview damit, erst seine eigene Unzulänglichkeit gegenüber dem Kaiser einzuräumen — und schützte so das gesamte Reich vor einer diplomatischen Krise.',
+        'Psychologische Wirkung (S. 242): „Es ist viel leichter, sich eine Standpauke anzuhören, wenn das Gegenüber zuerst eigene Fehler einräumt. Niemand ist unfehlbar.“',
+        'Regel 3 (Teil 4): Sprechen Sie über eigene Fehler, bevor Sie Ihr Gegenüber kritisieren.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique'],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Regel 3 — Eigene Fehler voranstellen',
+        visualizationHint:
+          'Aktiviere Regel 3 im Transformer und erlebe, wie Augenhöhe jede Abwehrhaltung auflöst.',
+        practicalApplication: {
+          title: 'Mit eigener Fehlbarkeit auf Augenhöhe führen',
+          steps: [
+            'Bevor du jemandem einen Fehler aufzeigst, suche kurz eine ähnliche Panne aus deiner eigenen Vergangenheit.',
+            'Öffne das Gespräch demütig: „Mir ist genau das früher selbst mehrfach passiert — lass uns kurz schauen, wie wir es abfangen.“',
+            'Vermeide den Ton „von oben herab“: Wer sich selbst fehlbar zeigt, senkt die Scham und steigert sofort die Lernbereitschaft.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Es ist viel leichter, sich eine Standpauke anzuhören, wenn das Gegenüber zuerst eigene Fehler einräumt. Niemand ist unfehlbar.',
+            pageOrContext: 'S. 242 · Josephine Carnegie & Fürst von Bülow (Markierung)',
+          },
+          {
+            quote:
+              'Regel 3: Sprechen Sie über eigene Fehler, bevor Sie Ihr Gegenüber kritisieren.',
+            pageOrContext: 'S. 244 · Regel 3 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch3-tf', 'wfg-q-t4-sys10-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-4-keine-befehle',
+      number: 25,
+      title: 'Teil 4 · Kap. 4: Vermeiden Sie Befehle',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Fragen stellen statt Anweisungen erteilen (S. 245–247)',
+      oneLiner:
+        'Direkte Befehle verletzen den Stolz und erzeugen inneren Widerstand — kluge Fragen und Vorschläge dagegen wecken Kreativität und echte Eigenverantwortung.',
+      bullets: [
+        'Owen D. Young (RCA, S. 245 · markiert): Erteilte in seiner gesamten Karriere niemals einen direkten Befehl, sondern machte immer nur Vorschläge („Bitte erwägen Sie dieses“, „Meinen Sie, dass das funktionieren würde?“). Das rührt nicht an den Stolz und erzeugt Kooperationswille statt Widerstand.',
+        'Dan Santarelli & die Falschparker-Schüler (S. 245–246): Statt anzubrüllen fragte er ruhig, wie man das Parkproblem lösen könne — der Schüler fuhr sofort freiwillig weg.',
+        'Ian Macdonald in Johannesburg (S. 246–247): Bei einem unmöglich scheinenden Eilauftrag befahl er keine Überstunden, sondern fragte das Team: „Wie schaffen wir es, diesen Auftrag abzuwickeln?“ — das Team entwickelte selbst den Plan und lieferte pünktlich!',
+        'Regel 4 (Teil 4): Stellen Sie Fragen, anstatt Anweisungen zu erteilen.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique'],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Befehl → Frage (Owen D. Young & Ian Macdonald)',
+        visualizationHint:
+          'Wähle oben „Dringender Zusatzauftrag“ und aktiviere Regel 4 („Frage statt Befehl“).',
+        practicalApplication: {
+          title: 'Owen D. Youngs Frage-Formeln für Führung & Zusammenarbeit',
+          steps: [
+            'Ersetze „Mach das so!“ durch „Was meinst du, würde das so funktionieren?“ oder „Könnten wir das einmal erwägen?“',
+            'Bei knappen Deadlines (Ian Macdonald): Frage das Team nach seinem Lösungsvorschlag, statt einfach anzuordnen.',
+            'Lass dem anderen Raum zur eigenen Korrektur — das rettet seinen Stolz und steigert die Kreativität enorm.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Owen D. Young (RCA) machte immer nur Vorschläge, niemals direkte Aufträge: »Bitte erwägen Sie dieses« oder »Meinen Sie, dass das funktionieren würde?« — das rührt nicht an den Stolz und erzeugt Kooperationswille statt Widerstand.',
+            pageOrContext: 'S. 245 · Owen D. Young (Markierung)',
+          },
+          {
+            quote:
+              'Ian Macdonald fragte statt Befehlen einfach: »Wie schaffen wir es, diesen Auftrag abzuwickeln?« — Regel 4: Stellen Sie Fragen, anstatt Anweisungen zu erteilen.',
+            pageOrContext: 'S. 246–247 · Ian Macdonald & Regel 4 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch4-mc', 'wfg-q-t4-sys10-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-5-gesicht-wahren',
+      number: 26,
+      title: 'Teil 4 · Kap. 5: Lassen Sie Ihr Gegenüber das Gesicht wahren',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Würde schützen selbst bei Trennungen (S. 248–250)',
+      oneLiner:
+        'Einen Menschen öffentlich bloßzustellen oder seiner Würde zu berauben erzeugt lebenslangen Groll — echte Führungskräfte wahren selbst bei Korrekturen oder Kündigungen das Gesicht des anderen.',
+      bullets: [
+        'Charles Steinmetz bei General Electric (S. 248): Als der geniale Ingenieur als Abteilungsleiter überfordert war, feuerte GE ihn nicht demütigend, sondern verlieh ihm den neuen Ehrentitel „Beratender Chefingenieur“ — Steinmetz blieb glücklich und genial.',
+        'Wirtschaftsprüfer Marshall A. Granger (S. 248–249): Selbst bei einer notwendigen Kündigung würdigte er die Stärken des Mitarbeiters, half aktiv bei der Neuorientierung und entließ ihn mit erhobenem Kopf statt gebrochenem Stolz.',
+        'Diplomat Dwight Morrow (S. 250 · markiert): Sein Geheimnis in Verhandlungen war, „für jede Seite herauszufinden, was aus ihrer Sicht das Richtige war … niemandem das Gefühl geben, im Unrecht zu sein.“',
+        'Antoine de Saint-Exupéry (S. 250): „Jemanden in seiner Würde zu verletzen ist verbrecherisch“ → Regel 5 (Teil 4): Lassen Sie Ihr Gegenüber das Gesicht wahren.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique'],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Würde & Gesichtsschutz in heiklen Gesprächen',
+        visualizationHint:
+          'Aktiviere Regel 5 („Gesicht wahren“) im Führungs-Transformer und prüfe die Wirkung auf Würde & Kooperation.',
+        practicalApplication: {
+          title: 'Die 3 Gebote des Gesichtsschutzes (Steinmetz, Morrow & Saint-Exupéry)',
+          steps: [
+            'Kritisier niemals jemanden vor Dritten, vor Kunden oder im Gruppen-Chat — Kritik gehört immer unter vier Augen.',
+            'Wenn jemand eine Rolle wechseln oder gehen muss (Steinmetz / Granger): Finde eine würdevolle Perspektive, die seine Stärken anerkennt.',
+            'Hebe nach Dwight Morrow hervor, was an der Position des anderen nachvollziehbar war — gib niemandem das Gefühl, dumm oder „im Unrecht“ zu sein.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Dwight Morrow: Für jede Seite herausfinden, was aus ihrer Sicht das Richtige war — und niemandem das Gefühl geben, im Unrecht zu sein.',
+            pageOrContext: 'S. 250 · Dwight Morrow (Markierung)',
+          },
+          {
+            quote:
+              'Antoine de Saint-Exupéry: Jemanden in seiner Würde zu verletzen ist verbrecherisch. — Regel 5: Lassen Sie Ihr Gegenüber das Gesicht wahren.',
+            pageOrContext: 'S. 250 · Saint-Exupéry & Regel 5 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch5-ar', 'wfg-q-t4-sys10-connect'],
+      },
+    },
+    {
+      id: 'wfg-t4-ch-6-erfolg-anspornen',
+      number: 27,
+      title: 'Teil 4 · Kap. 6: Wie man das Gegenüber zum Erfolg anspornt',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Präzises Mikro-Lob & Skinners Belohnungsgesetz (S. 251–255)',
+      oneLiner:
+        'Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf: Wer selbst den kleinsten Fortschritt präzise und ehrlich lobt, kann Menschen regelrecht transformieren.',
+      bullets: [
+        'Pete Barlow, Jess Lair & weltberühmte Lebenswenden (S. 251–253): Zirkustrainer Barlow lobte jedes kleinste Kunststück; Jess Lair nannte Lob „Sonnenlicht für die Seele“ — und einzelne Ermutigungen machten erst Charles Dickens, Enrico Caruso und H.G. Wells zu Weltstars!',
+        'B.F. Skinner (S. 253 · markiert): „Bei Belohnung lernt ein Wesen besser als bei Bestrafung.“',
+        'Keith Roper in seiner Druckerei (S. 253–254 · ausführlich markiert): Er lobte einen unmotivierten jungen Mitarbeiter nicht pauschal, sondern „erklärte genau, worin sich seine Arbeit von der anderer unterschied … sobald das Lob präzisiert wird, erscheint es ehrlicher — es ist wahres Lob und dient nicht nur dazu, andere zu manipulieren.“',
+        'William James (S. 254–255 · markiert): Wir nutzen nur einen kleinen Teil unserer Fähigkeiten — „Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf“ → Regel 6 (Teil 4): Loben Sie jeden, auch den kleinsten Erfolg. Sprechen Sie tiefempfunden Beifall aus und sparen Sie nicht mit Lob.',
+      ],
+      relatedSystemIds: [
+        'sys-leadership-tactful-critique',
+        'sys-criticism-boomerang',
+        'sys-appreciation-engine',
+      ],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'System 10 im Kapitel: Alle 6 Führungsregeln + Keith Ropers präzises Mikro-Lob',
+        visualizationHint:
+          'Aktiviere alle 6 Regeln bis zu Regel 6 („Präzises Mikro-Lob“) für das vollständige Führungs-Meisterstück!',
+        practicalApplication: {
+          title: 'Keith Ropers Regel für echtes, transformierendes Lob (S. 254)',
+          steps: [
+            'Lobe sofort schon den allerersten kleinen Fortschritt (Skinner & Barlow) — warte nicht erst auf Perfektion.',
+            'Präzisiere dein Lob nach Keith Roper: Nenne exakt, WAS besonders gut war und WARUM es einen Unterschied gemacht hat.',
+            'Prüfe die Echtheit (S. 254): Die Regeln wirken nur aus ganzem Herzen — nie als schnelle Manipulations-Tricks.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'B.F. Skinner: Bei Belohnung lernt ein Wesen besser als bei Bestrafung.',
+            pageOrContext: 'S. 253 · Lerntheorie in der Führung (Markierung)',
+          },
+          {
+            quote:
+              'Keith Roper legte besonderen Wert darauf, genau zu erklären, worin sich die Arbeit des jungen Mannes unterschied … sobald das Lob präzisiert wird, erscheint es uns ehrlicher — es ist wahres Lob und dient nicht nur dazu, andere zu manipulieren.',
+            pageOrContext: 'S. 254 · Keith Roper (ausführlich markiert)',
+          },
+          {
+            quote:
+              'Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf. — Regel 6: Loben Sie jeden, auch den kleinsten Erfolg. Sprechen Sie tiefempfunden Beifall aus und sparen Sie nicht mit Lob.',
+            pageOrContext: 'S. 255 · William James & Regel 6 (Markierung)',
+          },
+        ],
+        quizIds: ['wfg-q-t4-ch6-mc', 'wfg-q-t4-sys10-connect'],
+      },
+    },
   ],
   systems: [
     {
@@ -581,7 +1536,7 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 01',
       title: 'Der Kritik-Bumerang & Psychologische Sicherheit',
       tagline: 'Warum Kritik Widerstand & Ehrgeiz-Tod erzeugt — und Lob Höchstleistung weckt',
-      chapterNumbers: [1, 2],
+      chapterNumbers: [1, 2, 27],
       chapterContributions: [
         {
           chapterNumber: 1,
@@ -594,6 +1549,12 @@ const wieManFreundeGewinntBook: BookDefinition = {
           chapterTitle: 'Das große Geheimnis — Regel 2',
           contribution:
             'Charles Schwabs 1-Mio.-$-Beweis (Kritik vom Vorgesetzten tötet Ehrgeiz; Lob-Atmosphäre gewinnt immer) & Rockefellers 60-%-Lob statt Vorwurf.',
+        },
+        {
+          chapterNumber: 27,
+          chapterTitle: 'Teil 4 · Kap. 6: Zum Erfolg anspornen — Regel 6',
+          contribution:
+            'B.F. Skinners Belohnungsgesetz, Keith Ropers präzises Lob in der Druckerei & William James („Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf“).',
         },
       ],
       oneLiner:
@@ -641,7 +1602,7 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 02',
       title: 'Schubladen-Filter, Perspektivwechsel & Zuhör-Deeskalation',
       tagline: 'Konflikte deeskalieren, Wut ausreden lassen & die Welt durch fremde Augen sehen',
-      chapterNumbers: [1, 3, 7],
+      chapterNumbers: [1, 3, 7, 10, 17, 18],
       chapterContributions: [
         {
           chapterNumber: 1,
@@ -660,6 +1621,24 @@ const wieManFreundeGewinntBook: BookDefinition = {
           chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens — Regel 4',
           contribution:
             'Zuhör-Deeskalation: Lincoln bei seinem Nachbarn, Julian Detmers wütender Kunde (→ Rekord-Bestellung) & NY-Telephone-Querulant (zahlt nach 4 Zuhör-Treffen freiwillig alles).',
+        },
+        {
+          chapterNumber: 10,
+          chapterTitle: 'Teil 3 · Kap. 1: Streit vermeiden',
+          contribution:
+            '9-Punkte-Deeskalations-Checkliste aus „Economic Press“ (S. 151–152) & Franklins Warnung vor dem hohlen Sieg.',
+        },
+        {
+          chapterNumber: 17,
+          chapterTitle: 'Teil 3 · Kap. 8: Die Zauberformel',
+          contribution:
+            'Kenneth M. Goodes Perspektiv-Formel & Harvard-Dekan Donhams 2-Stunden-Vorbereitung aus Sicht des anderen.',
+        },
+        {
+          chapterNumber: 18,
+          chapterTitle: 'Teil 3 · Kap. 9: Zeigen Sie Verständnis',
+          contribution:
+            'Carnegies Zauberspruch („Ich kann es Ihnen kein bisschen verdenken …“), Alcott-Hörerin, Tafts Schubladenbrief & Opernstar Schaljapin.',
         },
       ],
       oneLiner:
@@ -720,7 +1699,7 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 03',
       title: 'Der Motivations-Motor: Geltungsdrang, Wertschätzung & stille Komplimente',
       tagline: 'Wie offene Anerkennung, Namen merken & gebanntes Zuhören Menschen begeistern',
-      chapterNumbers: [2, 3, 4, 6, 7],
+      chapterNumbers: [2, 3, 4, 6, 7, 9, 21, 27],
       chapterContributions: [
         {
           chapterNumber: 2,
@@ -751,6 +1730,24 @@ const wieManFreundeGewinntBook: BookDefinition = {
           chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens',
           contribution:
             'Implizites Kompliment (Jack Woodford & Harvard-Präsident Eliot): Gebanntes, ungeteiltes Zuhören ist eine der schmeichelhaftesten Formen von Anerkennung.',
+        },
+        {
+          chapterNumber: 9,
+          chapterTitle: 'Teil 2 · Kap. 6: Sympathien auf den ersten Blick',
+          contribution:
+            'Goldene Regel über alle Weltreligionen, Alltags-Höflichkeiten als Schmieröl, George Eastmans englische Eiche & Disraeli.',
+        },
+        {
+          chapterNumber: 21,
+          chapterTitle: 'Teil 3 · Kap. 12: Die Herausforderung',
+          contribution:
+            'Gesunder Wettbewerb (Schwabs Kreide-„6“ & Herzberg) befriedigt das tiefe Bedürfnis, wichtig zu sein und sich selbst zu übertreffen.',
+        },
+        {
+          chapterNumber: 27,
+          chapterTitle: 'Teil 4 · Kap. 6: Zum Erfolg anspornen',
+          contribution:
+            'Keith Ropers präzises Lob statt hohler Schmeichelei + Dickens, Caruso & H.G. Wells als Beweis lebensverändernder Ermutigung.',
         },
       ],
       oneLiner:
@@ -815,13 +1812,19 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 04',
       title: 'Das Köder- & Win-Win-Prinzip: Wünsche wecken statt überreden',
       tagline: 'Der Köder muss dem Fisch schmecken — nicht dem Angler (Regel 3)',
-      chapterNumbers: [3],
+      chapterNumbers: [3, 8],
       chapterContributions: [
         {
           chapterNumber: 3,
           chapterTitle: 'Der Köder muss dem Fisch schmecken — Regel 3',
           contribution:
             'Erdbeeren vs. Würmer, Overstreet, Stopp-Frage (S. 67), Win-Win ohne Manipulation, Hotel-Ballsaal, Vermylen-Brief, Barbara Anderson (11/12) & Shell-Tankstelle.',
+        },
+        {
+          chapterNumber: 8,
+          chapterTitle: 'Teil 2 · Kap. 5: Interesse wecken — Regel 5',
+          contribution:
+            'Über die Interessen des Gegenübers sprechen (Roosevelt, Chalifs 1-Mio.-$-Scheck, Duvernoys Hotel Greeters & Harrimans Win-Win).',
         },
       ],
       oneLiner:
@@ -877,7 +1880,7 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 05',
       title: 'Der Sympathie-Magnet: Aufrichtiges Interesse, Namen & Zuhören',
       tagline: 'Wie du die „Ich“-Falle verlässt und in jedem Gespräch echte Verbundenheit schaffst',
-      chapterNumbers: [4, 6, 7],
+      chapterNumbers: [4, 6, 7, 8, 15],
       chapterContributions: [
         {
           chapterNumber: 4,
@@ -896,6 +1899,18 @@ const wieManFreundeGewinntBook: BookDefinition = {
           chapterTitle: 'Teil 2 · Kap. 4: Die Kunst des Zuhörens',
           contribution:
             'Botaniker-Dinner, Harvard-Präsident Eliot, Sigmund Freud & das 100×-Prinzip (eigene Zahnschmerzen vs. Hungersnot in China).',
+        },
+        {
+          chapterNumber: 8,
+          chapterTitle: 'Teil 2 · Kap. 5: Interesse wecken',
+          contribution:
+            'Roosevelts nächtliche Gäste-Vorbereitung, Chalifs 1-Mio.-$-Scheck-Story & Duvernoys „Hotel Greeters“-Vertrag.',
+        },
+        {
+          chapterNumber: 15,
+          chapterTitle: 'Teil 3 · Kap. 6: Geschickt mit Beschwerden umgehen',
+          contribution:
+            'G.B.R. mit Kehlkopfentzündung (1,5-Mio.-$-Auftrag), Mrs. Druckenbrods Hühner & La Rochefoucauld: Nie unterbrechen, Gegenüber reden lassen.',
         },
       ],
       oneLiner:
@@ -1003,6 +2018,340 @@ const wieManFreundeGewinntBook: BookDefinition = {
           },
         ],
         quizIds: ['wfg-q-william-james', 'wfg-q-t2-rules-connect'],
+      },
+    },
+    {
+      id: 'sys-conflict-disarm',
+      badge: 'SYSTEM 07',
+      title: 'Streit-Immunsystem & Diplomatisches Entwaffnen',
+      tagline: 'Wie du Auseinandersetzungen vermeidest, Ego-Blockaden auflöst & mit Sanftmut gewinnst',
+      chapterNumbers: [10, 11, 12, 13],
+      chapterContributions: [
+        {
+          chapterNumber: 10,
+          chapterTitle: 'Teil 3 · Kap. 1: Ein Streit lässt sich nicht gewinnen',
+          contribution:
+            'Franklins hohler Sieg, „gegen seinen Willen überzeugt“ & die komplett markierte 9-Punkte-Deeskalations-Checkliste (Economic Press, S. 151–152).',
+        },
+        {
+          chapterNumber: 11,
+          chapterTitle: 'Teil 3 · Kap. 2: Nie „Das ist falsch“ sagen',
+          contribution:
+            'Carnegies Weiße Magie („Vielleicht liege ich falsch …“), James Harvey Robinson, Carl Rogers & Franklins Verbot dogmatischer Wörter.',
+        },
+        {
+          chapterNumber: 12,
+          chapterTitle: 'Teil 3 · Kap. 3: Irrtum sofort & vehement zugeben',
+          contribution:
+            'Hund Rex & Polizist (Großherzigkeit statt Anzeige) sowie Werbegrafiker Warren (nimmt dem Kritiker den Wind aus den Segeln).',
+        },
+        {
+          chapterNumber: 13,
+          chapterTitle: 'Teil 3 · Kap. 4: Mit Freundlichkeit ans Ziel',
+          contribution:
+            'Woodrow Wilsons geballte Fäuste, Lincolns Tropfen Honig, Robert F. Blacks Streik-Wende (Baseball/Bowling) & Äsops Fabel Sonne vs. Wind.',
+        },
+      ],
+      oneLiner:
+        'Vier Regeln bilden Carnegies Schutzschild gegen eskalierende Debatten: Streit meiden (9-Punkte-Plan), nie „Das ist falsch“ sagen (Weiße Magie), eigene Irrtümer sofort zugeben (Rex) und mit Freundlichkeit statt Gewalt vorgehen (Sonne vs. Wind).',
+      bullets: [
+        '9-Punkte-Notfallplan (S. 151–152): Spontaner Reaktion misstrauen, zuerst zuhören, Übereinstimmungen suchen, Irrtum zugeben, eingehende Prüfung versprechen & Bedenkzeit nehmen.',
+        'Weiße Magie (S. 155 & 160): Dogmatische Wörter („zweifelsohne“) streichen → „Vielleicht liege ich falsch. Schauen wir uns die Tatsachen an.“',
+        'Sofortige Selbstkritik (S. 166–170): Wer eigene Fehler vehement einräumt, zwingt den anderen psychologisch in Großherzigkeit.',
+        'Sonne vs. Wind (S. 174–180): Ein Tropfen Honig fängt mehr Fliegen als ein Eimer Galle — Sanftmut schlägt Zorn.',
+      ],
+      deepDive: {
+        visualization: ConflictDeescalationWhiteMagicLab,
+        visualizationTitle: 'Der 9-Punkte-Deeskalations- & „Weiße-Magie“-Konfliktlöser',
+        visualizationHint:
+          'Nutze beide Tabs: Checkliste von 96 °C auf 18 °C abkühlen + Weiße Magie, Rex, Warren & Sonne vs. Wind testen.',
+        practicalApplication: {
+          title: 'Das 4-Stufen-Streit-Immunsystem im Alltag',
+          steps: [
+            'Spürst du Streit-Hitze? Aktiviere sofort die 9-Punkte-Checkliste (erst zuhören, Übereinstimmungen nennen, Bedenkzeit nehmen).',
+            'Ersetze jedes „Das stimmt nicht!“ durch Weiße Magie („Zurzeit stellt es sich mir so dar — schauen wir uns die Fakten an“).',
+            'Bei eigenem Fehler: sofort & klar einräumen (Rex/Warren), statt dich herauszureden.',
+            'Starte heikle Gespräche immer wie die Sonne statt wie der Sturmwind — mit Wärme und Freundlichkeit.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Ein Mensch, der überzeugt wird gegen seinen Willen, bleibt seiner Meinung treu im Stillen.',
+            pageOrContext: 'Teil 3 · Kap. 1 · S. 147',
+          },
+          {
+            quote:
+              '»Vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns die Tatsachen an.« — In diesem Satz steckt Weiße Magie.',
+            pageOrContext: 'Teil 3 · Kap. 2 · S. 155',
+          },
+          {
+            quote:
+              'Sanftmut und Freundlichkeit sind immer mächtiger als Wut und Stärke (Äsops Sonne vs. Wind).',
+            pageOrContext: 'Teil 3 · Kap. 4 · S. 179–180',
+          },
+        ],
+        quizIds: [
+          'wfg-q-t3-ch1-mc',
+          'wfg-q-t3-ch2-fill',
+          'wfg-q-t3-ch3-ar',
+          'wfg-q-t3-ch4-mc',
+          'wfg-q-t3-sys7-connect',
+        ],
+      },
+    },
+    {
+      id: 'sys-persuasion-yes-empathy',
+      badge: 'SYSTEM 08',
+      title: 'Psychologie der Überzeugung: Ja-Kette, Ideen-Eigentum & Verständnis',
+      tagline: 'Wie Menschen sich selbst überzeugen — durch „Ja, ja“, Zuhören, Mitgestalten & Mitgefühl',
+      chapterNumbers: [14, 15, 16, 17, 18],
+      chapterContributions: [
+        {
+          chapterNumber: 14,
+          chapterTitle: 'Teil 3 · Kap. 5: Sofort Zustimmung bekommen',
+          contribution:
+            'Harry Overstreets Billardkugel-Prinzip („Nein“ blockiert den ganzen Organismus) & Sokratische „Ja, ja“-Kette (Westinghouse 47 °C, Bankkonto).',
+        },
+        {
+          chapterNumber: 15,
+          chapterTitle: 'Teil 3 · Kap. 6: Gegenüber reden lassen',
+          contribution:
+            'G.B.R. mit Kehlkopfentzündung (1,5-Mio.-$-Auftrag), Mrs. Druckenbrods Hühner („Menschen müssen selbst kaufen“) & La Rochefoucauld.',
+        },
+        {
+          chapterNumber: 16,
+          chapterTitle: 'Teil 3 · Kap. 7: Eigene Idee des Gegenübers',
+          contribution:
+            'Eugene Wessons unfertige Skizzen, Colonel Edward M. House bei Präsident Wilson & Laotses Bescheidenheit.',
+        },
+        {
+          chapterNumber: 17,
+          chapterTitle: 'Teil 3 · Kap. 8: Die Zauberformel (Perspektivwechsel)',
+          contribution:
+            'Kenneth M. Goodes Erfolgsformel & Harvard-Dekan Donhams 2-Stunden-Vorbereitung aus den Augen des Gegenübers.',
+        },
+        {
+          chapterNumber: 18,
+          chapterTitle: 'Teil 3 · Kap. 9: Verständnis & Mitgefühl',
+          contribution:
+            'Carnegies Zauberspruch (S. 207), Alcott-Hörerin, Opernstar Schaljapin (Sol Hurok) & Dr. Arthur I. Gates.',
+        },
+      ],
+      oneLiner:
+        'Echte Überzeugung drückt niemandem Argumente auf: Sie startet mit unstrittigen „Ja“-Fragen, lässt den anderen 70 % reden, macht ihn zum Co-Autor der Idee und begegnet seinen Gefühlen mit echtem Verständnis.',
+      bullets: [
+        'Sokratische Ja-Kette (Kap. 5): Erst gemeinsame Ziele & leichte „Ja“-Antworten sammeln, bevor ein heikler Punkt kommt.',
+        'Reden lassen statt überreden (Kap. 6): Wer nicht unterbricht und klug fragt, lässt Kunden & Partner sich selbst überzeugen.',
+        'Ideen-Eigentum (Kap. 7): Unfertige Skizzen (Wesson) & sanfte Impulse (Colonel House) machen dein Gegenüber zum begeisterten Eigentümer der Lösung.',
+        'Zauberformel & Zauberspruch (Kap. 8–9): Erst wohlwollend die fremde Perspektive einnehmen (Goode/Donham) und dann mit dem Zauberspruch (S. 207) echtes Mitgefühl zeigen.',
+      ],
+      deepDive: {
+        visualization: YesChainAndOwnershipLab,
+        visualizationTitle: 'Die Sokratische „Ja-Kette“ & Ideen-Eigentum-Werkstatt',
+        visualizationHint:
+          'Teste beide Tabs: Billardkugel-Simulator („Nein“ vs. „Ja, ja“) sowie Wessons Skizzen & Carnegies Zauberspruch.',
+        practicalApplication: {
+          title: 'Das 5-Schritt-Überzeugungs-Playbook (Teil 3 · Kap. 5–9)',
+          steps: [
+            'Geh vorab 5 Minuten in den Schuhen deines Gegenübers (Donham & Goode).',
+            'Starte mit 2–3 unstrittigen „Ja“-Fragen rund um euer gemeinsames Ziel (Sokratische Methode).',
+            'Halte dich zurück, unterbrich niemals und lass dein Gegenüber seine Sicht voll aussprechen.',
+            'Bei Ärger oder Sorgen: Nutze ehrlich den Zauberspruch („Ich kann es Ihnen kein bisschen verdenken …“).',
+            'Lade den anderen mit unfertigen Skizzen oder offenen Fragen ein, die Lösung selbst mitzugestalten.',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Menschen lassen sich nicht kaufen — sie müssen selbst kaufen.',
+            pageOrContext: 'Teil 3 · Kap. 6 · S. 191–192',
+          },
+          {
+            quote:
+              'Niemand mag das Gefühl, überredet zu werden. Man möchte nach eigenen Wünschen, Bedürfnissen und Gedanken befragt werden.',
+            pageOrContext: 'Teil 3 · Kap. 7 · S. 196–197 (Eugene Wesson)',
+          },
+          {
+            quote:
+              'Ich kann es Ihnen kein bisschen verdenken, dass Sie dieser Meinung sind. Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.',
+            pageOrContext: 'Teil 3 · Kap. 9 · S. 207 (Carnegies Zauberspruch)',
+          },
+        ],
+        quizIds: [
+          'wfg-q-t3-ch5-mc',
+          'wfg-q-t3-ch6-mc',
+          'wfg-q-t3-ch7-mc',
+          'wfg-q-t3-ch8-fill',
+          'wfg-q-t3-ch9-ar',
+          'wfg-q-t3-sys8-connect',
+        ],
+      },
+    },
+    {
+      id: 'sys-motives-stage-challenge',
+      badge: 'SYSTEM 09',
+      title: 'Wirkung & Antrieb: Edlere Motive, Inszenierung & Wettbewerb',
+      tagline: 'Wie Fairness-Appelle, lebendige Bühnenbilder & sportlicher Ehrgeiz Berge versetzen',
+      chapterNumbers: [19, 20, 21],
+      chapterContributions: [
+        {
+          chapterNumber: 19,
+          chapterTitle: 'Teil 3 · Kap. 10: Appell an das bessere Ich',
+          contribution:
+            'J.P. Morgans 2 Motive, Hamilton Farrells „Menschen oder Affen“ & James L. Thomas’ 5-Schritte-Autohaus-Methode (5/6 zahlen voll, 6/6 kaufen Neuwagen).',
+        },
+        {
+          chapterNumber: 20,
+          chapterTitle: 'Teil 3 · Kap. 11: Ideen inszenieren',
+          contribution:
+            '„One Day“ (307-Seiten-Buch), 2 lebende Ratten (5× Umsatz), Jim Yeamans’ klirrende Münzen & Boyntons 32 Hautcreme-Dosen mit Umfrage-Stickern.',
+        },
+        {
+          chapterNumber: 21,
+          chapterTitle: 'Teil 3 · Kap. 12: Die Herausforderung als letztes Mittel',
+          contribution:
+            'Charles Schwabs Kreide-„6 → 7 → 10“ im Stahlwerk, Al Smith & Sing Sing (Lawes) sowie Frederick Herzbergs Arbeitsmotivation.',
+        },
+      ],
+      oneLiner:
+        'Wenn bloße Sachargumente abprallen, zünden drei Hochleistungs-Hebel: an das edlere Selbstbild appellieren (Autohaus 5/6), Fakten sinnlich inszenieren (32 Dosen) und fairen Wettbewerb wecken (Schwabs Kreide-„6“).',
+      bullets: [
+        'Edlere Motive (Kap. 10): Behandle selbst schwierige Verhandlungspartner sichtbar als ehrlich und fair — fast alle wollen diesem positiven Bild gerecht werden.',
+        'Dramatische Inszenierung (Kap. 11): Trockene Wahrheit langweilt; lebendige Bilder, Objekte und kleine Aktionen (Münzen, 32 Dosen) überzeugen binnen Sekunden.',
+        'Herausforderung & Wettbewerb (Kap. 12): Die Chance, sich selbst zu übertreffen (Schwabs Kreide-„6 → 7 → 10“), weckt Ehrgeiz ganz ohne Druck oder Kritik.',
+      ],
+      deepDive: {
+        visualization: DramatizationAndChallengeLab,
+        visualizationTitle: 'Die „Inszenierung & Kreide-6“-Motivations-Bühne',
+        visualizationHint:
+          'Vergleiche oben trockene Fakten vs. Inszenierung/Autohaus und klicke unten durch Schwabs Kreide-Tafel (6 → 7 → 10).',
+        practicalApplication: {
+          title: 'Die 3 Wirkungs-Booster für Verhandlung, Pitch & Team-Energie',
+          steps: [
+            'Bei strittigen Fragen: Appelliere an Fairness und Integrität statt zu drohen (Autohaus-Methode).',
+            'Bei Präsentationen: Überlege dir 1 konkretes Anschauungs-Objekt oder sichtbares Experiment (Boynton/Yeamans).',
+            'Bei trägen Routinen: Setze eine faire, sichtbare Bestmarke oder sportliche Team-Challenge (Schwabs Kreidezahl).',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Personen, die mogeln wollen, bleiben meist fair, wenn man ihnen das Gefühl gibt, sie für ehrlich, aufrichtig und fair zu halten.',
+            pageOrContext: 'Teil 3 · Kap. 10 · S. 218–220 (James L. Thomas)',
+          },
+          {
+            quote:
+              'Fakten müssen lebendig, interessant und dramatisch aufbereitet werden.',
+            pageOrContext: 'Teil 3 · Kap. 11 · S. 221',
+          },
+          {
+            quote:
+              'Jeder erfolgreiche Mensch schätzt den Wettbewerb — er befriedigt das Bedürfnis, wichtig zu sein.',
+            pageOrContext: 'Teil 3 · Kap. 12 · S. 229',
+          },
+        ],
+        quizIds: [
+          'wfg-q-t3-ch10-mc',
+          'wfg-q-t3-ch11-mc',
+          'wfg-q-t3-ch11-slider',
+          'wfg-q-t3-ch12-slider',
+          'wfg-q-t3-sys9-connect',
+        ],
+      },
+    },
+    {
+      id: 'sys-leadership-tactful-critique',
+      badge: 'SYSTEM 10',
+      title: 'Souveräne Führung & Taktvolle Kritik ohne Groll',
+      tagline: 'Die 6 Führungsregeln aus Teil 4: Wie Korrektur motiviert statt verletzt',
+      chapterNumbers: [22, 23, 24, 25, 26, 27],
+      chapterContributions: [
+        {
+          chapterNumber: 22,
+          chapterTitle: 'Teil 4 · Kap. 1: Erst ehrliches Lob',
+          contribution:
+            'Zahnärztin-Betäubungs-Prinzip, Lincolns Brief an General Hooker & McKinleys taktvolle Wahlkampfrede.',
+        },
+        {
+          chapterNumber: 23,
+          chapterTitle: 'Teil 4 · Kap. 2: Indirekt kritisieren & „Aber“-Killer',
+          contribution:
+            'Das toxische Wort „Aber“ durch „Und“ ersetzen, Charles Schwabs Zigarren-Trick & John Wanamakers stilles Vorbild.',
+        },
+        {
+          chapterNumber: 24,
+          chapterTitle: 'Teil 4 · Kap. 3: Eigene Fehler zuerst nennen',
+          contribution:
+            'Nichte Josephine Carnegie & Fürst Bernhard von Bülow bei Kaiser Wilhelm II. („Niemand ist unfehlbar“).',
+        },
+        {
+          chapterNumber: 25,
+          chapterTitle: 'Teil 4 · Kap. 4: Fragen statt Befehle',
+          contribution:
+            'Owen D. Young (RCA: nur Vorschläge) & Ian Macdonald in Johannesburg („Wie schaffen wir es …?“).',
+        },
+        {
+          chapterNumber: 26,
+          chapterTitle: 'Teil 4 · Kap. 5: Gesicht wahren',
+          contribution:
+            'Charles Steinmetz’ neuer Titel bei GE, Marshall A. Grangers würdevolle Trennung, Dwight Morrow & Saint-Exupéry.',
+        },
+        {
+          chapterNumber: 27,
+          chapterTitle: 'Teil 4 · Kap. 6: Kleinsten Erfolg präzise loben',
+          contribution:
+            'B.F. Skinners Belohnungsgesetz, Keith Ropers präzises Druckerei-Lob, Dickens/Caruso/Wells & William James.',
+        },
+      ],
+      oneLiner:
+        'Starke Führungskräfte verändern Menschen ohne Verletzung und Groll: Sie starten mit echtem Lob, streichen „Aber“, räumen eigene Fehler ein, fragen statt zu befehlen, schützen die Würde und loben jeden noch so kleinen Fortschritt präzise.',
+      bullets: [
+        'Zahnärztin + „Aber“-Killer (Kap. 1–2): Erst konkret loben, dann „Und“ statt „Aber“ nutzen und Fehler möglichst indirekt andeuten (Schwabs Zigarren).',
+        'Augenhöhe & Kooperation (Kap. 3–4): Eigene Fehler zuerst nennen (Josephine/Bülow) und mit Fragen statt Befehlen führen (Owen D. Young, Ian Macdonald).',
+        'Würde-Schutz (Kap. 5): Niemanden bloßstellen — selbst bei Umbesetzungen oder Trennungen das Gesicht wahren (Steinmetz, Dwight Morrow, Saint-Exupéry).',
+        'Wachstums-Turbo (Kap. 6): Präzises Mikro-Lob nach Keith Roper & B.F. Skinner lässt Fähigkeiten aufblühen statt unter Kritik verkümmern.',
+      ],
+      deepDive: {
+        visualization: LeadershipCritiqueTransformerLab,
+        visualizationTitle: 'Wildcard · Der „Aber“-Killer & Führungs-Kritik-Transformer',
+        visualizationHint:
+          'Schalte alle 6 Führungsregeln einzeln zu und beobachte, wie aus einem harschen Befehl motivierende Führung wird!',
+        practicalApplication: {
+          title: 'Die 6-Punkte-Checkliste vor jedem schwierigen Feedback-Gespräch',
+          steps: [
+            '1. Unter vier Augen sprechen (Gesichtsschutz) und mit einer ehrlichen, konkreten Stärke beginnen (Zahnärztin).',
+            '2. Kein „Aber“! Mit „Und“ überleiten und wenn möglich kurz einen eigenen früheren Fehler teilen.',
+            '3. Keinen Befehl erteilen — stattdessen eine kooperative Frage stellen („Was meinst du, wie lösen wir …?“).',
+            '4. Sobald sich auch nur eine Kleinigkeit bessert: Sofort und nach Keith Roper ganz präzise loben!',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              'Sobald ein »Aber« auftaucht, erweist sich ein Lob als bloßes Vorgeplänkel und verdirbt das Kompliment.',
+            pageOrContext: 'Teil 4 · Kap. 2 · S. 238–239',
+          },
+          {
+            quote:
+              'Owen D. Young machte immer nur Vorschläge, niemals Aufträge — das rührt nicht an den Stolz und erzeugt Kooperationswille statt Widerstand.',
+            pageOrContext: 'Teil 4 · Kap. 4 · S. 245',
+          },
+          {
+            quote:
+              'Sobald das Lob präzisiert wird, erscheint es uns ehrlicher — Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf.',
+            pageOrContext: 'Teil 4 · Kap. 6 · S. 254–255 (Keith Roper & William James)',
+          },
+        ],
+        quizIds: [
+          'wfg-q-t4-ch1-mc',
+          'wfg-q-t4-ch2-fill',
+          'wfg-q-t4-ch3-tf',
+          'wfg-q-t4-ch4-mc',
+          'wfg-q-t4-ch5-ar',
+          'wfg-q-t4-ch6-mc',
+          'wfg-q-t4-sys10-connect',
+        ],
       },
     },
   ],
@@ -1496,6 +2845,931 @@ const wieManFreundeGewinntBook: BookDefinition = {
           leftSub: 'Kap. 4 · S. 115–125',
           right: 'Botaniker-Dinner & Julian Detmer',
           rightSub: 'Implizites Kompliment & 100×-Prinzip',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-t2-ch5-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-5-interessen',
+      systemId: 'sys-sympathy-magnet',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 2 · Kap. 5 (S. 126–130)',
+      prompt:
+        'Wie gelang es Bäckerei-Vertreter Henry G. Duvernoy nach vier Jahren vergeblicher Versuche endlich, den Backwaren-Vertrag eines großen Hotels zu gewinnen?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er unterbot die Preise der Konkurrenz um 30 %',
+          sublabel: 'Reiner Preisdruck',
+        },
+        {
+          id: 'b',
+          label: 'Er recherchierte die Leidenschaft des Managers („Hotel Greeters“) und sprach begeistert darüber',
+          sublabel: 'Regel 5 · Interessen des Gegenübers',
+        },
+        {
+          id: 'c',
+          label: 'Er schickte jeden Morgen kostenlose Kuchenproben an die Rezeption',
+          sublabel: 'Ungefragte Proben',
+        },
+        {
+          id: 'd',
+          label: 'Er beschwerte sich beim Hotel-Eigentümer über den Einkäufer',
+          sublabel: 'Druck von oben',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Wie Theodore Roosevelt (nächtliche Gäste-Vorbereitung) und Edward L. Chalif (1-Mio.-$-Scheck) sprach Duvernoy zuerst über das Herzens-Thema seines Gegenübers — kurz darauf rief der Manager selbst wegen des Vertrags an!',
+    },
+    {
+      id: 'wfg-q-t2-ch6-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-6-sympathie-wichtig',
+      systemId: 'sys-appreciation-engine',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 2 · Kap. 6 (S. 135 & 140–142)',
+      prompt: 'Prüfe diese Aussage zu Teil 2 · Kapitel 6:',
+      statement:
+        'James Adamson gewann bei Kodak-Gründer George Eastman einen 90.000-Dollar-Auftrag, weil er statt sofort sein Produkt zu pitchen erst aufrichtig Eastmans Liebe zu englischer Eiche und Holzarbeiten würdigte.',
+      isTrue: true,
+      explanation:
+        'Fakt! Adamson nutzte Regel 6 („Sorgen Sie dafür, dass Ihr Gegenüber sich wichtig fühlt, und seien Sie dabei aufrichtig“) — genau wie die Goldene Regel und kleine Alltags-Höflichkeiten als Schmieröl.',
+    },
+    {
+      id: 'wfg-q-t2-ch6-fill',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t2-ch-6-sympathie-wichtig',
+      systemId: 'sys-appreciation-engine',
+      categoryId: 'philosophie',
+      type: 'fill-blank',
+      prompt: 'Vervollständige William James’ markierten Kernsatz (Teil 2 · Kap. 6, S. 133):',
+      sentenceBefore: 'Das grundlegendste Prinzip des menschlichen Wesens ist die Sehnsucht nach',
+      sentenceAfter: '.',
+      canonicalAnswer: 'Wertschätzung',
+      acceptedAnswers: ['Wertschätzung', 'Wertschaetzung', 'Anerkennung'],
+      wordBank: ['Wertschätzung', 'Reichtum', 'Kontrolle', 'Bequemlichkeit'],
+      placeholder: 'Gesuchtes Wort …',
+      explanation:
+        'William James nannte die Sehnsucht nach Wertschätzung das grundlegendste Prinzip des menschlichen Wesens — darauf beruht Regel 6 von Teil Zwei.',
+    },
+    {
+      id: 'wfg-q-t3-ch1-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-1-streit',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 1 (S. 151–152)',
+      prompt:
+        'Welcher Schritt gehört NICHT zur 9-Punkte-Deeskalations-Checkliste aus „Economic Press“ (S. 151–152)?',
+      options: [
+        {
+          id: 'a',
+          label: 'Der eigenen ersten spontanen Reaktion misstrauen',
+          sublabel: 'Ego-Reflex stoppen',
+        },
+        {
+          id: 'b',
+          label: 'Zuerst komplett zuhören und Übereinstimmungen suchen',
+          sublabel: 'Verbindung vor Trennung',
+        },
+        {
+          id: 'c',
+          label: 'Sofort klarstellen, in welchen Punkten das Gegenüber sachlich falsch liegt',
+          sublabel: 'Direkter Gegenbeweis',
+        },
+        {
+          id: 'd',
+          label: 'Nicht sofort reagieren, Bedenkzeit nehmen und eigene Irrtümer ehrlich zugeben',
+          sublabel: 'Souveräne Ruhe',
+        },
+      ],
+      correctOptionId: 'c',
+      explanation:
+        'Sofortiges Korrigieren löst Abwehr und Streit aus! Die 9-Punkte-Checkliste rät stattdessen zu Zuhören, Übereinstimmungen, ehrlicher Selbstprüfung, Dank für das Interesse und Bedenkzeit.',
+    },
+    {
+      id: 'wfg-q-t3-ch1-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-1-streit',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 3 · Kap. 1 (S. 147–149)',
+      prompt: 'Fakt oder Mythos nach Dale Carnegie & Benjamin Franklin?',
+      statement:
+        'Wer eine hitzige Debatte mit scharfer Logik gewinnt, gewinnt damit automatisch auch das langfristige Wohlwollen und die innere Überzeugung seines Gegenübers.',
+      isTrue: false,
+      explanation:
+        'Mythos! Benjamin Franklin warnte vor dem „hohlen Sieg“ ohne Wohlwollen, und Carnegie zitiert: „Ein Mensch, der überzeugt wird gegen seinen Willen, bleibt seiner Meinung treu im Stillen.“',
+    },
+    {
+      id: 'wfg-q-t3-ch2-fill',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-2-nicht-falsch',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'fill-blank',
+      prompt: 'Ergänze Carnegies „Weiße Magie“-Satz gegen Rechthaberei (Teil 3 · Kap. 2, S. 155):',
+      sentenceBefore: '„Vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns die',
+      sentenceAfter: 'an.“',
+      canonicalAnswer: 'Tatsachen',
+      acceptedAnswers: ['Tatsachen', 'Fakten'],
+      wordBank: ['Tatsachen', 'Vorwürfe', 'Meinungen', 'Fehler'],
+      placeholder: 'Ein Wort …',
+      explanation:
+        '„Vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns die Tatsachen an.“ — Gegen diese demütige Haltung kann niemand kämpfen!',
+    },
+    {
+      id: 'wfg-q-t3-ch2-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-2-nicht-falsch',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 2 (S. 160)',
+      prompt:
+        'Welche Wörter verbot sich Benjamin Franklin bewusst, um nicht dogmatisch und rechthaberisch zu wirken?',
+      options: [
+        {
+          id: 'a',
+          label: '„vielleicht“ und „möglicherweise“',
+          sublabel: 'Vorsichtige Wörter',
+        },
+        {
+          id: 'b',
+          label: '„sicherlich“ und „zweifelsohne“',
+          sublabel: 'Dogmatische Wörter → stattdessen „zurzeit stellt es sich mir so dar“',
+        },
+        {
+          id: 'c',
+          label: '„danke“ und „bitte“',
+          sublabel: 'Höflichkeitsformeln',
+        },
+        {
+          id: 'd',
+          label: '„wir“ und „gemeinsam“',
+          sublabel: 'Team-Sprache',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Franklin strich dogmatische Ausdrücke wie „sicherlich“ oder „zweifelsohne“ und nutzte stattdessen „zurzeit stellt es sich mir so dar“ — so blieb jeder Gesprächspartner offen.',
+    },
+    {
+      id: 'wfg-q-t3-ch3-ar',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-3-irrtum-zugeben',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Warum kam Dale Carnegie im Forest Park mit seinem unangeleinten Hund Rex ohne Anzeige davon — und wie nutzte Werbegrafiker Ferdinand E. Warren denselben Trick?',
+      scenario:
+        'Du hast bei einem Projekt oder gegenüber einer strengen Person einen klaren Fehler gemacht und wirst gleich zur Rede gestellt.',
+      hint: 'Denke an Regel 3 (Teil 3 · S. 166–170): Was passiert mit dem Bedürfnis nach Wichtigkeit des Kritikers, wenn du dich selbst schärfer verurteilst?',
+      answerSummary:
+        'Carnegie gab seinen Fehler sofort und vehement ohne jede Ausrede zu. Weil er sich selbst bereits verurteilte, konnte der Polizist seine Wichtigkeit nur noch durch Großherzigkeit zeigen. Genauso nahm Grafiker Warren seinem strengen Art Director durch sofortige Selbstkritik den Wind aus den Segeln.',
+      keyPoints: [
+        'Regel 3 (Teil 3): Wenn Sie sich irren, geben Sie es umgehend und vehement zu.',
+        'Hund Rex & Polizist (S. 166–167): Durch eigene Selbstkritik bleibt dem Gegenüber für sein Geltungsbedürfnis nur noch Großherzigkeit.',
+        'Ferdinand E. Warren (S. 168–170): Nimmt dem Kritiker sofort den Wind aus den Segeln und macht jede Defensive überflüssig.',
+        'Der strenge Art Director wechselte sogar die Seiten, verteidigte Warren und gab ihm neue Aufträge.',
+      ],
+      applicationTip:
+        'Wenn du im Unrecht bist: Sag schneller und klarer als dein Gegenüber „Das war mein Fehler, keine Ausrede“ — beobachte, wie die Spannung sofort fällt.',
+      explanation:
+        'Ausreden provozieren härteren Tadel; mutige, sofortige Selbstkritik weckt Großmut und Respekt.',
+    },
+    {
+      id: 'wfg-q-t3-ch3-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-3-irrtum-zugeben',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 3 · Kap. 3 (S. 168–173)',
+      prompt: 'Prüfe diese Aussage zu Regel 3 (Teil 3):',
+      statement:
+        'Wenn man einen eigenen Fehler zögerlich kleinzureden versucht, schützt man seine Autorität besser, als wenn man ihn umgehend und vehement einräumt.',
+      isTrue: false,
+      explanation:
+        'Mythos! Zögern und Ausreden wirken schwach und stacheln Kritiker erst recht an — umgehendes, vehementes Eingestehen (Rex, Warren, Elbert Hubbard) beweist echte Souveränität.',
+    },
+    {
+      id: 'wfg-q-t3-ch4-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-4-freundlichkeit',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 4 (S. 175 & 179–180)',
+      prompt:
+        'Wie entschärfte Robert F. Black (White Motor Company) einen Streik von 2.500 Arbeitern — ganz im Sinne von Äsops Fabel „Sonne vs. Wind“?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er drohte allen Streikenden per Zeitung mit sofortiger Kündigung',
+          sublabel: 'Äsops Sturmwind',
+        },
+        {
+          id: 'b',
+          label: 'Er lobte den friedlichen Verlauf, kaufte Baseballschläger und mietete Bowlingbahnen für die Streikenden',
+          sublabel: 'Ein Tropfen Honig · Äsops Sonne',
+        },
+        {
+          id: 'c',
+          label: 'Er ignorierte den Streik und verlegte die Fabrik heimlich',
+          sublabel: 'Rückzug',
+        },
+        {
+          id: 'd',
+          label: 'Er hielt eine dreistündige logische Rede über Bilanzen',
+          sublabel: 'Reine Logik',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Freundlichkeit entwaffnete die Konfrontation komplett: Die Streikenden fegten freiwillig den Werkshof sauber und beendeten den Streik binnen einer Woche — Sanftmut ist mächtiger als Gewalt (S. 175 & 180).',
+    },
+    {
+      id: 'wfg-q-t3-sys7-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-4-freundlichkeit',
+      systemId: 'sys-conflict-disarm',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe die ersten vier Überzeugungsregeln (Teil 3 · Kap. 1–4) mit dem jeweils passenden Schlüsselanker:',
+      explanation:
+        'System 07 (Streit-Immunsystem) kombiniert Streitvermeidung, Weiße Magie, sofortige Selbstkritik und freundliche Sanftmut.',
+      leftColumnTitle: 'Regel (Teil 3 · Kap. 1–4)',
+      rightColumnTitle: 'Schlüsselanker im Buch',
+      pairs: [
+        {
+          id: 't3-r1',
+          left: 'Regel 1: Streit vermeiden',
+          leftSub: 'Kap. 1 · S. 145–153',
+          right: '9-Punkte-Checkliste & hohler Sieg',
+          rightSub: 'Economic Press & Benjamin Franklin',
+        },
+        {
+          id: 't3-r2',
+          left: 'Regel 2: Nie „Das ist falsch“',
+          leftSub: 'Kap. 2 · S. 154–165',
+          right: 'Weiße Magie & kein „zweifelsohne“',
+          rightSub: '„Vielleicht liege ich falsch …“',
+        },
+        {
+          id: 't3-r3',
+          left: 'Regel 3: Irrtum sofort zugeben',
+          leftSub: 'Kap. 3 · S. 166–173',
+          right: 'Hund Rex & Grafiker Warren',
+          rightSub: 'Großherzigkeit statt Anzeige',
+        },
+        {
+          id: 't3-r4',
+          left: 'Regel 4: Freundlich beginnen',
+          leftSub: 'Kap. 4 · S. 174–181',
+          right: 'Äsops Sonne vs. Wind & Baseball',
+          rightSub: 'Tropfen Honig statt Eimer Galle',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-t3-ch5-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-5-zustimmung',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 5 (S. 182–187)',
+      prompt:
+        'Warum ist es laut Psychologe Harry Overstreet („Billardkugel-Prinzip“) so riskant, wenn dein Gegenüber zu Beginn eines Gesprächs „Nein“ sagt?',
+      options: [
+        {
+          id: 'a',
+          label: 'Weil man danach gesetzlich nicht mehr weiterverhandeln darf',
+          sublabel: 'Formale Hürde',
+        },
+        {
+          id: 'b',
+          label: 'Weil ein „Nein“ den gesamten Organismus & Stolz in Abwehr versetzt und kaum rückgängig zu machen ist',
+          sublabel: 'Physiologische & psychologische Blockade',
+        },
+        {
+          id: 'c',
+          label: 'Weil „Nein“ nur bei Preisverhandlungen schadet',
+          sublabel: 'Eingeschränkte Wirkung',
+        },
+        {
+          id: 'd',
+          label: 'Weil man nach einem „Nein“ lauter sprechen muss',
+          sublabel: 'Akustik',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Ein „Nein“ aktiviert Drüsen, Nerven, Muskeln und Stolz zur Ablehnung. Die Sokratische Methode sammelt dagegen sofort mehrere „Ja, ja“-Antworten (wie Joseph Allison bei den 47-°C-Westinghouse-Motoren).',
+    },
+    {
+      id: 'wfg-q-t3-ch5-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-5-zustimmung',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 3 · Kap. 5 (S. 182)',
+      prompt: 'Fakt oder Mythos nach Regel 5 (Teil 3)?',
+      statement:
+        'In einer schwierigen Verhandlung sollte man immer direkt mit dem größten Streitpunkt anfangen, um ihn schnell „vom Tisch zu bekommen“.',
+      isTrue: false,
+      explanation:
+        'Mythos! Carnegie rät genau zum Gegenteil: Starte niemals mit strittigen Punkten, sondern betone zuerst gemeinsame Ziele und sichere dir leichte „Ja, ja“-Antworten.',
+    },
+    {
+      id: 'wfg-q-t3-ch6-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-6-beschwerden-reden',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 6 (S. 189–192)',
+      prompt:
+        'Welche überraschende Lektion lernte Vertriebsleiter G.B.R., als er ausgerechnet vor einem 1,5-Millionen-Dollar-Termin durch Kehlkopfentzündung seine Stimme verlor?',
+      options: [
+        {
+          id: 'a',
+          label: 'Ohne perfekten Vortrag lassen sich große Aufträge nicht abschließen',
+          sublabel: 'Absage notwendig',
+        },
+        {
+          id: 'b',
+          label: 'Weil er nur Fragen auf Zettel schrieb und der Kunde eine Stunde lang redete, verkaufte sich der Kunde den Auftrag selbst',
+          sublabel: 'Regel 6 · Gegenüber viel reden lassen',
+        },
+        {
+          id: 'c',
+          label: 'Er schickte stattdessen ein 40-seitiges Handbuch per Post',
+          sublabel: 'Schriftlicher Monolog',
+        },
+        {
+          id: 'd',
+          label: 'Der Kunde brach das Treffen nach fünf Minuten ab',
+          sublabel: 'Abbruch',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Genau wie bei Mrs. Druckenbrods Hühnern gilt: „Menschen lassen sich nicht kaufen, sie müssen selbst kaufen.“ Wer nicht unterbricht und klug fragt, gewinnt (S. 189–192).',
+    },
+    {
+      id: 'wfg-q-t3-ch7-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-7-eigene-idee',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 7 (S. 196–197)',
+      prompt:
+        'Wie schaffte es Designer Eugene Wesson nach drei Jahren erfolgloser Versuche endlich, seine Stoffentwürfe an einen berühmten New Yorker Stylisten zu verkaufen?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er brachte absichtlich unfertige Skizzen mit und bat den Stylisten um Rat zur Vollendung',
+          sublabel: 'Regel 7 · Idee zur eigenen des Gegenübers machen',
+        },
+        {
+          id: 'b',
+          label: 'Er senkte den Preis pro Entwurf um die Hälfte',
+          sublabel: 'Rabatt-Strategie',
+        },
+        {
+          id: 'c',
+          label: 'Er argumentierte mit internationalen Mode-Statistiken',
+          sublabel: 'Zahlen-Druck',
+        },
+        {
+          id: 'd',
+          label: 'Er lieferte 50 komplett fertige Muster auf einmal',
+          sublabel: 'Überangebot',
+        },
+      ],
+      correctOptionId: 'a',
+      explanation:
+        'Niemand mag das Gefühl, überredet zu werden! Als der Stylist die unfertigen Skizzen mitgestaltete, wurden es seine eigenen Entwürfe — und er kaufte sie sofort (S. 196–197).',
+    },
+    {
+      id: 'wfg-q-t3-ch8-fill',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-8-zauberformel',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'fill-blank',
+      prompt: 'Vervollständige Kenneth M. Goodes „Zauberformel“ (Teil 3 · Kap. 8, S. 203):',
+      sentenceBefore: 'Erfolg im Umgang mit anderen hängt von der wohlwollenden Betrachtung des',
+      sentenceAfter: 'der anderen Person ab.',
+      canonicalAnswer: 'Standpunkts',
+      acceptedAnswers: ['Standpunkts', 'Standpunktes', 'Blickwinkels', 'Perspektive'],
+      wordBank: ['Standpunkts', 'Einkommens', 'Fehlers', 'Status'],
+      placeholder: 'Gesuchtes Wort …',
+      explanation:
+        'Kenneth M. Goode (S. 203) und Harvard-Dekan Donham (2 Stunden Vorbereitung vor dem Büro) zeigen: Wer ehrlich die Sichtweise des anderen einnimmt, findet fast immer einen gemeinsamen Weg.',
+    },
+    {
+      id: 'wfg-q-t3-ch9-ar',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-9-verstaendnis',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie lautet Dale Carnegies „Zauberspruch“ gegen Wut und Streit (S. 207) — und wie wirkte er bei der wütenden Alcott-Hörerin sowie bei Opernstar Schaljapin?',
+      scenario:
+        'Jemand schickt dir eine empörte Nachricht oder steht kurz davor, ein wichtiges Projekt wütend hinzuschmeißen.',
+      hint: 'Denke an S. 207–213: „Ich kann es Ihnen kein bisschen verdenken …“ + Sol Hurok & Dr. Arthur I. Gates.',
+      answerSummary:
+        '„Ich kann es Ihnen kein bisschen verdenken, dass Sie dieser Meinung sind. Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.“ Dieser aufrichtige Satz schmolz den Zorn der Alcott-Hörerin sofort weg — und genau dieses tiefe Mitgefühl ließ Opernstar Schaljapin bei Sol Hurok doch noch brillant auftreten.',
+      keyPoints: [
+        'Der Zauberspruch (S. 207): „Ich kann es Ihnen kein bisschen verdenken … Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.“',
+        'Alcott-Hörerin aus Philadelphia (S. 208–210): Wut verwandelte sich durch echtes Verständnis sofort in Sympathie.',
+        'Sol Hurok & Schaljapin (S. 212): „Nichts gehe über die Anteilnahme an ihren Befindlichkeiten.“',
+        'Dr. Arthur I. Gates (S. 213): Der Mensch hat ein tiefes, universelles Bedürfnis nach Mitgefühl (Regel 9).',
+      ],
+      applicationTip:
+        'Reagiere bei der nächsten hitzigen Beschwerde zuerst ausschließlich mit echtem Verständnis (Zauberspruch), bevor du irgendein Sachargument nennst.',
+      explanation:
+        'Mitgefühl stillt den emotionalen Schmerz sofort — erst danach ist das Gegenüber wieder offen für Lösungen.',
+    },
+    {
+      id: 'wfg-q-t3-sys8-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-9-verstaendnis',
+      systemId: 'sys-persuasion-yes-empathy',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe vier Überzeugungs-Strategien aus Teil 3 (Kap. 5–9) mit dem jeweiligen Buch-Beispiel:',
+      explanation:
+        'System 08 bündelt Carnegies Psychologie der Selbst-Überzeugung: Ja-Kette, Reden lassen, Ideen-Eigentum und echtes Verständnis.',
+      leftColumnTitle: 'Überzeugungs-Hebel (Kap. 5–9)',
+      rightColumnTitle: 'Buch-Beispiel',
+      pairs: [
+        {
+          id: 'sys8-yes',
+          left: 'Sokratische „Ja, ja“-Kette',
+          leftSub: 'Regel 5 · Overstreet',
+          right: 'Westinghouse-Motoren (47 °C)',
+          rightSub: 'Joseph Allison & Bankkonto',
+        },
+        {
+          id: 'sys8-talk',
+          left: 'Gegenüber reden lassen',
+          leftSub: 'Regel 6 · Nie unterbrechen',
+          right: 'Kehlkopfentzündung (1,5 Mio. $)',
+          rightSub: 'G.B.R. & Mrs. Druckenbrods Hühner',
+        },
+        {
+          id: 'sys8-idea',
+          left: 'Idee als eigene des anderen',
+          leftSub: 'Regel 7 · Co-Autorschaft',
+          right: 'Unfertige Skizzen & Colonel House',
+          rightSub: 'Eugene Wesson & Präsident Wilson',
+        },
+        {
+          id: 'sys8-empathy',
+          left: 'Perspektive & Zauberspruch',
+          leftSub: 'Regeln 8 & 9 · Goode & Gates',
+          right: 'Alcott-Hörerin & Opernstar Schaljapin',
+          rightSub: 'Dekan Donhams 2-Stunden-Pause',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-t3-ch10-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-10-edlere-motive',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 10 (S. 218–220)',
+      prompt:
+        'Was geschah bei Autohaus-Manager James L. Thomas, als er sechs strittige Kunden nicht bedrohte, sondern offen als ehrlich und fair behandelte und ihnen die Entscheidung überließ?',
+      options: [
+        {
+          id: 'a',
+          label: 'Alle sechs nutzten seine Gutmütigkeit aus und zahlten nichts',
+          sublabel: 'Totalverlust',
+        },
+        {
+          id: 'b',
+          label: '5 von 6 zahlten die volle Rechnung — und alle 6 kauften später sogar einen Neuwagen!',
+          sublabel: 'Regel 10 · Appell an die edleren Motive',
+        },
+        {
+          id: 'c',
+          label: 'Nur einer von sechs zahlte die Hälfte nach einem Gerichtsverfahren',
+          sublabel: 'Rechtsstreit',
+        },
+        {
+          id: 'd',
+          label: 'Alle sechs brachen sofort den Kontakt zum Autohaus ab',
+          sublabel: 'Kontaktabbruch',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Selbst Personen, die eigentlich mogeln wollen, bleiben meist fair, wenn man ihnen ehrlich signalisiert, dass man sie für aufrichtig und gerecht hält (S. 218–220).',
+    },
+    {
+      id: 'wfg-q-t3-ch11-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-11-inszenierung',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 3 · Kap. 11 (S. 221–223)',
+      prompt:
+        'Wie inszenierte Kassen-Verkäufer Jim Yeamans das Problem veralteter Registrierkassen, sodass Ladenbesitzer sofort zuhörten?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er warf mitten im Laden klirrend eine Handvoll Münzen auf den Boden',
+          sublabel: 'Regel 11 · Ideen dramatisch inszenieren',
+        },
+        {
+          id: 'b',
+          label: 'Er las zwanzig Minuten lang Buchhaltungs-Paragrafen vor',
+          sublabel: 'Trockene Fakten',
+        },
+        {
+          id: 'c',
+          label: 'Er verteilte leere Prospekte ohne Preisangabe',
+          sublabel: 'Standard-Flyer',
+        },
+        {
+          id: 'd',
+          label: 'Er schaltete einfach den Strom im Laden ab',
+          sublabel: 'Sabotage',
+        },
+      ],
+      correctOptionId: 'a',
+      explanation:
+        'Genau wie das 307-Seiten-Buch „One Day“, die 2 lebenden Ratten im Schaufenster (5× Umsatz) und Boyntons Cremedosen machte Yeamans den Geldverlust sinnlich und unvergesslich erlebbar (S. 221–225).',
+    },
+    {
+      id: 'wfg-q-t3-ch11-slider',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-11-inszenierung',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'slider-estimate',
+      prompt:
+        'Um seine Marktstudie dramatisch zu inszenieren (Regel 11), stellte James B. Boynton statt trockener Tabellen echte, mit Umfrage-Zitaten beklebte Hautcreme-Dosen auf den Konferenztisch. Wie viele Dosen waren es?',
+      hint: 'Eine eindrucksvolle kleine Batterie zwischen 20 und 45 Dosen, die das Problem der Marken-Flut sofort sichtbar machte (S. 224–225).',
+      min: 5,
+      max: 60,
+      step: 1,
+      unit: 'Cremedosen',
+      targetValue: 32,
+      tolerance: 5,
+      explanation:
+        '32 echte Hautcreme-Dosen mit aufgeklebten Kunden-Zitaten! Statt endloser Zahlen-Folien überzeugte diese plastische Inszenierung den Auftraggeber in wenigen Minuten (S. 224–225).',
+    },
+    {
+      id: 'wfg-q-t3-ch12-slider',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-12-herausforderung',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'slider-estimate',
+      prompt:
+        'Charles Schwab malte eine große „6“ mit Kreide auf den Boden des schwächsten Stahlwerks; die Nachtschicht machte eine „7“ daraus. Auf welche Rekordzahl konterte die nächste Tagesschicht aus purem Wettbewerbs-Ehrgeiz?',
+      hint: 'Vom Schlusslicht direkt zweistellig nach oben — ganz ohne ein einziges Wort der Kritik (S. 226–227).',
+      min: 6,
+      max: 15,
+      step: 1,
+      unit: 'Schmelzen',
+      targetValue: 10,
+      tolerance: 1,
+      explanation:
+        'Von „6“ über „7“ auf stolze „10“ Schmelzen! Regel 12 zeigt: Fairer Wettbewerb packt Menschen am Ehrgeiz und stillt ihr Bedürfnis, wichtig zu sein (S. 226–229).',
+    },
+    {
+      id: 'wfg-q-t3-sys9-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t3-ch-12-herausforderung',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe die vier Wirkungs-Anker aus Teil 3 (Kap. 10–12) mit dem passenden psychologischen Prinzip:',
+      explanation:
+        'System 09 vereint die drei stärksten Motivations-Booster am Ende von Teil Drei: edlere Motive, sinnliche Inszenierung und sportliche Herausforderung.',
+      leftColumnTitle: 'Beispiel (Teil 3 · Kap. 10–12)',
+      rightColumnTitle: 'Psychologisches Prinzip',
+      pairs: [
+        {
+          id: 'sys9-morgan',
+          left: 'J.P. Morgan & Autohaus (5/6)',
+          leftSub: 'Kap. 10 · S. 215–220',
+          right: 'Appell an edlere Motive & Fairness',
+          rightSub: 'Menschen wollen ehrlich erscheinen',
+        },
+        {
+          id: 'sys9-oneday',
+          left: '„One Day“ (307 Seiten) & 2 Ratten',
+          leftSub: 'Kap. 11 · S. 221–222',
+          right: 'Fakten dramatisch inszenieren',
+          rightSub: '5× Umsatz durch Sichtbarkeit',
+        },
+        {
+          id: 'sys9-boynton',
+          left: 'Boyntons 32 Dosen & Münzen',
+          leftSub: 'Kap. 11 · S. 223–225',
+          right: 'Greifbare Objekte statt grauer Zahlen',
+          rightSub: 'Sofortige Aufmerksamkeit im Pitch',
+        },
+        {
+          id: 'sys9-schwab',
+          left: 'Schwabs Kreide „6 → 7 → 10“',
+          leftSub: 'Kap. 12 · S. 226–229',
+          right: 'Wettbewerb & Herausforderung',
+          rightSub: 'Ehrgeiz wecken ohne Druck',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-t4-ch1-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-1-erst-lob',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 4 · Kap. 1 (S. 232–236)',
+      prompt:
+        'Mit welchem Berufs-Vergleich erklärt Dale Carnegie, warum man vor jeder Kritik zuerst ehrliches Lob und Wertschätzung äußern sollte (wie Lincoln bei General Hooker)?',
+      options: [
+        {
+          id: 'a',
+          label: 'Wie eine Zahnärztin, die vor dem Bohren zuerst eine lokale Betäubung gibt',
+          sublabel: 'Regel 1 (Teil 4) · Takt & Diplomatie',
+        },
+        {
+          id: 'b',
+          label: 'Wie ein Richter, der erst das Strafmaß und dann die Begründung verliest',
+          sublabel: 'Formales Urteil',
+        },
+        {
+          id: 'c',
+          label: 'Wie ein Schiedsrichter, der sofort die rote Karte zieht',
+          sublabel: 'Sofortige Strafe',
+        },
+        {
+          id: 'd',
+          label: 'Wie ein Verkäufer, der zuerst den höchsten Preis nennt',
+          sublabel: 'Preisanker',
+        },
+      ],
+      correctOptionId: 'a',
+      explanation:
+        'Wie eine Zahnärztin mit lokaler Betäubung öffnet ehrliches Lob zu Beginn das Ohr für anschließendes Feedback — genau wie Abraham Lincoln in seinem berühmten Brief an General Hooker (S. 232–236).',
+    },
+    {
+      id: 'wfg-q-t4-ch2-fill',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-2-indirekt-aber',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'fill-blank',
+      prompt:
+        'Welches kleine Wort verdirbt laut Teil 4 · Kapitel 2 (S. 238–239) jedes vorangestellte Lob — und sollte durch „und“ ersetzt werden?',
+      sentenceBefore: 'Sobald nach einem Lob das Wort „',
+      sentenceAfter: '“ auftaucht, erweist sich das Lob als bloßes Vorgeplänkel und verdirbt das Kompliment.',
+      canonicalAnswer: 'Aber',
+      acceptedAnswers: ['Aber', 'aber'],
+      wordBank: ['Aber', 'Bitte', 'Und', 'Vielleicht'],
+      placeholder: 'Toxisches Wort …',
+      explanation:
+        'Das Wort „Aber“ löscht emotional alles aus, was davor gelobt wurde! Ersetze es durch „Und“ und weise wie Charles Schwab (Zigarren-Trick) indirekt auf Fehler hin.',
+    },
+    {
+      id: 'wfg-q-t4-ch3-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-3-eigene-fehler',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 4 · Kap. 3 (S. 241–244)',
+      prompt: 'Fakt oder Mythos nach Carnegies Regel 3 (Teil 4)?',
+      statement:
+        'Eine Führungskraft untergräbt ihre Autorität, wenn sie vor dem Kritisieren eines Mitarbeiters zuerst über eigene frühere Fehler spricht.',
+      isTrue: false,
+      explanation:
+        'Mythos! Sowohl bei Carnegies Nichte Josephine als auch bei Fürst von Bülow gegenüber Kaiser Wilhelm II. zeigt sich: Kritik ist viel leichter anzunehmen, wenn der andere zuerst eigene Fehler einräumt — denn niemand ist unfehlbar.',
+    },
+    {
+      id: 'wfg-q-t4-ch4-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-4-keine-befehle',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 4 · Kap. 4 (S. 245–247)',
+      prompt:
+        'Wie führte Owen D. Young (RCA) jahrzehntelang höchst erfolgreich ohne einen einzigen direkten Befehl — und wie löste Ian Macdonald einen extrem knappen Eilauftrag?',
+      options: [
+        {
+          id: 'a',
+          label: 'Durch anonyme schriftliche Anweisungen am schwarzen Brett',
+          sublabel: 'Indirekter Zwang',
+        },
+        {
+          id: 'b',
+          label: 'Durch respektvolle Vorschläge und offene Fragen („Meinen Sie, das würde funktionieren?“ / „Wie schaffen wir es …?“)',
+          sublabel: 'Regel 4 (Teil 4) · Fragen statt Befehle',
+        },
+        {
+          id: 'c',
+          label: 'Durch hohe Geldstrafen bei verspäteter Lieferung',
+          sublabel: 'Bestrafung',
+        },
+        {
+          id: 'd',
+          label: 'Indem sie alle kritischen Aufgaben einfach selbst erledigten',
+          sublabel: 'Mikromanagement',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Fragen und Vorschläge rühren nicht an den Stolz des Gegenübers, wecken Kreativität und erzeugen freiwilligen Kooperationswillen statt inneren Widerstand (S. 245–247).',
+    },
+    {
+      id: 'wfg-q-t4-ch5-ar',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-5-gesicht-wahren',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'active-recall',
+      prompt:
+        'Wie wahrte General Electric bei Charles Steinmetz das Gesicht — und welches Prinzip teilten Diplomat Dwight Morrow und Antoine de Saint-Exupéry?',
+      scenario:
+        'Du musst einen geschätzten Kollegen von einer Aufgabe abziehen, für die er nicht passt, oder eine schmerzhafte Entscheidung kommunizieren.',
+      hint: 'Denke an S. 248–250: Neuer Ehrentitel bei GE, Dwight Morrows Verhandlungs-Regel & Saint-Exupérys Satz über Würde.',
+      answerSummary:
+        'Statt den als Manager überforderten Charles Steinmetz demütigend abzusetzen, verlieh GE ihm den prestigeträchtigen neuen Titel „Beratender Chefingenieur“. Diplomat Dwight Morrow achtete darauf, niemandem das Gefühl zu geben, im Unrecht zu sein — und Saint-Exupéry nannte es verbrecherisch, jemanden in seiner Würde zu verletzen.',
+      keyPoints: [
+        'Charles Steinmetz bei GE (S. 248): Statt Demütigung ein ehrenvoller neuer Titel („Beratender Chefingenieur“).',
+        'Marshall A. Granger (S. 248–249): Selbst bei einer Kündigung Stärken würdigen und würdevoll verabschieden.',
+        'Dwight Morrow (S. 250): Für jede Seite herausfinden, was aus ihrer Sicht richtig war — niemandem das Gefühl geben, im Unrecht zu sein.',
+        'Saint-Exupéry (S. 250): „Jemanden in seiner Würde zu verletzen ist verbrecherisch“ → Regel 5: Gesicht wahren.',
+      ],
+      applicationTip:
+        'Sprich Kritik und Rollenwechsel immer unter vier Augen aus und formuliere eine würdevolle Perspektive für das Gegenüber.',
+      explanation:
+        'Wer das Gesicht eines Menschen zerstört, verliert ihn dauerhaft; wer seine Würde schützt, bewahrt Respekt und Loyalität.',
+    },
+    {
+      id: 'wfg-q-t4-ch6-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-6-erfolg-anspornen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 4 · Kap. 6 (S. 253–255)',
+      prompt:
+        'Warum verwandelte Druckerei-Chef Keith Roper einen unmotivierten, kündigungswilligen jungen Mitarbeiter durch ein einziges Gespräch in einen engagierten Profi?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er lobte ihn ganz allgemein als „großartigen Mitarbeiter“',
+          sublabel: 'Pauschale Schmeichelei',
+        },
+        {
+          id: 'b',
+          label: 'Er erklärte ganz präzise, worin sich ein konkretes Druckerzeugnis qualitativ positiv von anderen unterschied',
+          sublabel: 'Regel 6 · Präzises, ehrliches Lob statt Manipulation',
+        },
+        {
+          id: 'c',
+          label: 'Er drohte ihm mit einem negativen Arbeitszeugnis',
+          sublabel: 'Bestrafung',
+        },
+        {
+          id: 'd',
+          label: 'Er schickte ihn direkt zwei Wochen in bezahlten Urlaub',
+          sublabel: 'Ablenkung',
+        },
+      ],
+      correctOptionId: 'b',
+      explanation:
+        'Sobald Lob präzisiert wird, erscheint es ehrlich und glaubwürdig statt manipulativ! Kombiniert mit Skinners Belohnungsgesetz und William James („Fähigkeiten verkümmern unter Kritik, mit Ermunterung blühen sie auf“) verwandelt es Menschen (S. 253–255).',
+    },
+    {
+      id: 'wfg-q-t4-sys10-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-6-erfolg-anspornen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe vier zentrale Führungsregeln aus Teil 4 (Kap. 1–6) mit ihrem jeweiligen Anker-Beispiel:',
+      explanation:
+        'System 10 fasst die Kunst souveräner, positiver Führung zusammen: erst Lob, kein „Aber“, Fragen statt Befehle, Gesicht wahren und präzises Mikro-Lob.',
+      leftColumnTitle: 'Führungsregel (Teil 4)',
+      rightColumnTitle: 'Buch-Anker',
+      pairs: [
+        {
+          id: 't4-r1',
+          left: 'Erst Lob & „Aber“ → „Und“',
+          leftSub: 'Kap. 1–2 · S. 231–239',
+          right: 'Zahnärztin-Betäubung & Schwabs Zigarren',
+          rightSub: 'Lincoln an General Hooker',
+        },
+        {
+          id: 't4-r3',
+          left: 'Eigene Fehler zuerst nennen',
+          leftSub: 'Kap. 3 · S. 241–244',
+          right: 'Nichte Josephine & Fürst von Bülow',
+          rightSub: '„Niemand ist unfehlbar“',
+        },
+        {
+          id: 't4-r4',
+          left: 'Fragen statt Befehle',
+          leftSub: 'Kap. 4 · S. 245–247',
+          right: 'Owen D. Young (RCA) & Ian Macdonald',
+          rightSub: '„Wie schaffen wir es …?“',
+        },
+        {
+          id: 't4-r56',
+          left: 'Gesicht wahren & präzises Lob',
+          leftSub: 'Kap. 5–6 · S. 248–255',
+          right: 'Charles Steinmetz & Keith Roper',
+          rightSub: 'Ehrentitel & Druckerei-Qualität',
         },
       ],
     },

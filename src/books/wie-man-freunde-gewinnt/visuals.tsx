@@ -1589,3 +1589,1054 @@ export function IvsYouConversationRadar() {
     </div>
   )
 }
+
+/* ============================================================================
+ * 10. Der 9-Punkte-Deeskalations- & „Weiße-Magie“-Konfliktlöser
+ *     (Teil 3 · Kap. 1–4 · S. 145–181 · SYS 07)
+ * ============================================================================ */
+const ECONOMIC_PRESS_STEPS = [
+  {
+    num: 1,
+    title: 'Widerspruch positiv bewerten',
+    detail: 'Eine andere Meinung schützt dich vor blinden Flecken — freue dich über neue Perspektiven statt sie abzuwehren.',
+  },
+  {
+    num: 2,
+    title: 'Der ersten spontanen Reaktion misstrauen',
+    detail: 'Unser erster Reflex im Streit ist fast immer defensiv — bleib ruhig und misstraue dem Ego-Impuls.',
+  },
+  {
+    num: 3,
+    title: 'Sich selbst beherrschen',
+    detail: 'Die Größe eines Menschen zeigt sich daran, was ihn aus der Fassung bringt.',
+  },
+  {
+    num: 4,
+    title: 'Zuerst komplett zuhören',
+    detail: 'Lass dein Gegenüber ohne Unterbrechung ausreden — Widerstand baut nur Mauern.',
+  },
+  {
+    num: 5,
+    title: 'Übereinstimmungen suchen',
+    detail: 'Hebe nach dem Zuhören zuerst alles hervor, worin ihr euch bereits einig seid.',
+  },
+  {
+    num: 6,
+    title: 'Ehrlich einen eigenen Irrtum zugeben',
+    detail: 'Entschuldige dich für Punkte, in denen du dich geirrt hast — das entwaffnet den Gegner sofort.',
+  },
+  {
+    num: 7,
+    title: 'Versprechen, die Ideen eingehend zu prüfen',
+    detail: 'Nimm die Argumente des anderen ernst und prüfe sie sorgfältig — vielleicht hat er tatsächlich recht.',
+  },
+  {
+    num: 8,
+    title: 'Aufrichtig für das Interesse danken',
+    detail: 'Jemand, der sich die Zeit nimmt zu widersprechen, interessiert sich für dasselbe Thema wie du.',
+  },
+  {
+    num: 9,
+    title: 'Nicht sofort reagieren & Reflexionsfragen stellen',
+    detail: 'Bedenkzeit nehmen und fragen: „Könnte mein Gegenüber zumindest teilweise recht haben? Hilft meine Reaktion dem Problem oder nur meinem Ego?“',
+  },
+] as const
+
+interface DisarmCase {
+  id: string
+  label: string
+  rule: string
+  trigger: string
+  attackPath: {
+    quote: string
+    egoDefense: number
+    goodwill: number
+    outcome: string
+  }
+  disarmPath: {
+    quote: string
+    egoDefense: number
+    goodwill: number
+    outcome: string
+  }
+}
+
+const DISARM_CASES: DisarmCase[] = [
+  {
+    id: 'white-magic',
+    label: '„Weiße Magie“ (Kap. 2)',
+    rule: 'Regel 2 · Nie „Das ist falsch“ sagen (S. 155 & 160)',
+    trigger: 'Jemand behauptet in einer Diskussion etwas Offensichtlich Falsches — dein innerer Besserwisser will korrigieren.',
+    attackPath: {
+      quote: '„Das ist schlicht falsch! Ich kann Ihnen zweifelsohne beweisen, dass Sie sich irren.“',
+      egoDefense: 94,
+      goodwill: 10,
+      outcome: 'Trifft Intellekt, Stolz & Selbstrespekt → der andere schlägt zurück und klammert sich stur an seinen Irrtum (Franklins dogmatische Wörter).',
+    },
+    disarmPath: {
+      quote: '„Zurzeit stellt es sich mir etwas anders dar — vielleicht liege ich falsch. Ich irre mich häufig. Schauen wir uns gemeinsam die Tatsachen an.“',
+      egoDefense: 14,
+      goodwill: 92,
+      outcome: 'Niemand kann gegen „Vielleicht liege ich falsch“ kämpfen! Beide prüfen sachlich die Fakten — ganz ohne Gesichtsverlust.',
+    },
+  },
+  {
+    id: 'rex',
+    label: 'Hund Rex & Polizist (Kap. 3)',
+    rule: 'Regel 3 · Irrtum sofort & vehement zugeben (S. 166–167)',
+    trigger: 'Carnegie wird im Forest Park erneut mit unangeleintem Hund Rex von einem wütenden Polizisten erwischt.',
+    attackPath: {
+      quote: '„Ach kommen Sie, hier ist doch niemand! Er tut keiner Fliege etwas, seien Sie nicht so kleinlich!“',
+      egoDefense: 91,
+      goodwill: 8,
+      outcome: 'Der Polizist fühlt sich provoziert, pocht auf seine Autorität und stellt sofort eine Anzeige aus.',
+    },
+    disarmPath: {
+      quote: '„Sie haben mich auf frischer Tat ertappt, ich bin schuldig! Keine Ausrede — Sie hatten mich letzte Woche gewarnt.“',
+      egoDefense: 12,
+      goodwill: 96,
+      outcome: 'Indem Carnegie sich selbst scharf verurteilt, kann der Polizist seine Wichtigkeit nur noch durch Großherzigkeit zeigen: „Lassen Sie ihn hinter dem Hügel laufen!“',
+    },
+  },
+  {
+    id: 'warren',
+    label: 'Grafiker Warren (Kap. 3)',
+    rule: 'Regel 3 · Wind aus den Segeln nehmen (S. 168–170)',
+    trigger: 'Ein gefürchteter, extrem kritischer Art Director ruft Ferdinand E. Warren wegen eines Fehlers in einer Zeichnung herbei.',
+    attackPath: {
+      quote: '„Das Briefing war aber unklar — unter dem Zeitdruck konnte man das gar nicht anders zeichnen!“',
+      egoDefense: 88,
+      goodwill: 15,
+      outcome: 'Heftige Standpauke, verhärtete Fronten und drohender Verlust des Auftraggebers.',
+    },
+    disarmPath: {
+      quote: '„Sie haben völlig recht, das ist unentschuldbar! Ich zeichne seit Jahren für Sie und hätte es besser wissen müssen. Es tut mir aufrichtig leid.“',
+      egoDefense: 15,
+      goodwill: 94,
+      outcome: 'Der Kritiker schaltet sofort auf Verteidiger um („Ach, so schlimm war es gar nicht“), lädt Warren zum Essen ein und gibt ihm neue Aufträge!',
+    },
+  },
+  {
+    id: 'sun-wind',
+    label: 'Sonne vs. Wind & Streik (Kap. 4)',
+    rule: 'Regel 4 · Mit Freundlichkeit ans Ziel (S. 174–180)',
+    trigger: '2.500 Arbeiter streiken bei White Motor Company (Robert F. Black) — oder ein Gegner versteckt sich hinter Wut.',
+    attackPath: {
+      quote: 'Geballte Fäuste, öffentliche Drohungen, Streikbrecher und ein Eimer Galle (Woodrow Wilson & Äsops Wind).',
+      egoDefense: 96,
+      goodwill: 9,
+      outcome: 'Je stärker der Wind bläst, desto fester hält der Wanderer seinen Mantel zu — Gewalt & Zorn erzeugen endlose Eskalation.',
+    },
+    disarmPath: {
+      quote: 'Ein Tropfen Honig (Lincoln): Black lobt den friedlichen Streik, kauft Baseballschläger & mietet Bowlingbahnen für die Streikenden.',
+      egoDefense: 16,
+      goodwill: 95,
+      outcome: 'Die Streikenden fegen freiwillig den Werkshof sauber und beenden den Streik binnen einer Woche ohne böses Blut! Sanftmut schlägt Gewalt.',
+    },
+  },
+]
+
+export function ConflictDeescalationWhiteMagicLab() {
+  const [tab, setTab] = useState<'checklist' | 'disarm'>('checklist')
+  const [checkedSteps, setCheckedSteps] = useState<number[]>([1, 2, 4])
+  const [caseId, setCaseId] = useState<string>(DISARM_CASES[0].id)
+  const [mode, setMode] = useState<'attack' | 'disarm'>('disarm')
+
+  const toggleStep = (num: number) => {
+    setCheckedSteps((prev) =>
+      prev.includes(num) ? prev.filter((n) => n !== num) : [...prev, num],
+    )
+  }
+
+  const heatTemp = Math.max(18, Math.round(96 - (checkedSteps.length / 9) * 78))
+  const activeCase = DISARM_CASES.find((c) => c.id === caseId) ?? DISARM_CASES[0]
+  const view = mode === 'disarm' ? activeCase.disarmPath : activeCase.attackPath
+
+  return (
+    <div className="space-y-4">
+      {/* Mode Switch */}
+      <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-black/[0.08]">
+        <button
+          type="button"
+          onClick={() => setTab('checklist')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'checklist' ? 'bg-[#1D1D1F] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          9-Punkte-Notfallplan (S. 151–152)
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('disarm')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'disarm' ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          Weiße Magie, Rex &amp; Sonne vs. Wind
+        </button>
+      </div>
+
+      {tab === 'checklist' ? (
+        <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-extrabold text-[#1D1D1F]">
+                Economic-Press-Deeskalations-Checkliste (komplett markiert · S. 151–152)
+              </div>
+              <p className="text-[11px] font-medium text-[#6E6E73]">
+                Klicke die Schritte ab, um einen drohenden Streit von 96 °C auf 18 °C abzukühlen:
+              </p>
+            </div>
+            <div
+              className={`rounded-full px-3 py-1 font-mono text-xs font-extrabold ${
+                heatTemp > 60
+                  ? 'bg-[#FEE2E2] text-[#B91C1C]'
+                  : heatTemp > 35
+                    ? 'bg-[#FEF3C7] text-[#B45309]'
+                    : 'bg-[#DCFCE7] text-[#15803D]'
+              }`}
+            >
+              Konflikt-Hitze: {heatTemp} °C ({checkedSteps.length}/9)
+            </div>
+          </div>
+
+          <div className="h-2 overflow-hidden rounded-full bg-[#EFEFF4]">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{
+                width: `${(checkedSteps.length / 9) * 100}%`,
+                backgroundColor: heatTemp > 60 ? '#DC2626' : heatTemp > 35 ? '#D97706' : '#15803D',
+              }}
+            />
+          </div>
+
+          <div className="grid gap-2 sm:grid-cols-3">
+            {ECONOMIC_PRESS_STEPS.map((step) => {
+              const done = checkedSteps.includes(step.num)
+              return (
+                <button
+                  key={step.num}
+                  type="button"
+                  onClick={() => toggleStep(step.num)}
+                  className={`rounded-xl border p-3 text-left transition ${
+                    done
+                      ? 'border-[#86EFAC] bg-[#F0FDF4]'
+                      : 'border-black/[0.07] bg-[#FAFAFC] hover:bg-[#F2F2F7]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span
+                      className={`font-mono text-[10px] font-extrabold ${
+                        done ? 'text-[#15803D]' : 'text-[#86868B]'
+                      }`}
+                    >
+                      SCHRITT 0{step.num}
+                    </span>
+                    <span
+                      className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-black ${
+                        done ? 'bg-[#15803D] text-white' : 'bg-black/[0.08] text-transparent'
+                      }`}
+                    >
+                      ✓
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs font-extrabold text-[#1D1D1F]">{step.title}</div>
+                  <p className="mt-1 text-[11px] leading-snug font-medium text-[#515154]">
+                    {step.detail}
+                  </p>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F5F7] px-3.5 py-2.5 text-xs font-semibold text-[#1D1D1F]">
+            <span>
+              <strong>Regel 1 (Teil 3):</strong> „Ein Mensch, der überzeugt wird gegen seinen Willen,
+              bleibt seiner Meinung treu im Stillen.“ (S. 147)
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setCheckedSteps(checkedSteps.length === 9 ? [] : ECONOMIC_PRESS_STEPS.map((s) => s.num))
+              }
+              className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#0071E3] ring-1 ring-black/[0.08] hover:bg-[#E8F2FC]"
+            >
+              {checkedSteps.length === 9 ? 'Zurücksetzen' : 'Alle 9 aktivieren'}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+          <div className="flex flex-wrap gap-1.5">
+            {DISARM_CASES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setCaseId(c.id)}
+                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                  caseId === c.id
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-xl bg-[#F5F5F7] p-3">
+            <div className="font-mono text-[10px] font-extrabold text-[#15803D] uppercase">
+              {activeCase.rule}
+            </div>
+            <p className="mt-0.5 text-xs font-bold text-[#1D1D1F]">{activeCase.trigger}</p>
+          </div>
+
+          <div className="inline-flex rounded-full bg-[#EFEFF4] p-1">
+            <button
+              type="button"
+              onClick={() => setMode('attack')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                mode === 'attack' ? 'bg-[#DC2626] text-white' : 'text-[#515154]'
+              }`}
+            >
+              × Rechthaberei &amp; Druck
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('disarm')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                mode === 'disarm' ? 'bg-[#15803D] text-white' : 'text-[#515154]'
+              }`}
+            >
+              ✓ Diplomatische Entwaffnung
+            </button>
+          </div>
+
+          <div
+            className={`space-y-3 rounded-2xl border p-4 ${
+              mode === 'disarm'
+                ? 'border-[#BBF7D0] bg-[#F0FDF4]'
+                : 'border-[#FECACA] bg-[#FEF2F2]'
+            }`}
+          >
+            <blockquote className="text-sm leading-relaxed font-extrabold text-[#1D1D1F]">
+              {view.quote}
+            </blockquote>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+                  <span>Trotz &amp; Ego-Blockade</span>
+                  <span className="font-mono text-[#1D1D1F]">{view.egoDefense}%</span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-white/80">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${view.egoDefense}%`,
+                      backgroundColor: view.egoDefense > 50 ? '#DC2626' : '#15803D',
+                    }}
+                  />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+                  <span>Wohlwollen &amp; Einsicht</span>
+                  <span className="font-mono text-[#1D1D1F]">{view.goodwill}%</span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-white/80">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${view.goodwill}%`,
+                      backgroundColor: view.goodwill > 50 ? '#15803D' : '#DC2626',
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-white/90 p-3 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+              <strong>Wirkung im Buch:</strong> {view.outcome}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 11. Die Sokratische „Ja-Kette“ & Ideen-Eigentum-Werkstatt
+ *     (Teil 3 · Kap. 5–9 · S. 182–214 · SYS 08)
+ * ============================================================================ */
+const YES_CHAIN_CASES = [
+  {
+    id: 'westinghouse',
+    label: 'Westinghouse-Motoren (47 °C)',
+    noStart: '„Ihre Vorgaben stimmen nicht — unser Motor ist absolut sicher!“ → Einkäufer sagt sofort NEIN, Stolz blockiert jede Logik.',
+    yesSteps: [
+      '„Sie wollen Motoren, die jahrzehntelang verlässlich laufen?“ → JA!',
+      '„Eine maximale Erwärmung von 40 °C über Raumtemperatur wäre ideal?“ → JA!',
+      '„Bei 22 °C Raumtemperatur liegen 47 °C sogar 15 °C unter dem Grenzwert?“ → JA! (Auftrag gewonnen!)',
+    ],
+    takeaway: 'Joseph Allison drehte das Gespräch über 3 unstrittige „Ja“-Fragen um — ohne ein einziges Mal zu widersprechen (S. 184–185).',
+  },
+  {
+    id: 'bank',
+    label: 'Bankkonto (James Eberson)',
+    noStart: '„Ohne diese Formular-Antworten kann ich Ihnen kein Konto eröffnen!“ → Kunde steht wütend auf und geht.',
+    yesSteps: [
+      '„Sie möchten, dass Ihr Geld im Todesfall direkt an Ihre nächsten Angehörigen geht?“ → JA!',
+      '„Und es ist gut, wenn wir genau wissen, wer Ihre nächsten Angehörigen sind?“ → JA!',
+      '„Dann hilft uns dieser kurze Eintrag, genau das für Sie abzusichern.“ → JA! (Kunde füllt alles freiwillig aus)',
+    ],
+    takeaway: 'Harry Overstreet (Billardkugel-Prinzip): Ein „Nein“ versetzt den gesamten Organismus in Ablehnung — ein „Ja, ja“ hält ihn offen (S. 182–184).',
+  },
+  {
+    id: 'gospels',
+    label: 'Reden lassen (Kehlkopf & Hühner)',
+    noStart: 'Verkäufer redet 40 Minuten ununterbrochen über die eigenen Produktvorteile → Kunde fühlt sich überredet und kauft nichts.',
+    yesSteps: [
+      'G.B.R. verliert vor dem 1,5-Mio.-$-Termin durch Kehlkopfentzündung die Stimme und schreibt nur Fragen auf einen Zettel.',
+      'Der Kunde redet eine volle Stunde lang über seine Wünsche — und verkauft sich das Produkt praktisch selbst.',
+      'Mrs. Druckenbrods Hühner: Fragen stellen statt dozieren → „Menschen lassen sich nicht kaufen, sie müssen selbst kaufen!“ (S. 189–192).',
+    ],
+    takeaway: 'Regel 6: Überlassen Sie es Ihrem Gegenüber, viel zu reden — unterbrechen ist gefährlich (S. 189).',
+  },
+] as const
+
+const MAGIC_SPELL_CASES = [
+  {
+    id: 'alcott',
+    label: 'Wütende Radio-Hörerin (Alcott)',
+    situation: 'Eine Zuhörerin aus Philadelphia schickt Dale Carnegie einen wütenden Beschwerdebrief wegen eines Fehlers über Louisa May Alcott.',
+    spellResponse:
+      '„Ich kann es Ihnen kein bisschen verdenken, dass Sie verärgert sind. Wäre ich an Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt. Danke, dass Sie sich die Zeit genommen haben, mir zu schreiben.“',
+    result: 'Aus Zorn wurde sofortige Entschuldigung und warme Sympathie — „mit einem einzigen Satz schmolz die Wut“ (S. 208–210).',
+  },
+  {
+    id: 'wesson',
+    label: 'Wessons unfertige Skizzen (Kap. 7)',
+    situation: 'Designer Eugene Wesson hatte 3 Jahre lang vergeblich fertige Stoffmuster bei einem Top-Stylisten in New York gepitcht.',
+    spellResponse:
+      'Er brachte absichtlich unfertige Skizzen mit: „Ich brauche Ihren Rat — wie würden Sie diese Entwürfe zu Ende gestalten?“',
+    result: 'Der Stylist gab Tipps, machte die Entwürfe zu seiner EIGENEN Idee — und kaufte danach regelmäßig für tausende Dollar (S. 196–197)!',
+  },
+  {
+    id: 'schaljapin',
+    label: 'Opernstar Schaljapin & Aufzug (Kap. 9)',
+    situation: 'Opernstar Fjodor Schaljapin droht 2 Stunden vor der Aufführung abzusagen; oder ein Hotelgast tobt wegen eines defekten Aufzugs (Jay Mangum).',
+    spellResponse:
+      'Kein Gegenargument, sondern echtes Mitgefühl: „Es tut mir so leid, wie belastend das gerade für Sie ist — an Ihrer Stelle wäre ich genauso besorgt / verärgert.“',
+    result: 'Sol Hurok: „Nichts geht über Anteilnahme an Befindlichkeiten.“ Schaljapin sang brillant — und der Hotelgast beruhigte sich sofort (S. 211–213).',
+  },
+] as const
+
+export function YesChainAndOwnershipLab() {
+  const [tab, setTab] = useState<'yes-chain' | 'ownership'>('yes-chain')
+  const [yesCaseId, setYesCaseId] = useState<string>(YES_CHAIN_CASES[0].id)
+  const [ballPath, setBallPath] = useState<'no' | 'yes'>('yes')
+  const [spellId, setSpellId] = useState<string>(MAGIC_SPELL_CASES[0].id)
+
+  const activeYes = YES_CHAIN_CASES.find((c) => c.id === yesCaseId) ?? YES_CHAIN_CASES[0]
+  const activeSpell = MAGIC_SPELL_CASES.find((c) => c.id === spellId) ?? MAGIC_SPELL_CASES[0]
+
+  return (
+    <div className="space-y-4">
+      <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-black/[0.08]">
+        <button
+          type="button"
+          onClick={() => setTab('yes-chain')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'yes-chain' ? 'bg-[#0071E3] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          Billardkugel &amp; Ja-Kette (Kap. 5–6)
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('ownership')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            tab === 'ownership' ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          Ideen-Eigentum &amp; Zauberspruch (Kap. 7–9)
+        </button>
+      </div>
+
+      {tab === 'yes-chain' ? (
+        <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+          <div className="flex flex-wrap gap-1.5">
+            {YES_CHAIN_CASES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setYesCaseId(c.id)}
+                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                  yesCaseId === c.id
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex rounded-full bg-[#EFEFF4] p-1">
+            <button
+              type="button"
+              onClick={() => setBallPath('no')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                ballPath === 'no' ? 'bg-[#DC2626] text-white' : 'text-[#515154]'
+              }`}
+            >
+              × Start mit „Nein“ (Blockade)
+            </button>
+            <button
+              type="button"
+              onClick={() => setBallPath('yes')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                ballPath === 'yes' ? 'bg-[#15803D] text-white' : 'text-[#515154]'
+              }`}
+            >
+              ✓ Sokratische „Ja, ja“-Kette
+            </button>
+          </div>
+
+          {ballPath === 'no' ? (
+            <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DC2626] text-xs font-black text-white">
+                  ×
+                </span>
+                <span className="text-xs font-extrabold text-[#991B1B]">
+                  Organismus in Ablehnung (Harry Overstreet, S. 182)
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed font-bold text-[#7F1D1D]">
+                {activeYes.noStart}
+              </p>
+              <p className="mt-2 text-[11px] font-medium text-[#991B1B]">
+                Ein ausgesprochenes „Nein“ lässt sich schwer rückgängig machen — der Stolz verlangt
+                Konsistenz!
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2.5 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4">
+              <div className="grid gap-2 sm:grid-cols-3">
+                {activeYes.yesSteps.map((step, idx) => (
+                  <div key={step} className="rounded-xl bg-white p-3 ring-1 ring-[#BBF7D0]">
+                    <span className="inline-flex h-5 items-center rounded-full bg-[#DCFCE7] px-2 font-mono text-[10px] font-extrabold text-[#15803D]">
+                      IMPULS {idx + 1} · JA ✓
+                    </span>
+                    <p className="mt-1.5 text-xs leading-relaxed font-bold text-[#1D1D1F]">{step}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-xl bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-[#14532D]">
+                <strong>Psychologischer Hebel:</strong> {activeYes.takeaway}
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+          <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3.5">
+            <div className="font-mono text-[10px] font-extrabold text-[#0071E3] uppercase">
+              Carnegies Zauberspruch (Kap. 9 · S. 207) &amp; Goodes Zauberformel (Kap. 8 · S. 203)
+            </div>
+            <p className="mt-1 text-xs leading-relaxed font-extrabold text-[#1D1D1F]">
+              „Ich kann es Ihnen kein bisschen verdenken, dass Sie dieser Meinung sind. Wäre ich an
+              Ihrer Stelle, würde ich mich genauso fühlen wie Sie jetzt.“
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {MAGIC_SPELL_CASES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setSpellId(c.id)}
+                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                  spellId === c.id
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-xl bg-[#F5F5F7] p-3.5">
+              <div className="font-mono text-[10px] font-extrabold text-[#6E6E73] uppercase">
+                1 · Ausgangslage
+              </div>
+              <p className="mt-1 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+                {activeSpell.situation}
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3.5">
+              <div className="font-mono text-[10px] font-extrabold text-[#15803D] uppercase">
+                2 · Carnegie-Move
+              </div>
+              <p className="mt-1 text-xs leading-relaxed font-bold text-[#14532D]">
+                {activeSpell.spellResponse}
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#BFDBFE] bg-white p-3.5">
+              <div className="font-mono text-[10px] font-extrabold text-[#0071E3] uppercase">
+                3 · Ergebnis im Buch
+              </div>
+              <p className="mt-1 text-xs leading-relaxed font-bold text-[#1D1D1F]">
+                {activeSpell.result}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 12. Die „Inszenierung & Kreide-6“-Motivations-Bühne
+ *     (Teil 3 · Kap. 10–12 · S. 215–230 · SYS 09)
+ * ============================================================================ */
+const DRAMATIZATION_CASES = [
+  {
+    id: 'creme',
+    label: '32 Creme-Dosen (Boynton)',
+    dry: '„Unsere Umfrage zeigt, dass Frauen von zu vielen Hautcreme-Marken verwirrt sind.“ → Entscheider schaltet innerlich ab.',
+    staged:
+      'James B. Boynton stellt 32 echte Cremedosen direkt auf den Konferenztisch — jede beklebt mit einem Umfrage-Zitat. Ergebnis: Auftrag nach kurzer Vorführung gewonnen (S. 224–225)!',
+  },
+  {
+    id: 'coins',
+    label: 'Münzen auf dem Boden (Yeamans)',
+    dry: '„Mit Ihrer veralteten Registrierkasse verlieren Sie täglich Kleingeld und Gewinn.“ → Klingt wie Standard-Verkaufsgerede.',
+    staged:
+      'Jim Yeamans wirft mitten im Laden eine Handvoll Münzen klirrend auf den Boden: „So verlieren Sie jedes Mal Geld, wenn ein Kunde zahlt!“ → Sofortige Bestellung (S. 223)!',
+  },
+  {
+    id: 'rats',
+    label: '2 lebende Ratten im Fenster',
+    dry: 'Ein Schild im Schaufenster: „Hochwirksames Rattengift — jetzt im Angebot.“ → Passanten laufen vorbei.',
+    staged:
+      'Zwei lebende Ratten im Käfig direkt neben dem Produkt im Schaufenster → der Umsatz verfünffachte sich schlagartig (S. 222)!',
+  },
+  {
+    id: 'autohaus',
+    label: 'Edlere Motive: Autohaus (5/6)',
+    dry: '„Zahlen Sie sofort Ihre Reparaturrechnung, sonst klagen wir!“ → Trotz, Streit und verlorener Kunde.',
+    staged:
+      'James L. Thomas (Kap. 10): Behandelt strittige Kunden als ehrlich & fair und überlässt ihnen die Entscheidung → 5 von 6 zahlen den vollen Betrag, 6 von 6 kaufen später einen Neuwagen (S. 218–220)!',
+  },
+] as const
+
+const CHALK_STAGES = [
+  {
+    number: '6',
+    shift: 'Tagesschicht (Start)',
+    outputPct: 58,
+    story:
+      'Charles Schwab fragt am Ende der Tagesschicht im leistungsschwächsten Stahlwerk: „Wie viele Schmelzen heute?“ — „Sechs.“ Er malt wortlos eine riesige „6“ mit Kreide auf den Hallenboden.',
+  },
+  {
+    number: '7',
+    shift: 'Nachtschicht antwortet',
+    outputPct: 74,
+    story:
+      'Die Nachtschicht sieht die große „6“, fragt nach ihrer Bedeutung — und wischt sie am nächsten Morgen stolz weg, um eine große „7“ auf den Boden zu schreiben!',
+  },
+  {
+    number: '10',
+    shift: 'Tagesschicht kontert',
+    outputPct: 100,
+    story:
+      'Gepackt am Ehrgeiz legt die Tagesschicht mit voller Energie los und malt am Abend eine stolze „10“ auf den Boden. Ohne ein Wort der Kritik wurde das Schlusslicht zum Rekord-Werk (S. 226–227)!',
+  },
+] as const
+
+export function DramatizationAndChallengeLab() {
+  const [stageCaseId, setStageCaseId] = useState<string>(DRAMATIZATION_CASES[0].id)
+  const [chalkIdx, setChalkIdx] = useState<0 | 1 | 2>(0)
+
+  const activeStage =
+    DRAMATIZATION_CASES.find((c) => c.id === stageCaseId) ?? DRAMATIZATION_CASES[0]
+  const chalk = CHALK_STAGES[chalkIdx]
+
+  return (
+    <div className="space-y-4">
+      {/* Top: Dramatization & Noble Motives */}
+      <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-[#1D1D1F]">
+            Regel 10 &amp; 11 · Edlere Motive &amp; Inszenierung statt trockener Fakten
+          </span>
+          <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#B45309]">
+            S. 215–225
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {DRAMATIZATION_CASES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setStageCaseId(c.id)}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                stageCaseId === c.id
+                  ? 'bg-[#1D1D1F] text-white'
+                  : 'bg-[#F2F2F7] text-[#515154] hover:bg-[#E5E5EA]'
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-xs">
+            <div className="font-extrabold text-[#DC2626]">× Trockene Fakten / Druck</div>
+            <p className="mt-1 leading-relaxed font-semibold text-[#7F1D1D]">{activeStage.dry}</p>
+          </div>
+          <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-xs">
+            <div className="font-extrabold text-[#15803D]">✓ Inszenierung / Edler Appell</div>
+            <p className="mt-1 leading-relaxed font-semibold text-[#14532D]">
+              {activeStage.staged}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom: Schwab Chalkboard Simulator */}
+      <div className="rounded-2xl bg-[#1D1D1F] p-5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono text-[10px] font-extrabold tracking-wide text-[#86EFAC] uppercase">
+              Regel 12 · Die Herausforderung als letztes Mittel (S. 226–229)
+            </div>
+            <div className="mt-0.5 text-sm font-extrabold">
+              Charles Schwabs Kreide-Tafel im Stahlwerk — klicke die Schichten durch
+            </div>
+          </div>
+          <div className="inline-flex rounded-full bg-white/10 p-1">
+            {CHALK_STAGES.map((s, idx) => (
+              <button
+                key={s.number}
+                type="button"
+                onClick={() => setChalkIdx(idx as 0 | 1 | 2)}
+                className={`rounded-full px-3 py-1 font-mono text-xs font-extrabold transition ${
+                  chalkIdx === idx ? 'bg-[#86EFAC] text-[#14532D]' : 'text-white/75 hover:text-white'
+                }`}
+              >
+                Kreide „{s.number}“
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid items-center gap-4 sm:grid-cols-[110px_1fr]">
+          <div className="flex h-24 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/30 bg-white/[0.06]">
+            <span className="font-mono text-4xl font-black tracking-tight text-white">
+              {chalk.number}
+            </span>
+            <span className="text-[10px] font-bold text-[#86EFAC]">Schmelzen</span>
+          </div>
+          <div className="space-y-2">
+            <div className="text-xs font-extrabold text-[#86EFAC]">{chalk.shift}</div>
+            <p className="text-xs leading-relaxed font-medium text-white/90">{chalk.story}</p>
+            <div className="h-2 overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full rounded-full bg-[#4ADE80] transition-all duration-300"
+                style={{ width: `${chalk.outputPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 13. Wildcard: Der „Aber“-Killer & Führungs-Kritik-Transformer
+ *     (Teil 4 · Kap. 1–6 · S. 231–255 · SYS 10)
+ * ============================================================================ */
+interface LeadershipScenario {
+  id: string
+  label: string
+  badDraft: string
+  ruleVersions: Array<{
+    ruleNum: number
+    shortLabel: string
+    anchor: string
+    snippet: string
+  }>
+  finalMasterpiece: string
+}
+
+const LEADERSHIP_SCENARIOS: LeadershipScenario[] = [
+  {
+    id: 'quality',
+    label: 'Fehler im Projektbericht',
+    badDraft:
+      '„Dein Bericht war ordentlich, ABER die Zahlen auf Seite 4 sind schon wieder falsch! Korrigiere das bis 15 Uhr, das darf nicht passieren.“',
+    ruleVersions: [
+      {
+        ruleNum: 1,
+        shortLabel: 'Erst Lob (Zahnärztin)',
+        anchor: 'Lincoln an Hooker · S. 231–236',
+        snippet: '„Deine Analyse der Kundenbedürfnisse auf den ersten drei Seiten ist richtig stark!“',
+      },
+      {
+        ruleNum: 2,
+        shortLabel: '„Aber“ → „Und“ + indirekt',
+        anchor: 'Toxisches „Aber“ & Schwabs Zigarren · S. 238–239',
+        snippet: '„… UND wenn wir die Tabelle auf Seite 4 noch angleichen, wird die Präsentation absolut rund.“',
+      },
+      {
+        ruleNum: 3,
+        shortLabel: 'Eigene Fehler zuerst',
+        anchor: 'Josephine Carnegie & Fürst von Bülow · S. 241–244',
+        snippet: '„Mir sind bei genau solchen Tabellen anfangs selbst oft Zahlendreher passiert.“',
+      },
+      {
+        ruleNum: 4,
+        shortLabel: 'Frage statt Befehl',
+        anchor: 'Owen D. Young (RCA) & Ian Macdonald · S. 245–247',
+        snippet: '„Meinst du, wir bekommen die aktualisierten Zahlen noch vor dem 15-Uhr-Termin rein?“',
+      },
+      {
+        ruleNum: 5,
+        shortLabel: 'Gesicht wahren',
+        anchor: 'Charles Steinmetz & Dwight Morrow · S. 248–250',
+        snippet: 'Besprechen unter vier Augen statt vor dem Team — Würde und Stolz bleiben 100 % intakt.',
+      },
+      {
+        ruleNum: 6,
+        shortLabel: 'Präzises Mikro-Lob',
+        anchor: 'B.F. Skinner & Keith Roper (Druckerei) · S. 251–255',
+        snippet: 'Danach genau benennen, was exzellent korrigiert wurde — konkretes Lob statt hohler Schmeichelei.',
+      },
+    ],
+    finalMasterpiece:
+      '„Deine Kundenanalyse auf den ersten drei Seiten ist richtig stark — mir sind bei solchen Zahlentabellen anfangs selbst oft Dreher passiert — UND wenn wir Seite 4 noch kurz abgleichen, ist der Bericht perfekt. Meinst du, das schaffen wir bis 15 Uhr?“ (+ danach konkretes Roper-Lob!)',
+  },
+  {
+    id: 'rush-order',
+    label: 'Dringender Zusatzauftrag',
+    badDraft:
+      '„Wir haben einen Eilauftrag bekommen! Lassen Sie alles stehen und liegen und liefern Sie das bis morgen früh — keine Ausreden!“',
+    ruleVersions: [
+      {
+        ruleNum: 1,
+        shortLabel: 'Erst Lob (Zahnärztin)',
+        anchor: 'Kap. 1 · S. 231–236',
+        snippet: '„Ihr habt diese Woche bereits ein unglaubliches Tempo bei den Maschinen-Teilen vorgelegt.“',
+      },
+      {
+        ruleNum: 2,
+        shortLabel: 'Kein „Aber“',
+        anchor: 'Kap. 2 · S. 238–239',
+        snippet: 'Kein „ABER jetzt müsst ihr trotzdem Überstunden machen“ — stattdessen nahtlos verbinden mit „UND“.',
+      },
+      {
+        ruleNum: 3,
+        shortLabel: 'Eigene Grenzen zeigen',
+        anchor: 'Kap. 3 · S. 241–244',
+        snippet: '„Ich weiß selbst, wie eng unser Zeitplan ist — ich hätte den Auftrag allein nicht zusagen können.“',
+      },
+      {
+        ruleNum: 4,
+        shortLabel: 'Frage statt Befehl',
+        anchor: 'Ian Macdonald (Johannesburg) · S. 246–247',
+        snippet: '„Wie schaffen wir es gemeinsam, diesen wichtigen Kundenauftrag trotzdem abzuwickeln?“',
+      },
+      {
+        ruleNum: 5,
+        shortLabel: 'Gesicht wahren',
+        anchor: 'Saint-Exupéry · S. 248–250',
+        snippet: 'Eigenverantwortung der Profis respektieren — niemand wird wie ein Befehlsempfänger behandelt.',
+      },
+      {
+        ruleNum: 6,
+        shortLabel: 'Präzises Mikro-Lob',
+        anchor: 'Keith Roper & William James · S. 253–255',
+        snippet: 'Jeden kreativen Lösungsvorschlag und jeden Zwischenschritt sofort konkret würdigen!',
+      },
+    ],
+    finalMasterpiece:
+      '„Ihr habt diese Woche schon ein starkes Tempo vorgelegt — und genau wegen eurer Verlässlichkeit kam jetzt dieser Eilauftrag. Ich weiß selbst, wie voll der Plan ist: Habt ihr eine Idee, wie wir das gemeinsam gewuppt bekommen?“',
+  },
+]
+
+export function LeadershipCritiqueTransformerLab() {
+  const [scenarioId, setScenarioId] = useState<string>(LEADERSHIP_SCENARIOS[0].id)
+  const [activeRules, setActiveRules] = useState<number[]>([1, 2, 4])
+
+  const scenario =
+    LEADERSHIP_SCENARIOS.find((s) => s.id === scenarioId) ?? LEADERSHIP_SCENARIOS[0]
+
+  const toggleRule = (num: number) => {
+    setActiveRules((prev) =>
+      prev.includes(num) ? prev.filter((n) => n !== num) : [...prev, num].sort((a, b) => a - b),
+    )
+  }
+
+  const hasButKiller = activeRules.includes(2)
+  const dignityScore = Math.min(98, 16 + activeRules.length * 14)
+  const motivationScore = Math.min(97, 14 + activeRules.length * 14)
+
+  return (
+    <div className="space-y-4">
+      {/* Scenario Switch */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {LEADERSHIP_SCENARIOS.map((sc) => (
+            <button
+              key={sc.id}
+              type="button"
+              onClick={() => setScenarioId(sc.id)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                scenarioId === sc.id
+                  ? 'bg-[#1D1D1F] text-white'
+                  : 'bg-white text-[#515154] ring-1 ring-black/[0.08] hover:bg-[#EFEFF4]'
+              }`}
+            >
+              {sc.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setActiveRules(activeRules.length === 6 ? [] : [1, 2, 3, 4, 5, 6])}
+          className="rounded-full bg-[#E8F2FC] px-3 py-1 text-[11px] font-extrabold text-[#0071E3] hover:bg-[#D6E9FA]"
+        >
+          {activeRules.length === 6 ? 'Alle ausschalten (Roh-Befehl)' : 'Alle 6 Führungsregeln aktivieren'}
+        </button>
+      </div>
+
+      {/* 6 Toggle Pills */}
+      <div className="grid gap-2 sm:grid-cols-3">
+        {scenario.ruleVersions.map((rv) => {
+          const isOn = activeRules.includes(rv.ruleNum)
+          return (
+            <button
+              key={rv.ruleNum}
+              type="button"
+              onClick={() => toggleRule(rv.ruleNum)}
+              className={`rounded-xl border p-3 text-left transition ${
+                isOn
+                  ? 'border-[#86EFAC] bg-[#F0FDF4]'
+                  : 'border-black/[0.07] bg-white hover:bg-[#F5F5F7]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span
+                  className={`font-mono text-[10px] font-extrabold ${
+                    isOn ? 'text-[#15803D]' : 'text-[#86868B]'
+                  }`}
+                >
+                  REGEL {rv.ruleNum}
+                </span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                    isOn ? 'bg-[#15803D] text-white' : 'bg-[#EFEFF4] text-[#6E6E73]'
+                  }`}
+                >
+                  {isOn ? 'AN' : 'AUS'}
+                </span>
+              </div>
+              <div className="mt-1 text-xs font-extrabold text-[#1D1D1F]">{rv.shortLabel}</div>
+              <div className="mt-0.5 text-[10px] font-semibold text-[#6E6E73]">{rv.anchor}</div>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Live Output Box */}
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.07]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-[#1D1D1F]">
+            Live-Führungs-Formulierung ({activeRules.length}/6 Regeln aktiv)
+          </span>
+          <span
+            className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold ${
+              hasButKiller
+                ? 'bg-[#DCFCE7] text-[#15803D]'
+                : 'bg-[#FEE2E2] text-[#DC2626]'
+            }`}
+          >
+            {hasButKiller
+              ? '✓ Toxisches „ABER“ eliminiert'
+              : '⚠ „ABER“-Alarm: Kompliment wirkt unehrlich!'}
+          </span>
+        </div>
+
+        {activeRules.length === 0 ? (
+          <blockquote className="mt-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-xs leading-relaxed font-bold text-[#7F1D1D]">
+            {scenario.badDraft}
+          </blockquote>
+        ) : activeRules.length === 6 ? (
+          <blockquote className="mt-3 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] p-3.5 text-xs leading-relaxed font-bold text-[#14532D]">
+            {scenario.finalMasterpiece}
+          </blockquote>
+        ) : (
+          <div className="mt-3 space-y-1.5 rounded-xl border border-[#BFDBFE] bg-[#F8FAFC] p-3.5">
+            {scenario.ruleVersions
+              .filter((rv) => activeRules.includes(rv.ruleNum))
+              .map((rv) => (
+                <p key={rv.ruleNum} className="text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+                  <span className="mr-1.5 font-mono text-[10px] font-extrabold text-[#15803D]">
+                    [R{rv.ruleNum}]
+                  </span>
+                  {rv.snippet}
+                </p>
+              ))}
+          </div>
+        )}
+
+        {/* Gauges */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="space-y-1">
+            <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+              <span>Gesichtsschutz &amp; Würde</span>
+              <span className="font-mono text-[#1D1D1F]">{dignityScore}%</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-[#EFEFF4]">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${dignityScore}%`,
+                  backgroundColor: dignityScore > 70 ? '#15803D' : dignityScore > 40 ? '#D97706' : '#DC2626',
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+              <span>Lern- &amp; Kooperations-Energie</span>
+              <span className="font-mono text-[#1D1D1F]">{motivationScore}%</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-[#EFEFF4]">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${motivationScore}%`,
+                  backgroundColor: motivationScore > 70 ? '#0071E3' : motivationScore > 40 ? '#D97706' : '#DC2626',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
