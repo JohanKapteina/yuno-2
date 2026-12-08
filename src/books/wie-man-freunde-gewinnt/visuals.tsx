@@ -2640,3 +2640,240 @@ export function LeadershipCritiqueTransformerLab() {
     </div>
   )
 }
+
+/* ============================================================================
+ * 14. Der „Ruf-Spiegel“ — Etikettierungs- & Erwartungs-Effekt (Teil 4 · Kap. 7)
+ *     S. 256–259 · Regel 7: Nomen est omen
+ * ============================================================================ */
+interface ReputationCase {
+  id: string
+  label: string
+  context: string
+  badLabel: {
+    tag: string
+    quote: string
+    selfImagePct: number
+    effortPct: number
+    outcome: string
+  }
+  highRep: {
+    tag: string
+    quote: string
+    selfImagePct: number
+    effortPct: number
+    outcome: string
+  }
+}
+
+const REPUTATION_CASES: ReputationCase[] = [
+  {
+    id: 'tommy',
+    label: '„Terror-Tommy“ (Mrs. Hopkins)',
+    context:
+      'Brooklyn, 4. Klasse: Der 9-jährige Tommy ist an der gesamten Schule als frecher „Störenfried“ verschrien — hat aber eine schnelle Auffassungsgabe.',
+    badLabel: {
+      tag: 'Etikett: „Störenfried / Problemkind“',
+      quote:
+        '„Ich habe schon gehört, was du für ein Unruhestifter bist! Wenn du wieder Ärger machst, fliegst du raus!“',
+      selfImagePct: 14,
+      effortPct: 12,
+      outcome:
+        '„Ist der Ruf erst ruiniert, lebt es sich ganz ungeniert.“ Wer nichts mehr zu verlieren hat, erfüllt genau das negative Etikett (S. 256).',
+    },
+    highRep: {
+      tag: 'Verliehener Ruf: „Geborener Anführer“',
+      quote:
+        '„Tommy, wie ich hörte, bist du der geborene Anführer. Ich verlasse mich auf deine Hilfe, damit diese Klasse in diesem Jahr die Beste im Jahrgang wird.“',
+      selfImagePct: 95,
+      effortPct: 94,
+      outcome:
+        'Mrs. Ruth Hopkins lobte in den nächsten Tagen konsequent seine Stärken — selbst ein Neunjähriger wollte diesen hohen Ruf nicht enttäuschen und wurde zum Vorbild (S. 256–257)!',
+    },
+  },
+  {
+    id: 'exchange-buffet',
+    label: 'Exchange Buffet (26 Filialen · 50 J.)',
+    context:
+      'Eine Restaurantkette mit 26 Filialen verzichtet seit 50 Jahren komplett auf Rechnungen und Kontrollen — Gäste nennen beim Gehen selbst, was sie gegessen haben.',
+    badLabel: {
+      tag: 'Etikett: „Potenzieller Betrüger“',
+      quote:
+        'Misstrauen, strenge Taschenkontrollen und kühle Überwachung an jedem Ausgang — die Botschaft: „Wir trauen euch nicht.“',
+      selfImagePct: 22,
+      effortPct: 20,
+      outcome:
+        'Misstrauen tötet Fairness — wer wie ein Dieb behandelt wird, fühlt keine innere Verpflichtung zu besonderer Ehrlichkeit.',
+    },
+    highRep: {
+      tag: 'Verliehener Ruf: „Ehrlicher Gast“',
+      quote:
+        'Das Exchange Buffet macht keinen Hehl daraus, dass es jeden Gast — arm oder reich — für aufrichtig und ehrlich hält.',
+      selfImagePct: 94,
+      effortPct: 92,
+      outcome:
+        '50 Jahre lang erfolgreich in 26 Filialen ohne eine einzige Rechnung! Alle Gäste streben danach, diesem ehrlichen Ruf zu genügen (S. 257).',
+    },
+  },
+  {
+    id: 'bill',
+    label: 'Mechaniker Bill (Henry Henke)',
+    context:
+      'Ein sonst zuverlässiger Lkw-Mechaniker in Lowell, Indiana liefert plötzlich schlampige Arbeit ab und verpasst Termine.',
+    badLabel: {
+      tag: 'Etikett: „Schlampiger Mitarbeiter“',
+      quote:
+        '„Was ist los mit dir?! Deine Arbeit ist miserabel geworden — noch ein Patzer und du kannst dir einen neuen Job suchen!“',
+      selfImagePct: 16,
+      effortPct: 18,
+      outcome:
+        'Unmut, gekränkter Stolz und innere Kündigung — Zurechtweisungen oder Kündigung lösen das Problem fast nie konstruktiv (S. 258).',
+    },
+    highRep: {
+      tag: 'Verliehener Ruf: „Ausgezeichneter Profi“',
+      quote:
+        '„Bill, du bist ein guter Mechaniker mit großen Komplimenten von Kunden. Deine letzten Arbeiten entsprechen nicht deinen eigenen Ansprüchen — vielleicht finden wir zusammen eine Lösung.“',
+      selfImagePct: 96,
+      effortPct: 95,
+      outcome:
+        'Weil Henry Henke ihm seinen glänzenden Ruf vor Augen führte, konnte Bill gar nicht anders, als diesem Bild wieder gerecht zu werden — Top-Qualität sofort zurück (S. 258)!',
+    },
+  },
+  {
+    id: 'martin',
+    label: 'Reinigungsmann Martin (Dublin)',
+    context:
+      'Eine Patientin weist Zahnarzt Dr. Martin Fitzhugh auf einen nicht ganz sauberen Pappbecher-Halter im Behandlungszimmer hin.',
+    badLabel: {
+      tag: 'Etikett: „Nachlässiger Putzmann“',
+      quote:
+        '„Martin, eine Patientin hat sich beschwert! Der Becherhalter war dreckig — arbeiten Sie endlich gründlicher!“',
+      selfImagePct: 18,
+      effortPct: 24,
+      outcome:
+        'Pflichterfüllung mit Widerwillen — vielleicht wird der eine Halter abgewischt, aber Begeisterung und Stolz auf die Arbeit gehen verloren.',
+    },
+    highRep: {
+      tag: 'Verliehener Ruf: „Geschätzter Qualitäts-Partner“',
+      quote:
+        'Wertschätzende Notiz: „Danke für Ihre Arbeit! Falls eine halbe Stunde extra nötig ist für Dinge wie die Becherhalter, sagen Sie Bescheid — selbstverständlich vergüte ich Ihnen diese Extrazeit.“',
+      selfImagePct: 98,
+      effortPct: 99,
+      outcome:
+        'Am nächsten Morgen konnte sich Dr. Fitzhugh in seinem Schreibtisch spiegeln und der verchromte Becherhalter glänzte wie nie zuvor — Martin hatte sich selbst übertroffen (S. 259)!',
+    },
+  },
+]
+
+export function ReputationMirrorLab() {
+  const [caseId, setCaseId] = useState<string>(REPUTATION_CASES[0].id)
+  const [mode, setMode] = useState<'bad' | 'high'>('high')
+
+  const active = REPUTATION_CASES.find((c) => c.id === caseId) ?? REPUTATION_CASES[0]
+  const isHigh = mode === 'high'
+  const view = isHigh ? active.highRep : active.badLabel
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5">
+        {REPUTATION_CASES.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => setCaseId(c.id)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              caseId === c.id
+                ? 'bg-[#1D1D1F] text-white'
+                : 'bg-white text-[#515154] ring-1 ring-black/[0.08] hover:bg-[#EFEFF4]'
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+        <div className="text-[11px] font-extrabold tracking-wide text-[#6E6E73] uppercase">
+          Ausgangslage · Teil 4 · Kap. 7 (S. 256–259)
+        </div>
+        <p className="mt-1 text-xs leading-relaxed font-bold text-[#1D1D1F]">{active.context}</p>
+      </div>
+
+      <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-black/[0.08]">
+        <button
+          type="button"
+          onClick={() => setMode('bad')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            !isHigh ? 'bg-[#DC2626] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          × Negativ-Etikett („Nichts zu verlieren“)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('high')}
+          className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+            isHigh ? 'bg-[#15803D] text-white' : 'text-[#515154] hover:text-[#1D1D1F]'
+          }`}
+        >
+          ✓ Regel 7: Hohen Ruf verleihen
+        </button>
+      </div>
+
+      <div
+        className={`space-y-3 rounded-2xl border p-4 ${
+          isHigh ? 'border-[#BBF7D0] bg-[#F0FDF4]' : 'border-[#FECACA] bg-[#FEF2F2]'
+        }`}
+      >
+        <span
+          className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase ${
+            isHigh ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEE2E2] text-[#B91C1C]'
+          }`}
+        >
+          {view.tag}
+        </span>
+
+        <blockquote className="text-sm leading-relaxed font-extrabold text-[#1D1D1F]">
+          {view.quote}
+        </blockquote>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-1">
+            <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+              <span>Positives Selbstbild</span>
+              <span className="font-mono text-[#1D1D1F]">{view.selfImagePct}%</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-white/80">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${view.selfImagePct}%`,
+                  backgroundColor: isHigh ? '#15803D' : '#DC2626',
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex justify-between text-[11px] font-bold text-[#515154]">
+              <span>Einsatz &amp; Erwartungs-Erfüllung</span>
+              <span className="font-mono text-[#1D1D1F]">{view.effortPct}%</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-white/80">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${view.effortPct}%`,
+                  backgroundColor: isHigh ? '#0071E3' : '#DC2626',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-white/90 p-3 text-xs leading-relaxed font-semibold text-[#1D1D1F]">
+          <strong>Ergebnis im Buch:</strong> {view.outcome}
+        </div>
+      </div>
+    </div>
+  )
+}

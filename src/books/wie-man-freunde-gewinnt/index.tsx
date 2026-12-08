@@ -11,6 +11,7 @@ import {
   LeadershipCritiqueTransformerLab,
   LincolnDrawerFilterLab,
   NameAndBirthdayVaultLab,
+  ReputationMirrorLab,
   SmileActionEmotionLab,
   YesChainAndOwnershipLab,
 } from './visuals'
@@ -1529,6 +1530,64 @@ const wieManFreundeGewinntBook: BookDefinition = {
         quizIds: ['wfg-q-t4-ch6-mc', 'wfg-q-t4-sys10-connect'],
       },
     },
+    {
+      id: 'wfg-t4-ch-7-nomen-est-omen',
+      number: 28,
+      title: 'Teil 4 · Kap. 7: Nomen est omen',
+      subtitle: 'Führen: Menschen positiv beeinflussen · Einen guten Ruf verleihen (S. 256–259)',
+      oneLiner:
+        'Wer ein negatives Etikett trägt, hat nichts mehr zu verlieren — wer dagegen einen hohen Ruf verliehen bekommt, unternimmt außerordentliche Anstrengungen, um deine Erwartungen nicht zu enttäuschen.',
+      bullets: [
+        'Negativ-Etiketten-Falle (S. 256 · markiert): „Ist der Ruf erst ruiniert, lebt es sich ganz ungeniert.“ Wer als „Störenfried“ abgestempelt ist, hat nichts mehr zu verlieren — stattdessen hat jeder Mensch mindestens eine bewundernswerte Qualität, die wir sichtbar machen können.',
+        'Mrs. Ruth Hopkins & „Terror-Tommy“ (S. 256–257): Statt Vorwürfen begrüßte die Grundschullehrerin in Brooklyn den 9-jährigen Unruhestifter am ersten Schultag als „geborenen Anführer“, auf dessen Hilfe sie zählte — Tommy wollte diesen Ruf nicht enttäuschen!',
+        'Exchange Buffet (26 Filialen · 50 Jahre, S. 257): Restaurantkette komplett ohne Rechnungen und ohne Kontrolle auf Vertrauensbasis — weil alle Gäste sichtbar als ehrlich behandelt werden, streben sie danach, diesem Ruf zu genügen.',
+        'Henry Henke & Mechaniker Bill + Dr. Martin Fitzhugh & Reinigungsmann Martin (S. 258–259 · Shakespeare/Hamlet): Verleihe Menschen sichtbar die gewünschte Tugend (Bill: Erinnerung an seine eigenen hohen Ansprüche; Martin: wertschätzende Notiz + bezahlte Extra-Zeit → Schreibtisch glänzt wie ein Spiegel) → Regel 7: Zeigen Sie dem anderen, dass Sie ihn schätzen, dann wird die betreffende Person versuchen, Ihren Erwartungen gerecht zu werden.',
+      ],
+      relatedSystemIds: ['sys-leadership-tactful-critique', 'sys-motives-stage-challenge'],
+      deepDive: {
+        visualization: ReputationMirrorLab,
+        visualizationTitle: 'System 10 im Kapitel: Der „Ruf-Spiegel“ (4 Buch-Fälle aus Kap. 7)',
+        visualizationHint:
+          'Klicke durch Terror-Tommy, Exchange Buffet, Mechaniker Bill & Reinigungsmann Martin und vergleiche Negativ-Etikett vs. Regel 7.',
+        practicalApplication: {
+          title: 'Regel 7 („Nomen est omen“) in Führung & Alltag anwenden',
+          steps: [
+            'Streiche abwertende Etiketten („Chaot“, „unzuverlässig“, „Störenfried“) komplett — sie zerstören jede Motivation (S. 256).',
+            'Benenne vor einer Korrektur aktiv den guten Ruf & die bisherigen Stärken der Person (wie Henry Henke bei Mechaniker Bill: „Das entspricht nicht deinen eigenen hohen Ansprüchen“).',
+            'Sprich die gewünschte Tugend klar als Erwartung & Vertrauen aus (wie Mrs. Hopkins & Dr. Fitzhugh) — Menschen wachsen fast immer in die hoch gelegte Latte hinein!',
+          ],
+        },
+        highlights: [
+          {
+            quote:
+              '»Ist der Ruf erst ruiniert, lebt es sich ganz ungeniert.« … Wenn man bereits einen schlechten Ruf hat, hat man nichts mehr zu verlieren.',
+            pageOrContext: 'S. 256 · Gefahr negativer Etiketten (Markierung)',
+          },
+          {
+            quote:
+              'Jeder Mensch hat mindestens eine solche Qualität, die andere respektieren oder sogar bewundern. Warum gibt man der anderen Person nicht die Chance, ihre Stärken zu beweisen anstatt wie meist die negativen Aspekte hervorzuheben?',
+            pageOrContext: 'S. 256 · Stärken statt Schwächen betonen (Markierung)',
+          },
+          {
+            quote:
+              'Dabei darf man ruhig äußern, dass man dem Gegenüber diese Tugend zutraut. Verleihen Sie ihm diesen Ruf, und die betreffende Person wird außerordentliche Anstrengungen unternehmen, Ihre Erwartungen zu erfüllen und Sie nicht enttäuschen.',
+            pageOrContext: 'S. 258–259 · Shakespeares Hamlet & Erwartungs-Effekt (Markierung)',
+          },
+          {
+            quote:
+              'Regel 7: Zeigen Sie dem anderen, dass Sie ihn schätzen, dann wird die betreffende Person versuchen, Ihren Erwartungen gerecht zu werden.',
+            pageOrContext: 'S. 259 · Regel 7 (Teil Vier · Markierung)',
+          },
+        ],
+        quizIds: [
+          'wfg-q-t4-ch7-mc',
+          'wfg-q-t4-ch7-fill',
+          'wfg-q-t4-ch7-tf',
+          'wfg-q-t4-ch7-slider',
+          'wfg-q-t4-ch7-connect',
+        ],
+      },
+    },
   ],
   systems: [
     {
@@ -2193,7 +2252,7 @@ const wieManFreundeGewinntBook: BookDefinition = {
       badge: 'SYSTEM 09',
       title: 'Wirkung & Antrieb: Edlere Motive, Inszenierung & Wettbewerb',
       tagline: 'Wie Fairness-Appelle, lebendige Bühnenbilder & sportlicher Ehrgeiz Berge versetzen',
-      chapterNumbers: [19, 20, 21],
+      chapterNumbers: [19, 20, 21, 28],
       chapterContributions: [
         {
           chapterNumber: 19,
@@ -2212,6 +2271,12 @@ const wieManFreundeGewinntBook: BookDefinition = {
           chapterTitle: 'Teil 3 · Kap. 12: Die Herausforderung als letztes Mittel',
           contribution:
             'Charles Schwabs Kreide-„6 → 7 → 10“ im Stahlwerk, Al Smith & Sing Sing (Lawes) sowie Frederick Herzbergs Arbeitsmotivation.',
+        },
+        {
+          chapterNumber: 28,
+          chapterTitle: 'Teil 4 · Kap. 7: Nomen est omen — Regel 7',
+          contribution:
+            'Das „Exchange Buffet“ (26 Filialen, 50 Jahre komplett ohne Rechnungen) beweist parallel zur Autohaus-Methode: Wer Menschen sichtbar für ehrlich hält, weckt ihre Fairness.',
         },
       ],
       oneLiner:
@@ -2264,8 +2329,8 @@ const wieManFreundeGewinntBook: BookDefinition = {
       id: 'sys-leadership-tactful-critique',
       badge: 'SYSTEM 10',
       title: 'Souveräne Führung & Taktvolle Kritik ohne Groll',
-      tagline: 'Die 6 Führungsregeln aus Teil 4: Wie Korrektur motiviert statt verletzt',
-      chapterNumbers: [22, 23, 24, 25, 26, 27],
+      tagline: 'Die Führungsregeln aus Teil 4: Wie Korrektur, Gesichtsschutz & ein hoher Ruf motivieren',
+      chapterNumbers: [22, 23, 24, 25, 26, 27, 28],
       chapterContributions: [
         {
           chapterNumber: 22,
@@ -2303,6 +2368,12 @@ const wieManFreundeGewinntBook: BookDefinition = {
           contribution:
             'B.F. Skinners Belohnungsgesetz, Keith Ropers präzises Druckerei-Lob, Dickens/Caruso/Wells & William James.',
         },
+        {
+          chapterNumber: 28,
+          chapterTitle: 'Teil 4 · Kap. 7: Nomen est omen — Regel 7',
+          contribution:
+            'Einen hohen Ruf verleihen statt negativ zu etikettieren: Mrs. Hopkins & „Terror-Tommy“, Exchange Buffet, Mechaniker Bill & Reinigungsmann Martin.',
+        },
       ],
       oneLiner:
         'Starke Führungskräfte verändern Menschen ohne Verletzung und Groll: Sie starten mit echtem Lob, streichen „Aber“, räumen eigene Fehler ein, fragen statt zu befehlen, schützen die Würde und loben jeden noch so kleinen Fortschritt präzise.',
@@ -2317,6 +2388,13 @@ const wieManFreundeGewinntBook: BookDefinition = {
         visualizationTitle: 'Wildcard · Der „Aber“-Killer & Führungs-Kritik-Transformer',
         visualizationHint:
           'Schalte alle 6 Führungsregeln einzeln zu und beobachte, wie aus einem harschen Befehl motivierende Führung wird!',
+        extraVisualizations: [
+          {
+            title: 'Der „Ruf-Spiegel“ — Regel 7: Nomen est omen (Kap. 7 · S. 256–259)',
+            hint: 'Vergleiche Negativ-Etikett vs. hohen Ruf bei Terror-Tommy, Exchange Buffet, Bill & Martin.',
+            component: ReputationMirrorLab,
+          },
+        ],
         practicalApplication: {
           title: 'Die 6-Punkte-Checkliste vor jedem schwierigen Feedback-Gespräch',
           steps: [
@@ -2350,6 +2428,8 @@ const wieManFreundeGewinntBook: BookDefinition = {
           'wfg-q-t4-ch4-mc',
           'wfg-q-t4-ch5-ar',
           'wfg-q-t4-ch6-mc',
+          'wfg-q-t4-ch7-mc',
+          'wfg-q-t4-ch7-connect',
           'wfg-q-t4-sys10-connect',
         ],
       },
@@ -3770,6 +3850,147 @@ const wieManFreundeGewinntBook: BookDefinition = {
           leftSub: 'Kap. 5–6 · S. 248–255',
           right: 'Charles Steinmetz & Keith Roper',
           rightSub: 'Ehrentitel & Druckerei-Qualität',
+        },
+      ],
+    },
+    {
+      id: 'wfg-q-t4-ch7-mc',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-7-nomen-est-omen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'multiple-choice',
+      contextLabel: 'Teil 4 · Kap. 7 (S. 258–259)',
+      prompt:
+        'Wie brachte Werkstattleiter Henry Henke den nachlassenden Lkw-Mechaniker Bill dazu, sofort wieder Top-Qualität abzuliefern — ohne ihn anzuschreien?',
+      options: [
+        {
+          id: 'a',
+          label: 'Er erinnerte ihn unter vier Augen an seinen exzellenten Ruf und dass die letzten Arbeiten nicht seinen eigenen Ansprüchen entsprechen',
+          sublabel: 'Regel 7 · Hohen Ruf verleihen',
+        },
+        {
+          id: 'b',
+          label: 'Er kürzte ihm für einen Monat den Lohn und verwarnte ihn schriftlich',
+          sublabel: 'Bestrafung',
+        },
+        {
+          id: 'c',
+          label: 'Er versetzte ihn öffentlich in die Putzkolonne',
+          sublabel: 'Demütigung',
+        },
+        {
+          id: 'd',
+          label: 'Er ignorierte die schlampige Arbeit komplett',
+          sublabel: 'Wegschauen',
+        },
+      ],
+      correctOptionId: 'a',
+      explanation:
+        'Genau wie Dr. Martin Fitzhugh bei Reinigungsmann Martin (wertschätzende Notiz + Extra-Zeit → spiegelblanker Schreibtisch) zeigte Henke Bill seinen guten Ruf — und Bill wollte diesen Erwartungen sofort wieder gerecht werden!',
+    },
+    {
+      id: 'wfg-q-t4-ch7-fill',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-7-nomen-est-omen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'fill-blank',
+      prompt: 'Vervollständige Carnegies Regel 7 aus Teil 4 (S. 259):',
+      sentenceBefore: 'Zeigen Sie dem anderen, dass Sie ihn schätzen, dann wird die betreffende Person versuchen, Ihren',
+      sentenceAfter: 'gerecht zu werden.',
+      canonicalAnswer: 'Erwartungen',
+      acceptedAnswers: ['erwartungen', 'erwartung'],
+      wordBank: ['Erwartungen', 'Befehlen', 'Strafen', 'Kontrollen'],
+      placeholder: 'Gesuchtes Wort …',
+      explanation:
+        'Regel 7 („Nomen est omen“): Wer spürt, dass man ihm eine Tugend zutraut und ihn schätzt, unternimmt außerordentliche Anstrengungen, um diesen Erwartungen gerecht zu werden (S. 258–259).',
+    },
+    {
+      id: 'wfg-q-t4-ch7-tf',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-7-nomen-est-omen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'true-false',
+      contextBadge: 'Teil 4 · Kap. 7 (S. 256)',
+      prompt: 'Fakt oder Mythos nach Carnegies Kapitel „Nomen est omen“?',
+      statement:
+        'Wenn man einen schwierigen Schüler oder Mitarbeiter direkt mit dem Etikett „Störenfried“ konfrontiert, schämt er sich meistens und bessert sich sofort.',
+      isTrue: false,
+      explanation:
+        'Mythos! „Ist der Ruf erst ruiniert, lebt es sich ganz ungeniert.“ Wer bereits einen schlechten Ruf hat, hat nichts mehr zu verlieren — erst Mrs. Hopkins’ positives Etikett („geborener Anführer“) verwandelte „Terror-Tommy“!',
+    },
+    {
+      id: 'wfg-q-t4-ch7-slider',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-7-nomen-est-omen',
+      systemId: 'sys-motives-stage-challenge',
+      categoryId: 'philosophie',
+      type: 'slider-estimate',
+      prompt:
+        'Die Restaurantkette „Exchange Buffet“ (26 Filialen) funktioniert komplett auf Vertrauensbasis ohne Rechnungen — Gäste nennen beim Gehen selbst, was sie gegessen haben. Wie viele Jahre funktionierte das laut Carnegie bereits erfolgreich?',
+      hint: 'Ein halbes Jahrhundert — weil das Restaurant alle Gäste sichtbar für ehrlich hält (S. 257).',
+      min: 5,
+      max: 100,
+      step: 5,
+      unit: 'Jahre',
+      targetValue: 50,
+      tolerance: 5,
+      explanation:
+        '50 Jahre lang in 26 Filialen ohne eine einzige Rechnung! Weil das Exchange Buffet seine Gäste offen für ehrlich hält, streben die Gäste danach, diesem Ruf zu genügen (S. 257).',
+    },
+    {
+      id: 'wfg-q-t4-ch7-connect',
+      lessonId: 'wie-man-freunde-gewinnt',
+      sourceType: 'book',
+      bookId: 'wie-man-freunde-gewinnt',
+      chapterId: 'wfg-t4-ch-7-nomen-est-omen',
+      systemId: 'sys-leadership-tactful-critique',
+      categoryId: 'philosophie',
+      type: 'visual-connect',
+      prompt:
+        'Verknüpfe alle vier Praxis-Geschichten aus „Nomen est omen“ (Teil 4 · Kap. 7) mit dem verliehenen positiven Ruf:',
+      explanation:
+        'Ob Schule, Restaurant, Werkstatt oder Zahnarztpraxis: Ein bewusst verliehener guter Ruf weckt fast immer Spitzenleistung und Fairness (Regel 7).',
+      leftColumnTitle: 'Fall aus Kapitel 7',
+      rightColumnTitle: 'Verliehener Ruf & Wirkung',
+      pairs: [
+        {
+          id: 'ch7-tommy',
+          left: 'Mrs. Hopkins & „Terror-Tommy“',
+          leftSub: '4. Klasse in Brooklyn',
+          right: '„Geborener Anführer“',
+          rightSub: 'Wird zum hilfsbereiten Vorbild',
+        },
+        {
+          id: 'ch7-buffet',
+          left: 'Exchange Buffet (26 Filialen)',
+          leftSub: '50 Jahre ohne Rechnungen',
+          right: '„Ehrlicher Gast“ auf Vertrauen',
+          rightSub: 'Gäste genügen dem ehrlichen Ruf',
+        },
+        {
+          id: 'ch7-bill',
+          left: 'Henry Henke & Mechaniker Bill',
+          leftSub: 'Lkw-Werkstatt in Indiana',
+          right: '„Ausgezeichneter Mechaniker“',
+          rightSub: 'Erreicht sofort wieder Top-Standard',
+        },
+        {
+          id: 'ch7-martin',
+          left: 'Dr. Fitzhugh & Putzmann Martin',
+          leftSub: 'Zahnarztpraxis in Dublin',
+          right: 'Wertschätzung + bezahlte Extra-Zeit',
+          rightSub: 'Schreibtisch & Becherhalter glänzen',
         },
       ],
     },
