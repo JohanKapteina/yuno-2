@@ -179,11 +179,23 @@ export function reconcileStreakWithFreezes(
       : sealedMax
   let lastRefill = input.lastFreezeRefillDate ?? latestRefillKey
   const activeDates = Array.from(new Set(input.activeDates ?? [])).sort()
-  const frozenDates = Array.from(new Set(input.frozenDates ?? []))
+  const streakResetDates = Array.from(new Set(input.streakResetDates ?? []))
     .filter((d) => !activeDates.includes(d))
     .sort()
-  const streakResetDates = Array.from(new Set(input.streakResetDates ?? [])).sort()
-  let streakDays = input.streakDays
+  const frozenDates = Array.from(new Set(input.frozenDates ?? []))
+    .filter((d) => !activeDates.includes(d) && !streakResetDates.includes(d))
+    .sort()
+  let streakDays = Math.max(0, input.streakDays)
+
+  // If a hard reset already happened strictly after the last verified completion,
+  // the streak MUST remain 0 — no sync, Saturday refill, or reload may revive it.
+  if (
+    streakDays > 0 &&
+    input.lastActivityDate &&
+    streakResetDates.some((r) => r > input.lastActivityDate!)
+  ) {
+    streakDays = 0
+  }
 
   // Walk day-by-day across any missed gap strictly between lastActivityDate and today
   if (input.lastActivityDate && streakDays > 0 && input.lastActivityDate < todayKey) {
@@ -192,6 +204,13 @@ export function reconcileStreakWithFreezes(
 
     while (getLocalDateKey(cursor) < todayKey) {
       const cKey = getLocalDateKey(cursor)
+
+      // Respect any already-recorded reset date immediately (never paper over it with a freeze)
+      if (streakResetDates.includes(cKey)) {
+        broken = true
+        break
+      }
+
       if (cursor.getDay() === sealedRefillDay && lastRefill < cKey) {
         freezes = sealedMax
         lastRefill = cKey

@@ -461,30 +461,80 @@ export function YunoStoreProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Auto-reconcile streak across midnight or when waking/returning to the app
+  const reconcileStreakNow = useCallback(() => {
+    setState((prev) => {
+      const reconciled = reconcileStreakWithFreezes({
+        streakDays: prev.streakDays,
+        lastActivityDate: prev.lastActivityDate,
+        activeDates: prev.activeDates ?? [],
+        frozenDates: prev.frozenDates ?? [],
+        streakResetDates: prev.streakResetDates ?? [],
+        streakFreezesRemaining:
+          prev.streakFreezesRemaining ?? SEALED_STREAK_RULES.weeklyFreezesMax,
+        lastFreezeRefillDate: prev.lastFreezeRefillDate ?? null,
+        streakSettings: prev.streakSettings ?? DEFAULT_STREAK_SETTINGS,
+      })
+
+      const unchanged =
+        reconciled.streakDays === prev.streakDays &&
+        reconciled.streakFreezesRemaining === prev.streakFreezesRemaining &&
+        reconciled.lastFreezeRefillDate === prev.lastFreezeRefillDate &&
+        reconciled.frozenDates.length === (prev.frozenDates ?? []).length &&
+        (reconciled.streakResetDates?.length ?? 0) === (prev.streakResetDates ?? []).length
+
+      if (unchanged) return prev
+
+      return {
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        streakDays: reconciled.streakDays,
+        frozenDates: reconciled.frozenDates,
+        streakResetDates: reconciled.streakResetDates,
+        streakFreezesRemaining: reconciled.streakFreezesRemaining,
+        lastFreezeRefillDate: reconciled.lastFreezeRefillDate,
+        streakSettings: reconciled.streakSettings,
+      }
+    })
+  }, [])
+
   // Auto-sync on launch, when returning to tab/app on iPhone/iPad/Mac, and when coming back online
   useEffect(() => {
     const timer = setTimeout(() => {
+      reconcileStreakNow()
       void runCloudSync()
     }, 350)
 
+    const midnightTicker = setInterval(() => {
+      reconcileStreakNow()
+    }, 60_000)
+
     const handleResume = () => {
       if (document.visibilityState === 'visible') {
+        reconcileStreakNow()
         void runCloudSync()
       }
     }
+    const handleFocus = () => {
+      reconcileStreakNow()
+    }
     const handleOnline = () => {
+      reconcileStreakNow()
       void runCloudSync()
     }
 
     window.addEventListener('online', handleOnline)
+    window.addEventListener('focus', handleFocus)
     document.addEventListener('visibilitychange', handleResume)
 
     return () => {
       clearTimeout(timer)
+      clearInterval(midnightTicker)
       window.removeEventListener('online', handleOnline)
+      window.removeEventListener('focus', handleFocus)
       document.removeEventListener('visibilitychange', handleResume)
     }
-  }, [runCloudSync])
+  }, [reconcileStreakNow, runCloudSync])
 
   // Persist to localStorage, Electron IPC, and automatic debounced Vercel Cloud Sync push
   useEffect(() => {

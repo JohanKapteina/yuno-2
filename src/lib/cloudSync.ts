@@ -191,18 +191,38 @@ export function mergeYunoStates(
         ? remote.lastActivityDate
         : local.lastActivityDate
 
+  const localRefill = local.lastFreezeRefillDate ?? ''
+  const remoteRefill = remote.lastFreezeRefillDate ?? ''
+  const localFreezes = local.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax
+  const remoteFreezes = remote.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax
+
+  // Never let a stale device restore freezes already spent in the same week,
+  // and never let a stale device revive a streak that already hit a reset date.
+  let mergedFreezes: number
+  let mergedRefill: string | null
+  if (localRefill === remoteRefill) {
+    mergedFreezes = Math.min(localFreezes, remoteFreezes)
+    mergedRefill = local.lastFreezeRefillDate ?? remote.lastFreezeRefillDate ?? null
+  } else if (remoteRefill > localRefill) {
+    mergedFreezes = remoteFreezes
+    mergedRefill = remote.lastFreezeRefillDate ?? null
+  } else {
+    mergedFreezes = localFreezes
+    mergedRefill = local.lastFreezeRefillDate ?? null
+  }
+
+  const hasResetAfterLastActivity = Boolean(
+    latestActivity && streakResetDates.some((r) => r > latestActivity),
+  )
+
   const reconciled = reconcileStreakWithFreezes({
-    streakDays: Math.max(local.streakDays, remote.streakDays),
+    streakDays: hasResetAfterLastActivity ? 0 : Math.max(local.streakDays, remote.streakDays),
     lastActivityDate: latestActivity,
     activeDates,
     frozenDates,
     streakResetDates,
-    streakFreezesRemaining: preferRemote
-      ? (remote.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax)
-      : (local.streakFreezesRemaining ?? streakSettings.weeklyFreezesMax),
-    lastFreezeRefillDate: preferRemote
-      ? (remote.lastFreezeRefillDate ?? local.lastFreezeRefillDate ?? null)
-      : (local.lastFreezeRefillDate ?? remote.lastFreezeRefillDate ?? null),
+    streakFreezesRemaining: mergedFreezes,
+    lastFreezeRefillDate: mergedRefill,
     streakSettings,
   })
 
