@@ -149,11 +149,13 @@ export interface StreakSnapshot {
 }
 
 /**
- * Reconciles missed days since `lastActivityDate` against the sealed weekly Streak Freezes:
+ * Deterministically replays the ENTIRE streak timeline from `activeDates` using the sealed rules:
  * - Max 2 freezes per week (sealed)
  * - Refills every Saturday (sealed)
- * - Immediately resets streakDays to 0 once both freezes are exhausted and a day is missed (sealed)
- * - Preserves FULL multi-year history (no 45-day truncation)
+ * - Only consumes a freeze on a missed past day while a streak is active (`streakDays > 0`)
+ * - Immediately resets `streakDays` to 0 once both freezes are exhausted and another day is missed
+ * - Past days while `streakDays === 0` NEVER consume freezes and NEVER appear blue — they stay gray ("nichts gemacht")
+ * - Automatically self-heals any stale/corrupted `streakDays` or bogus `frozenDates` from older versions or syncs
  */
 export function reconcileStreakWithFreezes(
   input: StreakSnapshot,
@@ -173,81 +175,73 @@ export function reconcileStreakWithFreezes(
   const todayKey = getLocalDateKey(todayMid)
   const latestRefillKey = getMostRecentWeekdayKey(sealedRefillDay, todayMid)
 
-  let freezes =
-    typeof input.streakFreezesRemaining === 'number'
-      ? Math.max(0, Math.min(sealedMax, input.streakFreezesRemaining))
-      : sealedMax
-  let lastRefill = input.lastFreezeRefillDate ?? latestRefillKey
-  const activeDates = Array.from(new Set(input.activeDates ?? [])).sort()
-  const streakResetDates = Array.from(new Set(input.streakResetDates ?? []))
-    .filter((d) => !activeDates.includes(d))
-    .sort()
-  const frozenDates = Array.from(new Set(input.frozenDates ?? []))
-    .filter((d) => !activeDates.includes(d) && !streakResetDates.includes(d))
-    .sort()
-  let streakDays = Math.max(0, input.streakDays)
-
-  // If a hard reset already happened strictly after the last verified completion,
-  // the streak MUST remain 0 — no sync, Saturday refill, or reload may revive it.
-  if (
-    streakDays > 0 &&
-    input.lastActivityDate &&
-    streakResetDates.some((r) => r > input.lastActivityDate!)
-  ) {
-    streakDays = 0
+  const rawActive = [...(input.activeDates ?? [])]
+  if (input.lastActivityDate && rawActive.length === 0) {
+    rawActive.push(input.lastActivityDate)
   }
 
-  // Walk day-by-day across any missed gap strictly between lastActivityDate and today
-  if (input.lastActivityDate && streakDays > 0 && input.lastActivityDate < todayKey) {
-    let cursor = addDays(parseLocalDateKey(input.lastActivityDate), 1)
-    let broken = false
+  const activeDates = Array.from(new Set(rawActive))
+    .filter((d) => typeof d === 'string' && d.length === 10 && d <= todayKey)
+    .sort()
 
-    while (getLocalDateKey(cursor) < todayKey) {
-      const cKey = getLocalDateKey(cursor)
+  if (activeDates.length === 0) {
+    return {
+      streakDays: 0,
+      lastActivityDate: null,
+      activeDates: [],
+      frozenDates: [],
+      streakResetDates: [],
+      streakFreezesRemaining: sealedMax,
+      lastFreezeRefillDate: latestRefillKey,
+      streakSettings: settings,
+    }
+  }
 
-      // Respect any already-recorded reset date immediately (never paper over it with a freeze)
-      if (streakResetDates.includes(cKey)) {
-        broken = true
-        break
-      }
+  const activeSet = new Set(activeDates)
+  const firstKey = activeDates[0]
+  const firstDate = parseLocalDateKey(firstKey)
 
-      if (cursor.getDay() === sealedRefillDay && lastRefill < cKey) {
-        freezes = sealedMax
-        lastRefill = cKey
-      }
+  let streakDays = 1
+  let freezes = sealedMax
+  let lastRefill = getMostRecentWeekdayKey(sealedRefillDay, firstDate)
+  const frozenDates: string[] = []
+  const streakResetDates: string[] = []
 
-      if (!activeDates.includes(cKey) && !frozenDates.includes(cKey)) {
+  let cursor = addDays(firstDate, 1)
+  while (getLocalDateKey(cursor) <= todayKey) {
+    const cKey = getLocalDateKey(cursor)
+
+    // Sealed Saturday refill (6 = Samstag)
+    if (cursor.getDay() === sealedRefillDay && lastRefill < cKey) {
+      freezes = sealedMax
+      lastRefill = cKey
+    }
+
+    if (activeSet.has(cKey)) {
+      streakDays = streakDays > 0 ? streakDays + 1 : 1
+    } else if (cKey < todayKey) {
+      if (streakDays > 0) {
         if (freezes > 0) {
           freezes -= 1
           frozenDates.push(cKey)
         } else {
-          broken = true
-          if (!streakResetDates.includes(cKey)) {
-            streakResetDates.push(cKey)
-          }
-          break
+          // Sealed hard reset to 0 once both freezes are exhausted
+          streakDays = 0
+          streakResetDates.push(cKey)
         }
       }
-      cursor = addDays(cursor, 1)
+      // If streakDays === 0: do NOT consume a freeze — leave day cleanly gray ("nichts gemacht")
     }
 
-    if (broken) {
-      streakDays = 0
-    }
-  }
-
-  // Apply latest Saturday refill if today or an earlier Saturday hasn't been applied yet
-  if (!lastRefill || lastRefill < latestRefillKey) {
-    freezes = sealedMax
-    lastRefill = latestRefillKey
+    cursor = addDays(cursor, 1)
   }
 
   return {
     streakDays,
-    lastActivityDate: input.lastActivityDate,
+    lastActivityDate: activeDates[activeDates.length - 1],
     activeDates,
-    frozenDates: frozenDates.sort(),
-    streakResetDates: streakResetDates.sort(),
+    frozenDates,
+    streakResetDates,
     streakFreezesRemaining: freezes,
     lastFreezeRefillDate: lastRefill,
     streakSettings: settings,
@@ -286,15 +280,17 @@ export function applyVerifiedCompletion(
   }
 
   const nextActive = Array.from(new Set([...reconciled.activeDates, todayKey])).sort()
-  const nextFrozen = reconciled.frozenDates.filter((d) => d !== todayKey)
-  const nextStreak = reconciled.streakDays > 0 ? reconciled.streakDays + 1 : 1
+  const recomputed = reconcileStreakWithFreezes(
+    {
+      ...reconciled,
+      activeDates: nextActive,
+      lastActivityDate: todayKey,
+    },
+    now,
+  )
 
   return {
-    ...reconciled,
-    streakDays: nextStreak,
-    lastActivityDate: todayKey,
-    activeDates: nextActive,
-    frozenDates: nextFrozen,
+    ...recomputed,
     increased: true,
     previousStreakDays,
   }
